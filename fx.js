@@ -78,11 +78,11 @@ function shape(e,pos,dir){
   if(e.rd){d.randomDirection();dir.lerp(d,e.rd).normalize()}
 }
 
-export function playFx(fx,skill,{scene,camera,weapon,center,height=1.8,delay=0}){
+export function playFx(fx,skill,{scene,camera,weapon,center,target,height=1.8,delay=0}){
   const list=fx?.skills?.[skill]||[],h=height,parts=[],free=[];
   const layers=[layer(fx.map,0),layer(fx.map,1)];
   const group=new T.Group();group.add(layers[0].mesh,layers[1].mesh);scene.add(group);
-  const target=center.clone().add(new T.Vector3(0,h*.45,h*1.5)),from=V();
+  const from=V();
   const flies=list.some(e=>e.r=='p');
   let time=0,meshes=0,gone=false,shot=false;
   const ems=list.map(e=>{
