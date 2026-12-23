@@ -14,9 +14,9 @@ const PCT=new Set(['atkP','hpP','pdefP','mdefP','critd','aspd','rec','mpa','mpd'
 const NAME={atkP:'ATK',hpP:'Max HP',pdefP:'P.DEF',mdefP:'M.DEF',crit:'Crit Chance',critd:'Crit DMG',pen:'Penetration',acc:'ACC',aspd:'ATK Speed',ls:'Lifesteal',ccr:'CC Resist',cca:'CC ACC',pdodge:'P.Dodge',mdodge:'M.Dodge',pblock:'P.Block',mblock:'M.Block',pblockp:'P.Block DEF',mblockp:'M.Block DEF',ptough:'P.Tough',mtough:'M.Tough',pcres:'P.Crit Resist',mcres:'M.Crit Resist',rec:'Recovery',mpa:'Mana per attack',mpd:'Mana on damage',mpt:'Mana per second'};
 const FIX={p:{5:'crit',6:'critd',11:'acc',12:'pen'},m:{25:'crit',26:'critd',31:'acc',32:'pen'},b:{8:'pdodge',28:'mdodge',9:'pblock',29:'mblock',13:'ptough',33:'mtough',15:'pcres',35:'mcres',43:'ccr',48:'cca',52:'ls',76:'aspd'}};
 const PUN={2:'atkP',12:'pen',5:'crit',6:'critd',48:'cca',10:'pblockp',13:'ptough',9:'pblock',3:'pdef',4:'pdefP',8:'pdodge',15:'pcres',30:'mblockp',33:'mtough',28:'mdodge',23:'mdef',24:'mdefP',29:'mblock',35:'mcres',52:'ls',73:'mpa',76:'aspd',43:'ccr',51:'hpP',72:'mpd',37:'rec',74:'mpt',11:'acc'};
-const SLOTS=[[1,'Weapon'],[2,'Armor'],[3,'Accessory'],[4,'Secondary'],[6,'Orb'],[7,'Main Treasure'],[8,'Secondary Treasure 1'],[9,'Secondary Treasure 2'],[10,'Secondary Treasure 3']];
+const SLOTS=[[1,'Weapon'],[2,'Armor'],[3,'Accessory'],[4,'Secondary'],[6,'Orb'],[7,'Main Treasure'],[8,'Secondary Treasure 1'],[9,'Secondary Treasure 2'],[10,'Secondary Treasure 3'],[5,'Artifact']];
 const KIND={10:['Ring','hp'],11:['Earring','atk'],12:['Necklace','mdef'],13:['Bracelet','pdef']};
-const GRADE={1001:'Common',2001:'Uncommon',3001:'Rare',4001:'Heroic',5001:'Ancient',6001:'Legendary',6002:'Legendary Treasure',7001:'Mystical',9001:'Technomagic',9011:'Restored Technomagic',90001:'Unique Weapon',90003:'Class Weapon',90004:'Unique Treasure',90005:'Unique Gear'};
+const GRADE={1001:'Common',2001:'Uncommon',3001:'Rare',4001:'Heroic',5001:'Ancient',6001:'Legendary',6002:'Legendary Treasure',7001:'Mystical',9001:'Technomagic',9011:'Restored Technomagic',90001:'Unique Weapon',90002:'Artifact',90003:'Class Weapon',90004:'Unique Treasure',90005:'Unique Gear'};
 const LINES={1001:0,2001:1,3001:2,4001:3,5001:3,6001:4,6002:4,7001:4,9001:2,9011:2,90004:2};
 const PTS=[0,10,25,45,65,90];
 const part=s=>s>7&&s<11?7:s,stat=(s,sub)=>({1:'atk',2:'pdef',4:'mdef',6:'hp',7:'hp',11:'pdef',13:'mdef',14:'hp'})[s]||KIND[sub||11][1];
@@ -26,7 +26,7 @@ const items=(D,s,cls)=>{const o=[];for(const t of Object.keys(D.gear[part(s)]).m
 const opts=(D,s,g)=>D.ol[D.oi[[part(s),g.t,g.d]]]||{};
 const range=(r,star)=>r.length>2?r.slice(star*2,star*2+2):r;
 function main(D,s,cls,g,level){
-  if(s>7&&s<11)return 0;const b=D.base1?.[g.k]?.base??at(D,s,cls,g);if(b==null)return 0;
+  if(s===5||s>7&&s<11)return 0;const b=D.base1?.[g.k]?.base??at(D,s,cls,g);if(b==null)return 0;
   const u=D.up[g.d][g.star];return T(b*(g.d>90000?u[level-1]:u[{atk:0,hp:1}[stat(s,g.sub)]??2])/1000)}
 function sheet(D,h,g){
   const B=D.base[g.code],lv=h.level-1,base={},pct={},flat={},gear={};
@@ -45,9 +45,11 @@ function sheet(D,h,g){
   const out={};for(const k of new Set([...Object.keys(NAME).map(k=>k.replace(/P$/,'')),...Object.keys(base)])){
     const b=(base[k]||0)+(gear[k]||0);out[k]=T(b*(1000+(pct[k+'P']||0))/1000)+(flat[k]||0)}
   return {hero,gear,pct,flat,out,count}}
-// Perks work like passive skills, so they apply in battle on top of the stat sheet.
-function perks(D,h,digit){const o={};for(const p of h.perks||[]){const e=D.perks[p]?.[2];if(!e)continue;
+// What an artifact does at its star level: [text, bonuses that always apply].
+const artifact=(D,i)=>{const l=D.art?.[i?.k];return l?.[Math.min(i.star||0,l.length-1)]};
+// Perks and artifacts work like passive skills, so they apply in battle on top of the stat sheet.
+function perks(D,h,digit){const o=h.manual?{}:{...artifact(D,h.gear?.[5])?.[1]};for(const p of h.perks||[]){const e=D.perks[p]?.[2];if(!e)continue;
   for(const [k,v] of Object.entries(e))if(k==='sb'){if(e.s===digit)o.sb=(o.sb||0)+v}else if(k!=='s')o[k]=(o[k]||0)+v}return o}
 const cost=t=>t===0?10:15,points=(D,h,g)=>(h.perks||[]).reduce((n,p)=>n+(D.base[g.code][6][0].includes(p)?10:15),0);
-globalThis.Stats={cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,perks,cost,points};
+globalThis.Stats={cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,artifact,perks,cost,points};
 })();
