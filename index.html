@@ -367,7 +367,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=3" id="ver"></script>
+<script src="stats.js?v=4" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -559,7 +559,9 @@ const art=(sh,n)=>`--a:url(art/_i${sh}.webp) ${cell(n,20,RN.rows[sh])}/2000% ${R
 // Items a hero can wear in a slot, best first. Unique items belong to one hero.
 const fits=(g,x)=>!x.who||x.who===g.cls||x.who===g.code||x.who===RN.arm[g.cls],sub=s=>s>7&&s<11,inSlot=(x,s)=>sub(s)?x.d===90004:x.s===s,pool=(g,s)=>Object.values(IT).filter(x=>inSlot(x,s)&&fits(g,x)).sort((a,b)=>(b.d>90000)-(a.d>90000)||b.t-a.t||b.d-a.d||(a.sub||0)-(b.sub||0)||a.k.localeCompare(b.k,'en',{numeric:true}));
 // Older saves only stored tier and grade, so give them the first real item that matches.
-function adopt(g,s,i){const x=IT[i.k];if(x&&inSlot(x,s)&&fits(g,x))return;delete i.k;const l=pool(g,s).filter(x=>x.t===i.t&&x.d===i.d&&(!x.sub||x.sub===(i.sub||11))),y=sub(s)?l[s-7]:l.find(x=>x.set===(i.set||0))||l[0];if(y)wear(i,y)}
+// The game's files hold gear up to T8, but only T6 can be obtained.
+const TOP=6;
+function adopt(g,s,i){const x=IT[i.k];if(x&&inSlot(x,s)&&fits(g,x))return;delete i.k;const cut=i.d<9000&&i.t>TOP;if(cut){i.t=TOP;i.d=Math.min(i.d,6001)}const l=pool(g,s).filter(x=>x.t===i.t&&x.d===i.d&&(!x.sub||x.sub===(i.sub||11))),y=sub(s)?l[s-7]:l.find(x=>x.set===(i.set||0))||l[0];if(y)wear(i,y);if(y&&cut)refit(i,s)}
 function wear(i,x){i.k=x.k;i.t=x.t;i.d=x.d;if(x.sub)i.sub=x.sub;if(GD.sets[x.set])i.set=x.set;else delete i.set}
 // The game allows each unique treasure only once across the main and secondary slots.
 const twin=(h,s,k)=>IT[k].d===90004&&[7,8,9,10].find(n=>n!==s&&h.gear[n]?.k===k);
@@ -947,7 +949,7 @@ async function load(){
 async function gameData(){
   const j=u=>fetch(u+VER).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
-  try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO'))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
+  try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO')&&(d>=9000||t<=TOP))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
   draw();if(!$('ros').hidden)roster()}
 function start(d){
