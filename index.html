@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>King's Raid damage calculator</title>
+<meta name="description" content="A damage calculator for King's Raid styled like the game's hero screen. Pick one of 103 heroes, see the 3D model, portrait and skill icons, then set stats, skill level and enemy debuffs to see normal, crit and average damage. Shows each damage step and which stat to raise next. Also has a hero list with class filters and a searchable status effect list with stacking and synergies. A theorycrafting tool or DPS calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f3ead9;--soft:#b9b3ab;--gold:#e9c98f;--line:#4d4a50;--field:#12141d;--panel:#1d202b;--blue:#7fb8ff;--hit:#ffd27a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#10121a;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#10121a99,#10121ae6 70%),url(art/_bg.webp) center/cover}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0;color:var(--gold)}
+h1{font-size:clamp(22px,3vw,30px)}h2{font-size:22px;margin-bottom:14px;padding-bottom:12px;background:url(art/_line.webp) left bottom/220px 12px no-repeat}
+p{margin:0}.soft{color:var(--soft);font-size:14px}
+.wrap{max-width:1320px;margin:auto;padding-inline:max(14px,2.5vw)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{background:#151823ee;border-bottom:2px solid #8f7347;box-shadow:0 1px 0 #e9c98f55}
+header .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:8px}
+button,nav a{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;min-height:48px;padding:8px 12px;border:solid transparent;border-width:0 14px;background:none;border-image:url(art/_btn.webp) 0 50 fill/0 28px;display:inline-flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
+button:hover,nav a:hover{filter:brightness(1.2)}
+nav{display:flex;flex-wrap:wrap}
+nav a,.tabs button{border-image:url(art/_taboff.webp) 0 50 fill/0 25px;color:var(--soft);min-height:50px}
+nav a[aria-current],.tabs button[aria-selected=true]{border-image:url(art/_tabon.webp) 0 90 fill/0 45px;color:var(--gold)}
+button.gold{border-image-source:url(art/_btngold.webp);border-image-slice:0 57 fill;color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel{border:solid transparent;border-width:22px 24px;border-image:url(art/_box.webp) 50 60 fill/42px 50px;padding:4px}
+.saved{display:flex;gap:8px;overflow-x:auto;padding-block:4px 8px}
+.card{flex:none;width:78px;min-height:0;padding:0;border:2px solid #6d5a3c;border-image:none;background:#12141d;display:block;color:var(--soft);font-size:13px}
+.card span{display:block;padding:4px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card i{display:block;aspect-ratio:4/5;background:#232736 url(art/_portraits.webp) no-repeat;background-size:1200% 900%}
+.card i.none{background:url(art/_all.webp) center/60% no-repeat}
+.card[aria-pressed=true]{border-color:#ffe2a6;color:var(--gold);box-shadow:0 0 12px #e9c98f88}
+.card.plus{color:var(--gold)}.card.plus i{background:none;display:grid;place-items:center;font:400 40px/1 Marcellus,serif}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px;padding-block:8px 20px;align-items:start;grid-template-rows:auto 1fr}
+.stage{position:relative;height:clamp(400px,64vh,640px);overflow:hidden;background:radial-gradient(60% 45% at 50% 60%,#e9c98f2e,transparent),linear-gradient(transparent 60%,#0b0d13cc)}
+.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%}
+.stage canvas{touch-action:pan-y;cursor:grab}.stage img{object-fit:contain;object-position:bottom}
+.stage::after{content:"";position:absolute;left:50%;bottom:0;width:min(100%,560px);aspect-ratio:770/88;transform:translateX(-50%);background:url(art/_floor.webp) center/100% 100%;pointer-events:none}
+.who{position:absolute;left:8px;top:8px;z-index:1;display:grid;grid-template-columns:52px auto;gap:0 10px;align-items:center;text-shadow:0 1px 4px #000;pointer-events:none}
+.who img{position:static;width:52px;height:52px;grid-row:span 2}.who h2{background:none;margin:0;padding:0;font-size:clamp(26px,4vw,38px)}
+.who p{color:var(--soft);font-size:14px}
+.stars{position:absolute;left:8px;top:72px;z-index:1;display:flex}
+.stars button,.moves button{pointer-events:auto}
+.stars button{width:36px;min-height:44px;padding:0;border:0;border-image:none;background:url(art/_starbg.webp) center/30px no-repeat}
+.stars button.on{background-image:url(art/_star.webp);background-size:34px}
+.moves{position:absolute;right:4px;top:4px;z-index:1;display:grid;justify-items:end}
+.moves button{font-size:14px;min-height:44px}
+.load{position:absolute;inset:auto 0 45%;text-align:center;z-index:1;color:var(--gold);text-shadow:0 1px 4px #000}
+.bar4{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-start;margin-top:12px}
+.sk{width:82px;min-height:0;padding:0;border:0;border-image:none;display:block;font-size:13px;color:var(--soft)}
+.sk i{display:block;width:70px;height:70px;margin:0 auto 4px;border:3px solid #6d5a3c;border-radius:12px;background:#12141d url(art/_skills.webp) no-repeat;background-size:2000% 2100%}
+.sk i.none{background:url(art/_star.webp) center/40px no-repeat #12141d}
+.sk[aria-pressed=true]{color:var(--gold)}.sk[aria-pressed=true] i{border-color:#ffe2a6;box-shadow:0 0 14px #ffd27acc}
+.tip{margin-top:12px;border:solid transparent;border-width:14px;border-image:url(art/_tip.webp) 20 fill/18px;font-size:15px}
+.tip h3{font-size:19px}.tip b{color:var(--hit);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--blue);font-size:14px;margin-block:2px 6px}
+.res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 12px;position:sticky;top:0;z-index:3}
+.res div{font-size:13px;color:var(--soft)}.res b{display:block;font:400 18px/1.2 Marcellus,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.res .main{grid-column:1/-1;font-size:14px}.res .main b{font-size:clamp(34px,5vw,48px);color:var(--hit);text-shadow:0 0 18px #ff9b3a66}
+.tabs{display:flex;margin-block:8px 0}.tabs button{flex:1;padding-inline:0}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:0 12px;align-items:center;padding-block:7px;border-top:1px solid #393a44}
+.f:first-child{border:0}.f small{display:block;color:var(--soft);font-size:13px;line-height:1.35}
+.f.t{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.f label{font-weight:600;font-size:15px}
+input:not([type=range]):not([type=checkbox]),select{font:16px Figtree,system-ui,sans-serif;width:100%;min-height:44px;padding:8px 10px;border:1px solid #7d6743;border-radius:4px;background:var(--field);color:var(--ink)}
+input[type=range]{grid-column:1/-1;width:100%;height:34px;margin:0;accent-color:#d9b06a;cursor:pointer}
+input[type=checkbox]{width:28px;height:28px;accent-color:#d9b06a;justify-self:end;margin:8px}
+.side{grid-column:2;grid-row:1/3}.two{align-self:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding-block:6px;font-size:15px}
+.bar i{grid-column:1/-1;height:12px;background:#0c0e15;border:1px solid #6d5a3c;display:block}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(#8cc2ff,#2c67c9);transition:width .15s}
+.bar i.end::before{background:linear-gradient(#ffe3a3,#c98a32)}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums}.bar small{color:var(--soft);font-size:13px}
+.find{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-block:0 12px}.find label{font-weight:600;font-size:14px}
+.cls{display:flex;flex-wrap:wrap;gap:4px;margin-block:4px 8px}
+.cls button{width:58px;height:58px;padding:0;border:0;border-image:none;background:center/50px no-repeat;opacity:.5}
+.cls button[aria-pressed=true]{opacity:1;filter:drop-shadow(0 0 6px #ffd27a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}.grid .card{width:auto;position:relative}
+.grid .card img{position:absolute;left:2px;top:2px;width:26px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px 32px}.rules p{font-size:15px}.rules b{display:block;font-size:17px;color:var(--gold)}
+.e{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,2fr);gap:4px 18px;padding-block:12px;border-top:1px solid #393a44;font-size:15px}
+.e>i{width:44px;height:44px;border:1px solid #6d5a3c;background:#12141d}.e>i u{display:block;width:48px;height:48px;margin:-3px;background:url(art/_status.webp) no-repeat}
+.e h3{font-size:18px}.e small{color:var(--soft);font-size:13px;display:block}.e p.y{color:var(--hit);font-weight:600}
+main{padding-block:16px 24px}footer{padding-block:4px 32px}footer p+p{margin-top:8px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;background:#1d202b;border:1px solid var(--gold);padding:6px 8px 6px 16px;max-width:94vw}
+@media(max-width:960px){.game{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.side{grid-column:1;grid-row:auto}.stage{height:min(58vh,480px)}}
+@media(max-width:760px){.who{max-width:calc(100% - 124px)}.stars{top:92px}.bar4{gap:6px}.sk{width:76px}.sk i{width:64px;height:64px}.e{grid-template-columns:44px minmax(0,1fr)}.e p{grid-column:2}.find{grid-template-columns:minmax(0,1fr)}nav a{padding-inline:4px}.panel{border-width:18px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>King's Raid damage calculator</h1>
+<nav aria-label="Pages"><a href="#calculator" id="nCalc">Calculator</a><a href="#heroes-list" id="nRos">Heroes</a><a href="#effects" id="nFx">Status effects</a></nav>
+</div></header>
+<main class="wrap">
+<div id="calc">
+<div class="saved" id="heroes" role="group" aria-label="Your heroes"></div>
+<p class="soft" id="status" role="status">Loading saved heroes…</p>
+<div class="game">
+<section aria-label="Hero">
+<div class="stage" id="stage">
+<div class="who"><img id="hCls" alt=""><h2 id="hName"></h2><p id="hTitle"></p></div>
+<div class="stars" id="stars" role="group" aria-label="Awakening stars"></div>
+<div class="moves" id="moves"></div>
+<img id="art" alt=""><canvas id="view" tabindex="0" aria-label="3D hero model. Drag or use the arrow keys to turn it." hidden></canvas>
+<p class="load" id="load" role="status"></p>
+</div>
+<div class="bar4" id="skills" role="group" aria-label="Skills"></div>
+<div class="tip" id="tip"></div>
+</section>
+<section class="side" aria-label="Damage and stats">
+<div class="panel res">
+<div class="main"><span id="mainLabel">Average hit</span><b id="oAvg"></b></div>
+<div>Normal<b id="oNorm"></b></div><div>Crit<b id="oCrit"></b></div><div><span id="useLabel">Per use</span><b id="oUse"></b></div><div>Per second<b id="oSec"></b></div>
+</div>
+<div class="tabs" role="tablist" id="tabs"><button role="tab" data-t="fHero" id="tHero">Hero</button><button role="tab" data-t="fSkill" id="tSkill">Skill</button><button role="tab" data-t="fEnemy" id="tEnemy">Enemy</button></div>
+<div class="panel">
+<div data-p="fHero" role="tabpanel" aria-labelledby="tHero"><div id="fHero"></div><div class="row" style="margin-top:12px"><button id="linkHero"></button><button id="copyHero">Duplicate</button><button id="delHero">Delete hero</button></div></div>
+<div data-p="fSkill" role="tabpanel" aria-labelledby="tSkill"><div id="fSkill"></div><div class="row" style="margin-top:12px"><button id="addSkill">Add custom skill</button><button id="delSkill">Delete skill</button></div></div>
+<div data-p="fEnemy" role="tabpanel" aria-labelledby="tEnemy"><div id="fEnemy"></div></div>
+</div>
+</section>
+<div class="two">
+<section class="panel"><h2>What happens to a crit</h2><div id="steps"></div></section>
+<section class="panel"><h2>What to raise next</h2><div id="next"></div><div class="row" style="margin-top:12px"><button id="pin">Pin this result</button><span id="cmp" role="status"></span></div></section>
+</div>
+</div>
+</div>
+<section id="ros" class="panel" hidden>
+<h2 id="rosH">Choose a hero</h2>
+<div class="find"><div><label for="rq">Search</label><input id="rq" type="search" placeholder="Name, title or skill"></div><div><label for="rt">Damage type</label><select id="rt"><option value="">Any</option><option value="p">Physical</option><option value="m">Magic</option></select></div><div style="align-self:end"><button id="blank">Add a blank hero</button></div></div>
+<div class="cls" id="rc" role="group" aria-label="Class"></div>
+<p class="soft" id="rn" role="status"></p>
+<div class="grid" id="rl"></div>
+</section>
+<section id="fx" class="panel" hidden>
+<h2>How stacking works</h2>
+<div class="rules">
+<p><b>Same hero, same effect</b>Adds stacks up to the limit and restarts the timer. At the limit, it only restarts the timer.</p>
+<p><b>Two heroes, same effect</b>Each hero normally keeps a separate copy with its own stacks and timer. Some skills are set to share one copy.</p>
+<p><b>Different effects, same stat</b>They add together. +25% and +20% M.DMG taken make +45%.</p>
+<p><b>Stun, Freeze and other control</b>One copy, no stacks. A shorter one from the same hero does not replace a longer one.</p>
+</div>
+<div class="find" style="margin-top:24px"><div><label for="fxq">Search</label><input id="fxq" type="search" placeholder="Poison, M.DEF, Heal Rate"></div><div><label for="fxc">Type</label><select id="fxc"></select></div><div><label for="fxs">Stacking</label><select id="fxs"><option value="">Any</option><option value="y">Stacks</option><option value="n">Does not stack</option><option value="s">Has a synergy</option></select></div></div>
+<p class="soft" id="fxn" role="status"></p>
+<div id="fxl"></div>
+<p class="soft" style="margin-top:20px">From the installed game's skill text and effect tables. "Limit in tooltip" means the number changes by skill, so check the hero's tooltip. "Not stated" means the text gives no stacking rule. None of this has been tested in a fight.</p>
+</section>
+</main>
+<footer class="wrap soft" id="foot">
+<p>The formula and soft caps were read from the installed game files. They have not been checked against real hits yet, so compare a few of your own before relying on them.</p>
+<p>Skill tooltips in the form <b>base × (0.7 + 0.3 × skill level × awakening) + ATK %</b> are supported. Per second counts one use every cooldown and leaves out attack speed, mana and cast time.</p>
+<p>This is an unofficial fan tool. Hero art, models, icons and skill text come from King's Raid and belong to its owners. Your heroes are saved in this browser only. A "?" in skill text is a value the game files keep hidden. Skill effects are the game's own particles, but their timing and position here are estimated. Skills without their own animation use the attack motion.</p>
+</footer>
+<div id="toast" hidden><span id="toastText"></span><button id="undo">Undo</button></div>
+<script>
+{
+const LV=[222,306,391,476,561,645,730,815,900,984,1149,1315,1480,1646,1811,1977,2142,2308,2473,2639,2871,3104,3337,3570,3802,4035,4268,4501,4734,4966,5378,5791,6203,6616,7028,7441,7853,8266,8678,9091,9819,10548,11276,12005,12733,13462,14191,14919,15648,16376,22346,28316,34287,40257,46227,52198,58168,64139,70109,76079,84311,92544,100777,109010,117243,125476,133709,141942,150175,158408,162901,167395,171888,176382,180875,185369,189862,194356,198850,203343,203841,204340,204839,205337,205836,206335,206834,207332,207831,208330,208828,209327,209826,210325,210824,211322,211821,212320,212819,213318,213816,214315,214814,215312,215811,216310,216809,217307,217806,218305,218803,219302,219801,220300,220798,221297,221796,222294,222793,223292,223791,224289,224788,225287,225785,226284,226783,227282,227780,228279,228778,229277,229775,230274,230773,231271,231770,232269,232768,233266,233765,234264,234762,235261,235760,236259,236757,237256,237755,238253,238752,239251,239750,240248,240747,241246,241744,242243,242742,243241,243739,244238,244737,245236,245734,246233,246732,247230,247729,248228,248727,249225,249724,250223,250721,251220,251719,252218,252716,253215,253714,254212,254711,255210,255709,256207,256706,257205,257704,258202,258701,259200,259698,260197,260696,261195,261693,262192,262691,263189];
+const AWK=[1,2,3.5,5.5,8],T=Math.trunc,$=i=>document.getElementById(i);
+// Soft caps and step order mirror the game's integer math, where 1000 = 100%.
+const soft=x=>x<=450?x:x<=1000?T(x*409/1000)+266:900-T(9e8/(2*x*x+1000*x+1e6));
+const shred=s=>s>=-500?s:-1000+T(1e9/(2*s*s-1000*s+1e6));
+function calc(h,s,e,crit){
+  const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),out=[];
+  const atk=mul(h.atk,1000+pc(h.atkBuff));
+  const amount=T(s.base*(0.7+0.3*s.level*AWK[h.star-1])+atk*s.atk/100);
+  let d=mul(amount,1000+pc(h.skillBonus));
+  out.push(['Skill amount',d,'']);
+  if(crit){const m=2000+pc(h.critDmg)+pc(e.critTaken);d=mul(d,m);out.push(['Crit',d,'× '+m/1000])}
+  d=Math.max(d,T(amount*20/1000),1);
+  const ch=shred(pc(e.defBuff)-pc(e.defDown)),pen=soft(h.pen+s.pen);
+  const left=mul(mul(e.def,1000+ch),1000-pen),blk=Math.min(T(900*left/LV[h.level-1]),900);
+  d=mul(d,1000-blk);out.push(['Defense',d,blk/10+'% blocked, '+left.toLocaleString()+' defense left']);
+  if(e.block){d=mul(d,1000-Math.min(500+pc(e.blockPower),1000));out.push(['Block',d,''])}
+  const amp=pc(e.taken)+pc(h.dmgBonus);d=mul(d,1000+amp);out.push(['Damage taken and bonuses',d,'+'+amp/10+'%']);
+  const r=mul(1000-soft(e.tough),1000-pc(e.reduce));
+  if(e.tough||e.reduce){d=mul(mul(d,1000-soft(e.tough)),1000-pc(e.reduce));out.push(['Toughness and reduction',d,'× '+r/1000])}
+  return {d:Math.max(d,1),out,blk,ch,pen};
+}
+const avg=(h,s,e)=>{const c=Math.min(h.critRate,100)/100;return calc(h,s,e,0).d*(1-c)+calc(h,s,e,1).d*c};
+
+const F={
+ fHero:[['name','Name','text'],['type','Damage type','type'],['level','Level',1,200,1],['star','Awakening stars',1,5,1],['atk','ATK',0,300000,100],['atkBuff','ATK buffs %',0,300,1,'Leave at 0 if your ATK already includes them'],['pen','Penetration',0,3000,10,1],['critRate','Crit chance %',0,100,1,'Only used for the average'],['critDmg','Extra crit damage %',0,400,1,'On top of the 200% base'],['dmgBonus','Damage bonus %',0,300,1,'Adds with damage taken'],['skillBonus','Skill damage bonus %',0,300,1]],
+ fSkill:[['name','Name','text'],['base','Base number',0,3000,1,'The first number in the tooltip'],['atk','% of ATK',0,2000,1],['level','Skill level',1,150,1],['pen','Extra penetration',0,2000,10],['hits','Hits per use',1,30,1],['cd','Cooldown, seconds',0,60,.1]],
+ fEnemy:[['name','Name','text'],['def','Defense',0,600000,500,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,200,1,1],['defBuff','Defense buffs %',0,200,1],['taken','Damage taken increase %',0,200,1],['critTaken','Crit damage taken %',0,200,1],['tough','Toughness',0,3000,10],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
+const uid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const newSkill=n=>({name:n,base:100,atk:100,level:1,pen:0,hits:1,cd:10});
+const newHero=n=>({id:uid(),name:n,type:'Magic',level:100,star:5,atk:50000,atkBuff:0,pen:0,critRate:50,critDmg:0,dmgBonus:0,skillBonus:0,skills:[newSkill('Skill 1')],enemy:{name:'Boss',def:200000,defDown:0,defBuff:0,taken:0,critTaken:0,tough:0,reduce:0,block:false,blockPower:0}});
+function sample(){const h=newHero('Lorraine');h.sample=true;h.code='Lorraine';h.pen=300;h.critDmg=50;h.atk=60000;
+ h.enemy.name='Sample boss';h.enemy.defDown=14;h.enemy.taken=25;return h}
+let S={heroes:[sample()],cur:0,sk:0,pin:null},db=null,ready=false,gone=null,timer,tt;
+let G=[],ICON={},view=null,shown=null,linking=null,cls='';
+const dirty=new Set(),dels=new Set();
+const H=()=>S.heroes[S.cur],K=()=>H().skills[S.sk],obj=b=>b==='fHero'?H():b==='fSkill'?K():H().enemy;
+const game=h=>G.find(g=>g.code===h.code),gsk=(h,s)=>game(h)?.sk.find(x=>x.id===s.sid);
+const say=t=>$('status').textContent=t,fmt=n=>Math.round(n).toLocaleString();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const cell=(n,cols,rows)=>`${n%cols/(cols-1)*100}% ${Math.floor(n/cols)/(rows-1)*100}%`;
+const face=h=>{const i=G.findIndex(g=>g.code===h.code);return i<0?'<i class="none"></i>':`<i style="background-position:${cell(i,12,9)}"></i>`};
+// Only amounts the text calls damage can be calculated; heals and buffs share the same format.
+const parts=s=>s.dmg.filter((d,i)=>{const [a,b]=s.desc.split('{'+i+'}');
+  return b!=null&&(/^\s*(\+[^{]{1,30}(\{\d\} )?|and \{\d\} )?\s*(as )?(of )?((additional|bonus|extra|more|fixed|true|Block-ignoring|DEF-ignoring) )*(P\.|M\.|Physical |Magic(al)? )?(DMG|damage|DoT)/i.test(b)||/(damage|DMG)([^.{]{0,40}(equal to|of|for)|( is)? (increases|increased|changes)( by| to)|\s+by)\s*$/i.test(a))});
+const fromGame=(g,level=1)=>g.sk.map(s=>({...newSkill(s.name),sid:s.id,base:parts(s)[0]?.base||0,atk:parts(s)[0]?.atk||0,level,cd:s.cd||0}));
+const go=p=>{if(location.hash===p)route();else location.hash=p};
+// One save runs at a time; anything changed meanwhile goes in the next pass.
+let saving=false;
+async function flush(){
+  if(!ready||saving)return;saving=true;
+  try{
+    while(dirty.size||dels.size){
+      for(const id of [...dels]){await db.doc('heroes/'+id).delete();dels.delete(id)}
+      for(const id of [...dirty]){dirty.delete(id);const h=S.heroes.find(x=>x.id===id);
+        if(h)try{await db.doc('heroes/'+id).set(JSON.parse(JSON.stringify(h)))}catch(e){dirty.add(id);throw e}}
+    }
+    say('All changes saved');
+  }catch(e){say('Could not save. Your changes are still here; edit anything to try again.')}
+  saving=false;
+}
+function touch(h=H()){delete h.sample;dirty.add(h.id);if(ready){say('Saving…');clearTimeout(timer);timer=setTimeout(flush,700)}}
+function toast(t,fn){$('toastText').textContent=t;gone=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+
+
+function card(h,name,on){const b=document.createElement('button');b.className='card';b.innerHTML=face(h)+'<span></span>';b.lastChild.textContent=name;if(on!=null)b.setAttribute('aria-pressed',on);return b}
+function drawChips(){
+  const plus=document.createElement('button');plus.className='card plus';plus.innerHTML='<i>+</i><span>Add hero</span>';plus.onclick=()=>{linking=null;go('#heroes-list')};
+  $('heroes').replaceChildren(...S.heroes.map((h,i)=>{const b=card(h,h.name||'Unnamed',i===S.cur);b.onclick=()=>{S.cur=i;S.sk=0;S.pin=null;draw()};return b}),plus);
+  const h=H(),g=game(h);
+  $('skills').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button'),n=g?g.sk.findIndex(x=>x.id===s.sid):-1;b.className='sk';b.setAttribute('aria-pressed',i===S.sk);
+    b.innerHTML=(n<0?'<i class="none"></i>':`<i style="background-position:${cell(G.indexOf(g)*4+n,20,21)}"></i>`)+'<span></span>';b.lastChild.textContent=s.name||'Unnamed';
+    b.onclick=()=>{S.sk=i;S.pin=null;draw();if(n>=0&&shown===h.code)view?.play('Skill'+(n+1),n+1)};return b}));
+  $('hName').textContent=h.name||'Unnamed';$('hTitle').textContent=g?[g.title.replace(new RegExp('\\s*'+g.name+'$'),''),g.name===h.name?'':g.name,g.cls].filter(Boolean).join(', '):'Custom hero';
+  $('hCls').src='art/_'+(g?g.cls.toLowerCase():'all')+'.webp';$('linkHero').textContent=g?'Change game hero':'Choose game hero';stage()}
+function stage(){
+  const h=H(),g=game(h),c=g?.code||null,flat=S.flat||!g?.mdl;
+  $('art').hidden=!c||(!flat&&shown===c);if(c&&!$('art').src.endsWith('/'+c+'.webp'))$('art').src='art/'+c+'.webp';
+  $('view').hidden=flat||shown!==c;
+  const mv=[];
+  if(g?.mdl)mv.push([S.flat?'Show 3D':'Show art',()=>{S.flat=!S.flat;stage()}]);
+  if(!flat&&shown===c)for(const [l,n] of [['Idle','Idle'],['Ready','Astand'],['Attack','Attack'],['Victory','Victory']])if(g.clips.includes(n))mv.push([l,()=>view.play(n)]);
+  $('moves').replaceChildren(...mv.map(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=f;return b}));
+  if(!c){$('load').textContent=G.length?'Choose a game hero in the Hero tab to see its model and skills.':'';return}
+  if(flat||shown===c||stage.busy===c){if(flat)$('load').textContent='';return}
+  stage.busy=c;$('load').textContent='Loading 3D model…';
+  (async()=>{
+    try{
+      if(!view)view=(await import('./viewer.js')).create($('view'));
+      if(!await view.show(c))return;
+      stage.busy=null;shown=c;$('load').textContent='';stage();
+    }catch(e){console.warn(e);if(stage.busy===c){stage.busy=null;$('load').textContent='The 3D model could not load, so this is the hero art.'}}
+  })()}
+function build(){
+  for(const b in F)$(b).innerHTML=F[b].map(([k,l,a,z,st,hint])=>{const id=b+'-'+k;
+    if(a==='text')return `<div class="f t"><label for="${id}">${l}</label><input id="${id}" data-b="${b}" data-k="${k}" maxlength="60"></div>`;
+    if(a==='type')return `<div class="f t"><label for="${id}">${l}</label><select id="${id}" data-b="${b}" data-k="${k}"><option>Magic</option><option>Physical</option></select></div>`;
+    if(a==='check')return `<div class="f"><label for="${id}">${l}</label><input type="checkbox" id="${id}" data-b="${b}" data-k="${k}"></div>`;
+    return `<div class="f"><label for="${id}">${l}${hint?`<small id="${id}-h">${hint===1?'':hint}</small>`:''}</label><input type="number" inputmode="decimal" id="${id}" data-b="${b}" data-k="${k}" min="${a}" step="any"><input type="range" id="${id}-r" aria-label="${l} slider" data-b="${b}" data-k="${k}" min="${a}" max="${z}" step="${st}"></div>`}).join('')}
+function fill(){for(const b in F)for(const [k,,a] of F[b]){const v=obj(b)[k],e=$(b+'-'+k);if(a==='check')e.checked=v;else e.value=v;const r=$(b+'-'+k+'-r');if(r)r.value=v}}
+
+function draw(){drawChips();fill();tab();show()}
+function tab(t){if(t)S.tab=t;const c=S.tab||'fHero';for(const b of $('tabs').children){const on=b.dataset.t===c;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
+  for(const p of document.querySelectorAll('[data-p]'))p.hidden=p.dataset.p!==c}
+$('tabs').onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t);
+$('tabs').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const l=[...$('tabs').children],b=l[(l.indexOf(e.target)+d+3)%3];tab(b.dataset.t);b.focus()};
+function tip(){
+  const h=H(),s=K(),x=gsk(h,s);$('tip').hidden=!x;if(!x)return;
+  const part=d=>`${d.base.toLocaleString()} + ${d.atk}% of ATK`,amt=d=>fmt(T(d.base*(.7+.3*s.level*AWK[h.star-1])+h.atk*(1+h.atkBuff/100)*d.atk/100));
+  $('tip').innerHTML=`<h3>${esc(x.name)}</h3><div class="meta">${x.passive?'<span>Passive</span>':`<span>Mana ${x.mana}</span><span>Cooldown ${x.cd} s</span>`}</div><p>${esc(x.desc).replace(/\{(\d+)\}/g,(m,i)=>x.dmg[i]?`<b>${amt(x.dmg[i])}</b> (${part(x.dmg[i])})`:'?').replace(/\n/g,'<br>')}</p>`;
+  const ps=parts(x);if(ps.length>1){const r=document.createElement('div');r.className='row';r.style.marginTop='8px';
+    r.append('Calculate:',...ps.map(d=>{const b=document.createElement('button');b.textContent=part(d);if(s.base===d.base&&s.atk===d.atk){b.className='gold';b.setAttribute('aria-pressed',true)}b.onclick=()=>{s.base=d.base;s.atk=d.atk;S.pin=null;touch();fill();show()};return b}));$('tip').append(r)}
+  if(!ps.length)$('tip').insertAdjacentHTML('beforeend','<p class="soft" style="margin-top:8px">This skill has no damage formula in its text. Type numbers in the Skill tab if you know them.</p>')}
+function stars(){$('stars').replaceChildren(...[1,2,3,4,5].map(n=>{const b=document.createElement('button');b.className=n<=H().star?'on':'';b.setAttribute('aria-label',n+(n>1?' stars':' star'));b.setAttribute('aria-pressed',n===H().star);b.onclick=()=>{H().star=n;touch();fill();show();$('stars').children[n-1].focus()};return b}))}
+function show(){
+  const h=H(),s=K(),e=h.enemy,n=calc(h,s,e,0),c=calc(h,s,e,1),a=avg(h,s,e);
+  $('oAvg').textContent=fmt(a);$('oNorm').textContent=fmt(n.d);$('oCrit').textContent=fmt(c.d);
+  $('oUse').textContent=fmt(a*s.hits);$('oSec').textContent=s.cd>0?fmt(a*s.hits/s.cd):'–';
+  $('useLabel').textContent=s.hits>1?'Per use, '+s.hits+' hits':'Per use';
+  $('fHero-pen-h').textContent='Ignores '+c.pen/10+'% defense'+(s.pen?' with this skill':'');
+  $('fEnemy-defDown-h').textContent='Total defense change is '+c.ch/10+'%';
+  const top=Math.max(...c.out.map(x=>x[1]),1);
+  $('steps').innerHTML=c.out.map(([l,v,t],i)=>`<div class="bar"><span>${l} <small>${t}</small></span><em>${fmt(v)}</em><i style="--w:${v/top*100}%" class="${i===c.out.length-1?'end':''}"></i></div>`).join('');
+  const up=(o,k,v)=>({...o,[k]:o[k]+v}),g=[
+    ['+10% ATK buffs',avg(up(h,'atkBuff',10),s,e)],['+200 penetration',avg(up(h,'pen',200),s,e)],['+10% defense reduction',avg(h,s,up(e,'defDown',10))],
+    ['+10% damage taken or bonus',avg(h,s,up(e,'taken',10))],['+10% crit damage',avg(up(h,'critDmg',10),s,e)],['+10% crit chance',avg(up(h,'critRate',10),s,e)],['+5 skill levels',avg(h,up(s,'level',5),e)]
+  ].map(([l,v])=>[l,(v/a-1)*100]).sort((x,y)=>y[1]-x[1]),m=Math.max(g[0][1],.01);
+  $('next').innerHTML=g.map(([l,v],i)=>`<div class="bar"><span>${l}</span><em>+${Math.max(0,v).toFixed(1)}%</em><i style="--w:${Math.max(0,v)/m*100}%" class="${i?'':'end'}"></i></div>`).join('');
+  tip();stars();
+  const p=S.pin;$('pin').textContent=p==null?'Pin this result':'Clear pin';
+  $('cmp').textContent=p==null?'Pin it, then change something to compare.':`Pinned ${fmt(p)}. Now ${a>=p?'+':'−'}${Math.abs((a/p-1)*100).toFixed(1)}%.`;
+}
+addEventListener('input',ev=>{const t=ev.target,{b,k}=t.dataset;if(!b)return;const o=obj(b);
+  if(t.type==='checkbox')o[k]=t.checked;
+  else if(t.type==='number'||t.type==='range'){
+    const f=F[b].find(x=>x[0]===k);let v=parseFloat(t.value);if(!isFinite(v))v=f[2];v=Math.max(f[2],v);
+    if(k==='star'||k==='level'||k==='hits')v=Math.round(v);if(k==='star')v=Math.min(5,v);if(b==='fHero'&&k==='level')v=Math.min(200,v);
+    o[k]=v;const id=b+'-'+k;if(t.type==='range')$(id).value=v;else $(id+'-r').value=v}
+  else o[k]=t.value;
+  touch();if(k==='name')drawChips();show()});
+addEventListener('change',ev=>{const t=ev.target;if(t.type==='number'&&t.dataset.b)t.value=obj(t.dataset.b)[t.dataset.k]});
+$('pin').onclick=()=>{S.pin=S.pin==null?avg(H(),K(),H().enemy):null;show()};
+$('copyHero').onclick=()=>{const h=JSON.parse(JSON.stringify(H()));h.id=uid();h.name=(h.name+' copy').slice(0,60);S.heroes.push(h);S.cur=S.heroes.length-1;touch(h);draw()};
+$('delHero').onclick=()=>{const i=S.cur,h=H();S.heroes.splice(i,1);dirty.delete(h.id);dels.add(h.id);if(!S.heroes.length)S.heroes.push(newHero('New hero'));S.cur=Math.min(i,S.heroes.length-1);S.sk=0;S.pin=null;draw();clearTimeout(timer);timer=setTimeout(flush,700);
+  toast('Deleted '+(h.name||'hero'),()=>{dels.delete(h.id);S.heroes.splice(i,0,h);S.cur=i;S.sk=0;touch(h);draw()})};
+$('delSkill').onclick=()=>{const h=H(),i=S.sk,s=h.skills[i];h.skills.splice(i,1);if(!h.skills.length)h.skills.push(newSkill('Skill 1'));S.sk=Math.min(i,h.skills.length-1);S.pin=null;touch();draw();
+  toast('Deleted '+(s.name||'skill'),()=>{h.skills.splice(i,0,s);touch(h);if(H()===h)S.sk=i;draw()})};
+$('undo').onclick=()=>{$('toast').hidden=true;gone&&gone();gone=null};
+
+
+$('linkHero').onclick=()=>{linking=H().id;go('#heroes-list')};
+$('addSkill').onclick=()=>{H().skills.push(newSkill('New skill'));S.sk=H().skills.length-1;S.pin=null;touch();draw();$('fSkill-name').select()};
+$('blank').onclick=()=>{linking=null;const h=newHero('New hero');S.heroes.push(h);S.cur=S.heroes.length-1;S.sk=0;S.pin=null;touch(h);draw();go('#calculator')};
+
+const CL=['Warrior','Knight','Archer','Mechanic','Wizard','Priest','Assassin'];
+$('rc').append(...['',...CL].map(c=>{const b=document.createElement('button');b.style.backgroundImage=`url(art/_${(c||'all').toLowerCase()}.webp)`;b.title=c||'All classes';b.setAttribute('aria-label',c||'All classes');b.dataset.c=c;b.onclick=()=>{cls=c;roster()};return b}));
+function roster(){
+  const q=$('rq').value.trim().toLowerCase(),t=$('rt').value;
+  for(const b of $('rc').children)b.setAttribute('aria-pressed',b.dataset.c===cls);
+  const l=G.filter(g=>(!cls||g.cls===cls)&&(!t||g.atk===t)&&(!q||[g.name,g.title,...g.sk.map(s=>s.name)].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
+  $('rosH').textContent=linking?'Choose the game hero to use':'Choose a hero to add';
+  $('rn').textContent=!G.length?'Loading heroes…':l.length?`${l.length} of ${G.length} heroes`:'No hero matches. Try a shorter word or another class.';
+  $('rl').replaceChildren(...l.map(g=>{const b=card(g,g.name);b.title=g.title;b.insertAdjacentHTML('beforeend',`<img src="art/_${g.cls.toLowerCase()}.webp" alt="${g.cls}">`);b.onclick=()=>pick(g);return b}))}
+function pick(g){
+  const type=g.atk==='p'?'Physical':'Magic',old=linking&&S.heroes.find(h=>h.id===linking);linking=null;
+  if(old){const was=game(old),ids=new Set(was?.sk.map(s=>s.id));const own=old.skills.filter(s=>!ids.has(s.sid));
+    if(!old.name||old.name==='New hero'||old.name===was?.name)old.name=g.name;
+    old.code=g.code;old.type=type;old.skills=[...fromGame(g,old.skills[0].level),...own];S.cur=S.heroes.indexOf(old);touch(old)}
+  else{const h=newHero(g.name);h.code=g.code;h.type=type;h.skills=fromGame(g);S.heroes.push(h);S.cur=S.heroes.length-1;touch(h)}
+  S.sk=Math.max(0,H().skills.findIndex(s=>s.base||s.atk));S.pin=null;draw();go('#calculator')}
+for(const i of ['rq','rt'])$(i).addEventListener('input',roster);
+
+const C='Control',D='Damage over time',W='Weakens enemies',B='Buff',R='Stacks a hero uses',L='Limit in tooltip',N='No',U='Not stated';
+// name, type, stacking, what it does, synergy
+const FX=[
+['Stun',C,N,'Cannot move, attack or use skills.','Shock makes Stuns last longer. Electrocute can lead to a Stun.'],
+['Freeze',C,N,'Cannot move, attack or use skills.','Frost makes Freeze last longer, and some ice skills hit frozen enemies harder.'],
+['Petrification',C,N,'Cannot move, attack or use skills.','Curse of Petrification turns into this if it is not dispelled in time.'],
+['Shackle',C,N,'Cannot move, attack or use skills. Bind may be the same effect, but the files do not confirm it.',''],
+['Knockdown',C,N,'Knocked to the ground. Cannot move, attack or use skills.',''],
+['Knockback',C,N,'Pushed away. Cannot move, attack or use skills while it lasts.',''],
+['Pull',C,N,'Dragged toward a point. Cannot move, attack or use skills while it lasts.',''],
+['Silence',C,N,'Cannot use skills. Can still move and use normal attacks.',''],
+['Charm',C,N,'Cannot use skills, and attacks its own allies with normal attacks. Passive skills are off too.',''],
+['Blind',C,N,'All attacks miss, both physical and magic. Can still move and cast.',''],
+['Banish',C,N,'Cannot act and cannot be targeted by either side.',''],
+['Sealed',C,U,'That one skill cannot be used.',"Skills that leave Pippi's or Pochi's Mark seal after use. Once all are sealed, another skill unseals them and gives Mana Charge."],
+['Shock',W,U,'Stuns last longer and all DMG taken goes up.','Triggered through Charge. Charge normally cannot be added during Shock.'],
+
+['Poison (basic)',D,'Up to 5','Damage every second.','Some equipment effects deal 20% more per Poison stack and cut M.DEF on poisoned enemies.'],
+['Poison (on skill hits)',D,L,'26% of ATK as M.DMG every second. Each stack also cuts Heal Rate and raises M.DMG taken.','Each stack helps every magic attacker, so it works as a magic debuff as well as damage.'],
+["Mediana's Special Poison",D,U,'Poison used by Mediana.','With an upgrade, poisoned enemies take more of all DMG, and other allies deal bonus P.DMG once a second.'],
+['Poison (dragon boss)',D,'Up to 100','Damage over time on your heroes. Also cuts crit chance and Lifesteal.','50 stacks block buffs. 100 stacks cause massive damage. Reaching 100% HP removes 50.'],
+['Ember',D,'Probably up to 10, more with an upgrade','30.8% of ATK plus a skill part as M.DMG every second.','10 stacks restore Mana on hit. Several skills add damage per stack, and 5 stacks can cut a cooldown on crit.'],
+['Burn (basic)',D,N,'M.DMG every second.',''],
+['Flame',D,L,'9.9% of ATK as M.DMG per tick, and lowers Heal Rate.','One skill gains 0.4% of ATK per stack. At 100 stacks, one ATK and DEF reduction doubles.'],
+['Eternal Blaze',D,U,'67% of ATK plus a skill part as P.DMG every second, and lowers Heal Rate.',''],
+['Ignite',W,U,'Lowers Heal Rate.',''],
+['Bleed (basic)',D,'Up to 20','P.DMG every second.','Some skills consume Bleed stacks for a burst.'],
+['Bleed (from Hack)',D,L,'18.4% of ATK as P.DMG every second.','Applied when the Grievous Wound finisher crits, which also resets Hack.'],
+['Grievous Wound',D,L,'61% of ATK as P.DMG every second.','A finisher consumes the stacks for 123% of ATK per set of stacks.'],
+['Wound',R,'Yes, limit not stated','Added by crits from one skill.','That skill and a follow-up deal 20% more per stack. The last hit of the follow-up uses them all.'],
+['Electrocute',D,N,'33.4% of ATK as M.DMG per tick.','Hitting an electrocuted enemy again can Stun it. The caster takes less damage for each electrocuted enemy.'],
+['Blood Curse',D,L+', no dispel','0.9% of ATK as M.DMG per tick, healing the caster for 10% of it.','Blood Zone deals 1% of ATK more per stack.'],
+['Curse of Pain',D,U,'35% of ATK as M.DMG every 0.4 sec.',''],
+['Shadow of Death',D,U,'23.9% of ATK as M.DMG every second, and lowers Heal Rate.',''],
+['Mark of Death',D,U,'9.6% of ATK plus a skill part as M.DMG every second, and raises all DMG taken.','Mark Enhancement adds more DMG taken per stack. One area skill deals 87% of ATK extra to marked enemies.'],
+['Tickle Tickle Potion',D,'Up to 50, no dispel','3.1% of ATK plus a skill part as P.DMG every 0.5 sec.',''],
+['Spectral Tornado',D,L,'104% of ATK plus a skill part as M.DMG per hit. Lowers ATK and raises all DMG taken.',''],
+['Belladonna Seed',D,U,'90% of ATK plus a skill part as M.DMG every second to nearby enemies. Lowers Heal Rate.',''],
+['Raging Magnetic Field',D,U+', no dispel','45% of ATK as M.DMG every second. Raises all DMG taken and makes control last longer.','Pairs well with any Stun or Freeze.'],
+['Soaking Blood',D,L,"Bursts after a delay for P.DMG and heals Erze.","Erze's skill hits add stacks. More stacks mean more hits in the burst."],
+['Overcharge orb damage',D,N,'58.9% of ATK as M.DMG every 0.5 sec.','The first orb also raises M.DMG taken and Stuns.'],
+["Lavril's Ectoplasm",D,U,'38% of ATK plus a skill part as M.DMG per tick. Raises all DMG taken and lowers crit resistance.','Good before crit-heavy skills.'],
+
+['Black Moon Mark',W,U,'+14.3% M.DMG taken.','With Silver Moon Mark it becomes Full Moon Mark.'],
+['Silver Moon Mark',W,U,'−15% M.DEF.','With Black Moon Mark it becomes Full Moon Mark.'],
+['Full Moon Mark',W,U,'−25% M.DEF and +25% M.DMG taken.','Needs Riheet and Ripine together. Unlocks Full Moon Execution, which explodes the mark.'],
+['Otherworldly Curse',W,L,'+1% M.DMG taken per stack.','Riheet and Ripine skills add damage per stack, and more when Full Moon Mark explodes.'],
+["Pippi's Mark",W,L,'Raises M.DMG taken per stack.','Enough stacks trigger 18.7% of ATK bonus M.DMG on hit.'],
+["Pochi's Mark",W,L,'Lowers ATK per stack.','Mana Charge raises the skill that applies it.'],
+["Puchi's Mark",W,U,'Lowers M.Block chance.','Helps every magic attacker avoid blocks.'],
+['Star Brand',W,'Up to 15, no dispel','+0.7% M.DMG taken per stack, 10.5% at most.',''],
+['Target Lock On',W,U+', no dispel','+20% M.DMG taken.',''],
+['Judgment Mark',W,U,'Raises M.DMG taken, or deals repeated M.DMG with extra penetration, depending on the skill.',''],
+['Blood Zone',W,U,'M.DMG every 0.5 sec, and raises M.DMG taken.','Deals more per Blood Curse stack.'],
+['Curse of Apoliox',W,U,'Lowers M.DEF and Heal Rate.',''],
+['Chill (Tyrfas)',W,'Up to 200, no dispel','Lowers M.DEF and Heal Rate on your heroes.',''],
+['Villain',W,U,'Raises P.DMG taken.',''],
+['Headwind',W,U,'Raises P.DMG taken.','One skill also lowers the damage the target deals to heroes.'],
+['Hunt Mark',W,U,'Raises P.DMG taken and lowers Heal Rate.','Enhanced Hunt Mark also lowers ATK Spd.'],
+['Manipulated',W,L,'Raises P.DMG taken and lowers Heal Rate per stack.',''],
+['Grudge of Hartnon',W,L+', no dispel','Raises P.DMG taken per stack.','The effect is multiplied on bosses.'],
+['Tears of Mr. Python',W,U+', no dispel','Cannot recover Mana, and takes more P.DMG.',''],
+['Spatial Barrier',W,U+', no dispel','Cannot receive buffs, and takes more P.DMG.',''],
+['Soul Mischief',W,L,'Raises all DMG taken and lowers Heal Rate per stack.',''],
+['Charge (on enemies)',W,'Up to 30','Raises all DMG taken per stack.','Linked to Shock.'],
+['Perfect Aim',W,U,'Rodina attacks this enemy first and deals more to it.','Boosts Penetration Shot, Focused Fire and Rapid Shot.'],
+['Dark Corrosion',W,U,"Lowers ATK Spd, and Kibera attacks this enemy first.",'With Umbral Demonic Sword, the target also cannot receive buffs.'],
+['Curse of Petrification',W,U,'Lowers ATK Spd more and more over time.','Becomes Petrification if it is not dispelled.'],
+['Frost',W,U,'Lowers ATK Spd by 30% in one hero skill.','Freeze deals about 295% of ATK more to a frosted enemy and lasts longer.'],
+['Frost (dragon boss)',W,'Freezes at 10','Builds up on your heroes and lowers ATK Spd.','10 stacks Freeze the hero for 7 to 10 sec. Dispel it earlier.'],
+['Arcane Crystal Curse',W,U,'Lowers ATK Spd, then bursts for 419% of ATK plus a skill part.','Each Arcane Crystal Energy stack adds 43% of ATK, then the stacks reset.'],
+['Threading Destiny',W,U,'Lowers ATK Spd.',''],
+['Original Sin of Blood',W,U+', no dispel','Lowers ATK Spd.',''],
+['Void',W,L,'Removes 20 Mana recovery each second per stack.','One skill consumes all stacks for 73% of ATK each. Transcendent normal attacks apply it.'],
+['Black Moon Brand',W,U,'Stops Mana recovery.',''],
+['Curse of Time',W,U,'Adds to active skill cooldowns, again and again.',''],
+["Lea's Curse",W,U,'Lowers crit chance and ATK.',''],
+["Quack Quack's Grass Scent",W,'Up to 3','Lowers ATK and crit chance.','Screechy Grass Extract makes the reduction stronger.'],
+['Discouragement',W,U,'Lowers ATK.',''],
+['Touch of Mercy',W,U,'Lowers ATK.',''],
+['Grudge',W,L,'Lowers Heal Rate per stack.','Stronger against enemies that are not heroes.'],
+['Curse of Galicta',W,U,'−6% Heal Rate.',''],
+['Cook from Hell',W,U,'−6.5% All DEF and −12% Heal Rate on all enemies.',''],
+['Disarmament',W,U+', no dispel','P.Block chance becomes 0.','Helps physical attackers avoid blocks.'],
+['Green Zone',W,U,'Enemies inside cannot receive buffs, take M.DMG every 0.5 sec and heal less.',''],
+['Circle of Futility',W,U,'M.DMG every 0.3 sec, and enemies cannot receive buffs.',''],
+['Field of Atonement',W,U,'Heals allies, and raises all DMG enemies take.',''],
+
+['Stealth',B,U,'A state that changes what some skills do.','One skill cuts healing by 65%, and another dispels buffs, when used from Stealth.'],
+['Shield',B,U,'Absorbs a set amount of damage.','Crest of Extortion can destroy it.'],
+['CC immunity',B,N,'Cannot be stunned, frozen or otherwise controlled.','Part of Royal Protection, Proxy of God, Transcendent and Remove Limit.'],
+['Overcharge',B,U+', no dispel',"Raises ATK, and normal attacks cut cooldowns.",'Starts when Charge is full. Charge cannot build while it is active.'],
+['Darkness Awakened',B,U+', no dispel','More Lifesteal and more DMG to non-heroes. Survives a fatal hit once.','Starts at full Darkness stacks.'],
+['Dark Lord',B,U,'Stronger skills and normal attacks.','Uses all Dark Energy, gaining ATK and penetration for each stack.'],
+['Eternal Thirst',B,U+', no dispel',"Erze deals more damage, and Erze's other skills improve.",'Skills keep Sweet Blood instead of using it.'],
+['Fury',B,U,'Skills cost HP but hit harder.','In one kit, skills gain 800 penetration during Fury.'],
+['Transcendent',B,U,'No skills, but normal attacks deal 200% more and apply Void.','Builds Void for the skill that consumes it.'],
+['Proxy of God',B,U,'CC immunity, more ATK and P.Dodge.','Improves Judgment Blade and Valiant Dash.'],
+['Royal Protection',B,'The P.DMG taken part does, no dispel','CC immunity, and each hit raises P.DMG taken.','Will of Orvelia cannot be gained while it is active.'],
+['Infinite Potential',B,U+', no dispel','More ATK Spd. Attacks always hit and deal bonus P.DMG.',''],
+['Remove Limit',B,U+', no dispel','Loses HP over time for ATK Spd, CC immunity and 75% more normal attack DMG.',''],
+['Blazing Storm',B,L+', no dispel','Allies take less M.DMG per stack.',''],
+['Cook from Heaven',B,U,'More All DEF and +12% Heal Rate for allies.',''],
+['Consecrated Ground',B,U,'More ATK and Crit DMG for allies inside.',''],
+['Zone of Faith',B,U,'More ATK and healing for allies inside, and P.DMG to enemies.',''],
+['Blood Moon',B,U,'More ATK and less DMG taken for allies inside, and M.DMG to enemies.',''],
+['Reading the Wind',B,L,'Dodging gives allies more Crit DMG per stack.','Dodge buffs build it faster.'],
+['Death Resistance',B,U,'Survives a fatal hit, but uses all Mana and lengthens cooldowns.',''],
+['Trance',B,U,'Raises healing or damage effects by 25%, depending on the skill.',''],
+["Team passives marked \"does not stack\"",B,'No, across allies','Team-wide ATK, DEF, HP, Crit DMG or ATK Spd bonuses.','Bringing two of the same kind wastes one. Look for "does not stack with other similar effects".'],
+
+['Death Mark',R,'Up to 200, no dispel','Added by normal attacks.','Several skills deal extra P.DMG for each stack.'],
+['Mark of Desert',R,'Up to 10','Marks enemies.','Judgment of Desert deals 50% more to marked enemies, using 1 stack.'],
+['Demonic Blood',R,'Up to 4','Gained by using skills. Each gain gives ATK and P.Dodge.','At full stacks, resets cooldowns and unlocks Enhanced Skill.'],
+['Dark Energy',R,L+', no dispel','Gained by normal attacks.','Used by skills and Dark Lord.'],
+['Dark Spirit',R,L+', no dispel','Gained by dealing skill damage.','One skill uses all stacks for team ATK, damage and P.DMG taken.'],
+['Darkness',R,L+', no dispel','+5% DMG to non-heroes per stack.','Full stacks start Darkness Awakened.'],
+['Sweet Blood',R,L+', no dispel','Gained per hit.','At enough stacks, a skill adds 173% of ATK. One upgrade gives ATK per stack.'],
+['Cursed Blood',R,'Yes, limit not stated','−12% DMG taken per stack.','Can be gained during Fury with one upgrade.'],
+["Charge (Annette's)",R,'Probably up to 100','Builds over time and by spending Mana.','At the needed amount, starts Overcharge.'],
+['Mana Charge',R,L+', no dispel','More DMG dealt per stack.','Gained by unsealing all skills.'],
+['Black Moon Force',R,L+', no dispel','More DMG dealt per stack.',''],
+['Mark Enhancement',R,L+', no dispel','Makes Mark of Death raise DMG taken further.','Works with Mark of Death.'],
+['Explosive Reaction',R,L+', no dispel','More ATK per stack.',''],
+['Will of Resistance',R,L,'More DMG for one skill per stack.',''],
+['Harvest',R,L,'More flat ATK per stack.',''],
+['Blade Stack',R,'Up to 5','More attack targets and ATK per stack.',''],
+['Ammo',R,'Yes, limit not stated','Used by gun skills.','Gained from several skills.']
+];
+const fxNo=s=>/^No(,|$)/.test(s),fxYes=s=>!fxNo(s)&&!s.startsWith(U);
+$('fxc').innerHTML='<option value="">All types</option>'+[C,D,W,B,R].map(x=>`<option>${x}</option>`).join('');
+function effects(){
+  const q=$('fxq').value.trim().toLowerCase(),c=$('fxc').value,s=$('fxs').value;
+  const l=FX.filter(x=>(!c||x[1]===c)&&(!s||(s==='y'?fxYes(x[2]):s==='n'?fxNo(x[2]):x[4]))&&(!q||x.join(' ').toLowerCase().includes(q)));
+  $('fxn').textContent=l.length?`${l.length} of ${FX.length} effects`:'No effect matches. Try a shorter word or another type.';
+  $('fxl').innerHTML=l.map(x=>`<article class="e"><i>${x[0] in ICON?`<u style="background-position:-${ICON[x[0]]%10*48}px -${Math.floor(ICON[x[0]]/10)*48}px"></u>`:''}</i><div><h3>${x[0]}</h3><small>${x[1]}</small></div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
+['fxq','fxc','fxs'].forEach(i=>$(i).addEventListener('input',()=>{S.fx=[$('fxq').value,$('fxc').value,$('fxs').value];effects()}));
+
+function route(){const p={'#effects':'fx','#heroes-list':'ros'}[location.hash]||'calc';if(p!=='ros')linking=null;
+  for(const [i,n] of [['calc','nCalc'],['ros','nRos'],['fx','nFx']]){$(i).hidden=i!==p;i===p?$(n).setAttribute('aria-current','page'):$(n).removeAttribute('aria-current')}
+  $('foot').hidden=p!=='calc';if(p==='ros')roster()}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+// Outside Claude, heroes are kept in this browser, behind the same calls the Claude database uses.
+const local={doc:p=>({set:async d=>localStorage.setItem('kr/'+p,JSON.stringify(d)),delete:async()=>localStorage.removeItem('kr/'+p)}),
+  collection:c=>({onSnapshot:f=>{const docs=Object.keys(localStorage).filter(k=>k.startsWith('kr/'+c+'/')).map(k=>({data:()=>JSON.parse(localStorage.getItem(k))}));setTimeout(()=>f({docs}))}})};
+async function load(){
+  try{db=await window.claude?.use?.('db')}catch(e){}
+  if(!db)try{localStorage.setItem('kr/test','1');localStorage.removeItem('kr/test');db=local}catch(e){}
+  if(!db)return say('Saving is not available here. Changes last until you close the page.');
+  let done=false,stop;const late=setTimeout(()=>{if(!done)say('Saved heroes are taking a while to load.')},10000);
+  stop=db.collection('heroes').onSnapshot(q=>{
+    if(done||q.metadata?.fromCache)return;done=true;clearTimeout(late);setTimeout(()=>stop&&stop());
+    const mine=new Set(S.heroes.map(h=>h.id)),base=newHero('');
+    const saved=q.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).filter(h=>h&&h.id&&Array.isArray(h.skills)&&h.skills.length&&!mine.has(h.id)&&!dels.has(h.id)).map(h=>({...base,...h,enemy:{...base.enemy,...h.enemy}}));
+    const keep=H().id;
+    if(saved.length){S.heroes=[...saved,...S.heroes.filter(h=>!h.sample)];S.cur=Math.max(0,S.heroes.findIndex(h=>h.id===keep));S.sk=Math.min(S.sk,H().skills.length-1);draw()}
+    ready=true;say(saved.length?'Saved heroes loaded':'Showing sample stats. Edit them or add your own hero, and it saves by itself.');
+    if(dirty.size||dels.size)flush();
+  },()=>{clearTimeout(late);if(!done)say('Could not load saved heroes. Changes last until you close the page.')});
+}
+
+async function gameData(){
+  const j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
+  j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
+  try{G=await j('heroes.json')}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
+  for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h),94);
+  draw();if(!$('ros').hidden)roster()}
+function start(d){
+  if(d?.S?.heroes?.length){S=d.S;(d.dirty||[]).forEach(x=>dirty.add(x));(d.dels||[]).forEach(x=>dels.add(x))}
+  if(S.fx)['fxq','fxc','fxs'].forEach((i,n)=>$(i).value=S.fx[n]);
+  build();draw();effects();route();gameData();load()}
+window.claude?.hot?.snapshot?.(()=>({S,dirty:[...dirty],dels:[...dels]}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
