@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:Nanum;src:url(art/u_font.woff2);font-display:swap}
 /* --u is one unit of the game's 1920 x 1080 screen */
-:root{color-scheme:dark;--u:max(.62px,min(100vw/1920,100dvh/1080));--ink:#fff5e8;--soft:#c9c6c4;--gold:#e3ab63;--orange:#f0a06a;--lv:#ffe64f;--hit:#ffd27a;--blue:#7fc4ff}
+:root{color-scheme:dark;--u:max(.62px,min(100vw/1920,100dvh/1080));--ink:#fff5e8;--soft:#c9c6c4;--gold:#e3ab63;--orange:#f0a06a;--lv:#ffe64f;--hit:#ffd27a;--blue:#7fc4ff;--cy:#64ffff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -49,13 +49,15 @@ a.n{padding:calc(8*var(--u)) calc(14*var(--u));color:var(--gold);font-size:calc(
 #calc::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 24% at calc(50% - 300*var(--u)) 92%,#0009,#0000),linear-gradient(#0c0d14b0,#0c0d1433 22%,#0c0d1433 75%,#0c0d14a0);box-shadow:inset 0 0 calc(130*var(--u)) #1e1a14}
 .list{position:absolute;z-index:2;left:calc(12*var(--u));top:calc(118*var(--u));bottom:calc(20*var(--u));width:calc(236*var(--u));display:flex;flex-direction:column;gap:calc(8*var(--u));align-items:stretch}
 #heroes{flex:1;overflow:hidden auto;scrollbar-width:none;display:grid;gap:calc(8*var(--u));align-content:start}
-.card{position:relative;width:100%;aspect-ratio:1;padding:calc(7*var(--u))}
+.card{position:relative;width:100%;aspect-ratio:1;padding:calc(10*var(--u))}
 .card i{display:block;height:100%;background:#20242e}
 .card u{display:block;width:100%;height:100%;background:url(art/_portraits.webp) no-repeat;background-size:1200% 900%}
 .card i.none{background:#20242e url(art/_all.webp) center/55% no-repeat}
 .card::after{content:"";position:absolute;inset:0;border:calc(60*var(--u)) solid transparent;border-image:url(art/u_heros.webp) 50/round(calc(60*var(--u)),1px)}
-.card span{position:absolute;z-index:1;inset:auto calc(12*var(--u)) calc(10*var(--u));padding:calc(20*var(--u)) calc(4*var(--u)) 0;font-size:calc(21*var(--u));line-height:1.25;background:linear-gradient(#0000,#000b 60%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card::before{content:"";position:absolute;inset:auto calc(10*var(--u)) calc(10*var(--u));height:calc(50*var(--u));background:linear-gradient(#0000,#000b 45%)}
+.card span{position:absolute;z-index:1;inset:auto calc(14*var(--u)) calc(14*var(--u));font-size:calc(21*var(--u));line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
 .card em{position:absolute;z-index:1;right:calc(24*var(--u));top:calc(20*var(--u));font:calc(24*var(--u))/1 Nanum,sans-serif;text-shadow:0 0 4px #000,0 0 2px #000}
+.card img{position:absolute;z-index:1;left:calc(18*var(--u));top:calc(18*var(--u));width:calc(44*var(--u))}.card img+img{top:calc(66*var(--u));left:calc(21*var(--u));width:calc(38*var(--u))}
 .card[aria-pressed=false]{filter:brightness(.72)}
 .card[aria-pressed=true]{box-shadow:inset 0 0 0 calc(5*var(--u)) #ffe2a6}
 .stage,#field{position:absolute;inset:0}
@@ -74,7 +76,7 @@ a.n{padding:calc(8*var(--u)) calc(14*var(--u));color:var(--gold);font-size:calc(
 .moves button{width:calc(84*var(--u));height:calc(84*var(--u));background:url(art/u_prof.webp) center/100% 100%}
 .moves button[aria-pressed=true]{background-image:url(art/u_profon.webp)}
 .sl{display:block;width:calc(105*var(--u));height:calc(105*var(--u));padding:calc(8*var(--u));background:url(art/u_slot.webp) center/100% 100%}
-.sl u{display:block;width:100%;height:100%;background:url(art/_skills.webp) no-repeat;background-size:2000% 2100%}
+.sl u,.ro u{display:block;width:100%;height:100%;background:url(art/_skills.webp) no-repeat;background-size:2000% 2100%}
 .sl u.none{background:url(art/_star.webp) center/70% no-repeat}
 .load{top:46%;color:var(--gold)}
 #live{display:grid;grid-template-columns:calc(72*var(--u)) minmax(0,1fr) auto;gap:calc(14*var(--u));align-items:center;margin:calc(6*var(--u)) calc(6*var(--u)) 0;padding:calc(6*var(--u)) calc(16*var(--u)) calc(6*var(--u)) calc(8*var(--u));background:linear-gradient(90deg,#0a0c12aa,#0a0c1244);border-bottom:1px solid #6b5a3e}
@@ -99,17 +101,25 @@ option{background:#171a26}
 input[type=checkbox]{appearance:none;justify-self:end;width:calc(48*var(--u));height:calc(48*var(--u));margin:0;background:url(art/u_checkbox.webp) center/100% 100%;cursor:pointer}
 input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repeat,url(art/u_checkbox.webp) center/100% 100%}
 
-.sh>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 calc(12*var(--u));align-items:center;min-height:calc(50*var(--u));border-bottom:1px solid #6b5a3e44;font-size:calc(27*var(--u))}
-.sh dd{text-align:right;font-variant-numeric:tabular-nums}.sh small{grid-column:1/-1;margin-top:calc(-8*var(--u));padding-bottom:calc(6*var(--u));color:var(--soft);font-size:calc(19*var(--u))}
+.sh>div{display:grid;grid-template-columns:calc(236*var(--u)) minmax(0,1fr);margin-bottom:calc(4*var(--u));font-size:calc(26*var(--u))}
+.sh dt,.sh dd{display:flex;align-items:center;min-height:calc(50*var(--u));padding:calc(4*var(--u)) calc(16*var(--u))}.sh dt{background:#2b2d38;color:#d8d5d2}.sh dd{flex-wrap:wrap;gap:0 .35em;background:#50525c;font-variant-numeric:tabular-nums}
+.sh dd img{width:calc(36*var(--u))}.sh dd b{font-weight:400;color:var(--cy)}.sh dd i{font-style:normal;color:#7fe05a}.sh dd span{font-size:.88em}
 .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(10*var(--u)) calc(6*var(--u))}
 .slots button{display:grid;justify-items:center;gap:calc(4*var(--u));align-content:start;font-size:calc(18*var(--u));line-height:1.15;color:var(--soft)}
-.slots i{position:relative;width:calc(104*var(--u));height:calc(104*var(--u));background:url(art/_gear.webp) calc(var(--i)*100%/6) 0/700% 100%,#171a24}
-.slots i::after{content:"";position:absolute;inset:calc(-4*var(--u));background:url(art/_grade.webp) calc(var(--g,0)*100%/7) 0/800% 100%}
-.slots .no i{opacity:.65}.slots .no i::after{filter:grayscale(1) brightness(.45)}
-.slots em{position:absolute;z-index:1;inset:auto 0 calc(8*var(--u));font-style:normal;font-size:calc(19*var(--u));color:var(--lv);text-shadow:0 0 3px #000,0 0 3px #000}
+.tile{display:block;position:relative;width:calc(104*var(--u));height:calc(104*var(--u));background:url(art/_gear.webp) calc(var(--i)*100%/6) 0/700% 100%,#171a24}
+.tile::after{content:"";position:absolute;inset:calc(-4*var(--u));background:url(art/_grade.webp) calc(var(--g,0)*100%/7) 0/800% 100%}
+.no .tile,.tile.no{opacity:.65}.no .tile::after,.tile.no::after{filter:grayscale(1) brightness(.45)}
+.tile b{position:absolute;z-index:1;left:0;top:0;min-width:calc(34*var(--u));padding:0 calc(5*var(--u));background:url(art/u_tier.webp) center/100% 100%;color:#2a1a08;font-weight:400;font-size:calc(19*var(--u));line-height:calc(26*var(--u));text-align:center}
+.tile s{position:absolute;z-index:1;left:0;right:0;bottom:calc(2*var(--u));height:calc(26*var(--u));background:center/contain no-repeat}
+.worn{position:absolute;z-index:1;top:calc(330*var(--u));display:grid;gap:calc(22*var(--u))}.worn.l{left:calc(270*var(--u))}.worn.r{right:calc(812*var(--u))}
+.worn .tile{width:calc(120*var(--u));height:calc(120*var(--u))}
+.item{display:grid;grid-template-columns:calc(140*var(--u)) minmax(0,1fr);gap:0 calc(22*var(--u));align-items:center;margin:calc(12*var(--u)) 0}
+.item .tile{width:calc(140*var(--u));height:calc(140*var(--u))}.item p{font-size:calc(27*var(--u))}.item p+p{font-size:calc(58*var(--u));line-height:1.1;font-variant-numeric:tabular-nums}
+.h{margin:calc(-6*var(--u)) 0 calc(10*var(--u));padding:calc(12*var(--u));text-align:center;background:url(art/u_title2.webp) center/100% 100%;color:var(--orange)}
+.y{margin-top:calc(16*var(--u));color:var(--lv);font-size:calc(27*var(--u))}.line select,.line input{color:var(--orange)!important}
 .slots button[aria-pressed=true]{color:var(--ink)}.slots button[aria-pressed=true] i{box-shadow:0 0 0 calc(5*var(--u)) #ffe2a6}
 .line{display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u)) calc(130*var(--u));gap:calc(10*var(--u));align-items:center;margin-top:calc(8*var(--u))}
-.line.r{grid-template-columns:minmax(0,1fr)}.line small{color:var(--soft);font-size:calc(20*var(--u))}
+.line select:only-child{grid-column:1/-1}.line.r{grid-template-columns:minmax(0,1fr)}.line small{color:var(--soft);font-size:calc(20*var(--u))}
 .pk{display:block;width:100%;margin-bottom:calc(6*var(--u));padding:calc(15*var(--u)) calc(14*var(--u)) calc(11*var(--u));text-align:left}
 .pk b{display:flex;justify-content:space-between;gap:calc(12*var(--u));font-weight:400}.pk em{flex:none;font-style:normal;color:var(--lv)}
 .pk small{display:block;margin-top:calc(4*var(--u));color:var(--soft);font-size:calc(20*var(--u));line-height:1.35}
@@ -121,12 +131,24 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .sk .sl{width:calc(104*var(--u));height:calc(104*var(--u));grid-row:span 2}
 .sk b{display:flex;gap:calc(10*var(--u));align-items:center;justify-content:space-between;font-weight:400;font-size:calc(27*var(--u));min-height:calc(56*var(--u));padding:0 calc(14*var(--u));background:url(art/u_tname.webp) center/100% 100%}
 .sk b em{flex:none;font-style:normal;font-size:calc(25*var(--u));color:var(--lv)}
+.up{display:flex;align-items:center;gap:calc(8*var(--u));padding-left:calc(10*var(--u))}
+.up>img{width:calc(40*var(--u))}
+.ro{position:relative;flex:none;display:block;width:calc(56*var(--u));height:calc(56*var(--u));padding:calc(4*var(--u));background:url(art/u_slot.webp) center/100% 100%}
+.ro img{position:absolute;inset:0;margin:auto;height:62%}.ro.off u{filter:grayscale(1) brightness(.4)}.ro.off img{filter:grayscale(1) brightness(.7)}
 .sk>span{padding-left:calc(14*var(--u));font-size:calc(21*var(--u));color:var(--soft)}
-#tip .h{margin:calc(-6*var(--u)) calc(-10*var(--u)) calc(10*var(--u));padding:calc(12*var(--u));text-align:center;background:url(art/u_title2.webp) center/100% 100%}
-#tip .meta{display:grid;grid-template-columns:1fr 1.4fr;gap:calc(6*var(--u)) 0;margin-bottom:calc(10*var(--u));font-size:calc(24*var(--u))}
-#tip .meta>*{padding:calc(10*var(--u)) calc(18*var(--u));background:#50525c}#tip .meta dt{background:#33353f;color:#d1d1d1}
+#skw{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;padding:0 calc(28*var(--u)) calc(24*var(--u));background:linear-gradient(#232838f2,#2d3550f2 45%,#1f2a3af2)}
+#skw>header{position:relative;inset:auto;display:grid;place-items:center;flex:none;height:calc(96*var(--u));margin:0 calc(-28*var(--u)) calc(14*var(--u));border-width:0}
+#skw h2{font-size:calc(40*var(--u))}#skX{position:absolute;right:calc(20*var(--u));top:calc(4*var(--u));width:calc(86*var(--u));height:calc(86*var(--u));background:url(art/u_close.webp) center/140% no-repeat}
+.two{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(20*var(--u))}
+.two>.frame{min-height:0;display:flex;flex-direction:column}.two .scroll{flex:1;padding:calc(12*var(--u)) calc(6*var(--u)) 0}
+.at{display:grid;grid-template-columns:calc(104*var(--u)) minmax(0,1fr) calc(150*var(--u));gap:calc(16*var(--u));align-items:center;margin-bottom:calc(10*var(--u))}
+.at .ro{width:calc(104*var(--u));height:calc(104*var(--u));padding:calc(8*var(--u))}.at .ro img{height:48%}.at .desc{min-height:calc(100*var(--u));display:flex;align-items:center}
+.top{display:grid;grid-template-columns:calc(128*var(--u)) minmax(0,1fr);gap:calc(18*var(--u));align-items:center;margin-bottom:calc(12*var(--u))}
+.top .sl{width:calc(128*var(--u));height:calc(128*var(--u))}
+.sh.m>div{grid-template-columns:calc(200*var(--u)) minmax(0,1fr)}
+.mana{display:block;height:calc(26*var(--u));width:calc(var(--m)*calc(26*var(--u)));background:url(art/b_mana.webp) 0/calc(26*var(--u)) calc(26*var(--u)) repeat-x}
 .desc{border:calc(18*var(--u)) solid transparent;border-image:url(art/u_box3.webp) 20 fill/round(20*var(--u),1px);font-size:calc(23*var(--u));line-height:1.45}
-.desc b{font-weight:400;color:var(--hit)}
+.desc b{font-weight:400;color:#ffc800}.desc em{font-style:normal;color:var(--cy)}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px calc(12*var(--u));padding:calc(6*var(--u)) 0;font-size:calc(26*var(--u))}
 .bar i{grid-column:1/-1;height:calc(18*var(--u));border:2px solid #000;background:linear-gradient(#ff8a1f,#ff3a16) 0/var(--w) 100% no-repeat #1c1c1c;transition:background-size .15s}
 .bar i.end{background-image:linear-gradient(#9be22f,#2fbf12)}
@@ -149,7 +171,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .meter p+p{line-height:calc(28*var(--u));font-size:calc(20*var(--u));border-top:1px solid #000;background:linear-gradient(#ff9a2e,#e9760c) 0/var(--w) 100% no-repeat #15151a;text-shadow:0 0 3px #000,0 1px 2px #000}
 .cast{position:absolute;z-index:1;left:0;right:calc(664*var(--u));bottom:calc(24*var(--u));display:grid;justify-items:center;pointer-events:none}
 .me{display:flex;align-items:flex-end;gap:calc(8*var(--u));margin-bottom:calc(6*var(--u))}
-.me .card{width:calc(112*var(--u));flex:none}.me .card span,.me .card em{display:none}.me .card::after{border-width:calc(34*var(--u));border-image-width:calc(34*var(--u))}
+.me .card{width:calc(112*var(--u));padding:calc(6*var(--u));flex:none}.me .card span,.me .card em,.me .card img,.me .card::before{display:none}.me .card::after{border-width:calc(34*var(--u));border-image-width:calc(34*var(--u))}
 .me p{font-size:calc(25*var(--u));text-shadow:0 0 4px #000,0 1px 3px #000}
 .me p+i{display:block;width:calc(290*var(--u));height:calc(50*var(--u));background:url(art/b_gauge.webp) center/100% 100%,linear-gradient(#8ff03a,#35c516) 0 14%/100% 38% no-repeat,linear-gradient(#7fd4ff,#2f8fe0) 0 86%/100% 36% no-repeat;background-clip:border-box,content-box,content-box;padding:calc(4*var(--u)) calc(8*var(--u))}
 #skq{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(10*var(--u));pointer-events:auto}
@@ -168,9 +190,11 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .side.bt{top:calc(24*var(--u));width:calc(640*var(--u))}
 .big{display:grid;justify-items:center;padding:calc(2*var(--u)) 0 calc(8*var(--u));text-align:center}.big p{font-size:calc(24*var(--u));color:var(--soft)}
 .big b{font-weight:400;font-size:calc(62*var(--u));line-height:1.1;color:var(--hit);font-variant-numeric:tabular-nums}
-#cmp{color:var(--lv);font-size:calc(22*var(--u))}
+
 
 /* All heroes and status effects */
+.eh{padding:calc(6*var(--u)) calc(24*var(--u));color:var(--soft);font-size:calc(22*var(--u))!important}.eh>i{height:auto!important;background:none!important}
+@media(min-width:901px){.e p small{display:none!important}}
 .page{position:absolute;inset:calc(100*var(--u)) 0 0;display:flex;flex-direction:column;background:linear-gradient(#232838,#2d3550 45%,#1f2a3a)}
 .tap{flex:none;display:flex;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:calc(6*var(--u)) calc(20*var(--u));background:linear-gradient(90deg,#0b0e1c00,#0b0e1c 18%,#0b0e1c 82%,#0b0e1c00)}
 .tap button{flex:none;min-width:calc(214*var(--u));height:calc(100*var(--u));border:solid transparent;border-width:0 calc(66*var(--u));border-image:url(art/u_tap.webp) 0 90 fill/0 round(86*var(--u),1px);font-size:calc(28*var(--u));white-space:nowrap}
@@ -214,12 +238,13 @@ header>div{position:static;height:auto;flex-wrap:wrap;gap:0 8px;padding:6px 10px
 #field{position:relative;inset:auto;height:560px}.boss{right:6px;top:8px;width:250px;height:38px}.boss p{font-size:12px}
 header.bt h1{visibility:visible}.meter{left:8px;right:8px;top:8px;width:auto;grid-template-columns:1fr 1fr;gap:3px}.meter::before{grid-column:1/-1;width:76px;height:38px}.meter div{grid-template-columns:34px minmax(0,1fr)}.meter .sl{width:34px;height:34px}.meter p{font-size:12px;line-height:17px;padding:0 4px}.meter p small{font-size:11px}.meter p+p{font-size:12px;line-height:16px}
 .cast{right:0;bottom:auto;top:552px;transform:translateY(-100%)}.me .card{width:52px}.me p{font-size:14px}.me p+i{width:140px;height:24px}#skq button{width:66px;height:67px}#skq button::after{height:9px;width:calc(var(--m)*9px);background-size:9px 9px;bottom:8px}#hit p{font-size:48px}#hit img{height:26px}.side.bt{width:auto}
-.slots{grid-template-columns:repeat(4,1fr)}.slots button,.slots em{font-size:12px}.slots i{width:64px;height:64px}
-.pills button{font-size:15px;border-width:0 3px;padding:0}.line{grid-template-columns:minmax(0,1fr) 84px 76px}.line small,.pk small,.f small,.sh small{font-size:12.5px}.sh>div{font-size:16px}
+.slots{grid-template-columns:repeat(4,1fr)}.slots button{font-size:12px}
+.worn{top:172px;gap:12px}.worn.l{left:12px}.worn.r{right:12px}.worn .tile{width:58px;height:58px}#skw{overflow:auto;padding:0 8px 12px}#skw>header{position:sticky;top:0;z-index:3;height:54px;margin:0 -8px 8px}.two{display:block;flex:none}.two>.frame{margin-bottom:8px}.at{grid-template-columns:58px minmax(0,1fr) 84px;gap:8px}.at .ro{width:58px;height:58px}.sh>div{grid-template-columns:104px minmax(0,1fr)}.sh dt,.sh dd{padding:3px 8px}.card img{left:8px;top:8px;width:18px}.card img+img{left:9px;top:27px;width:16px}.card em{font-size:12px;right:10px;top:9px}.card span{font-size:12px;inset:auto 7px 6px}
+.pills button{font-size:15px;border-width:0 3px;padding:0}.line{grid-template-columns:minmax(0,1fr) 84px 76px}.line small,.pk small,.f small{font-size:12.5px}.y{font-size:16px}.sh>div{font-size:16px}
 .side{position:static;width:auto;padding:0 8px 12px}.pills{order:-1;margin:0;position:sticky;top:0;z-index:4;background:#1f2430}.side .frame{overflow:visible}.side .scroll{overflow:visible}
 .f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
 .tap{justify-content:start}.find,.grid{padding-inline:10px}#fx>.scroll:not(.tap){padding-inline:8px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.hc span{font-size:14px}.hc small{font-size:12px}
-.e{grid-template-columns:46px minmax(0,1fr)}.e p{grid-column:2}.scroll{overflow:visible}
+.e{grid-template-columns:46px minmax(0,1fr)}.e p{grid-column:2}.eh{display:none}.scroll{overflow:visible}
 .tap.scroll{overflow-x:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -237,34 +262,37 @@ header.bt h1{visibility:visible}.meter{left:8px;right:8px;top:8px;width:auto;gri
 <img id="art" alt=""><canvas id="view" tabindex="0" aria-label="3D hero model. Drag or use the arrow keys to turn it, tap or press Enter to see its moves." hidden></canvas>
 <div class="lv"><i><img id="hCls" alt=""></i><div><div>Lv <b id="lvN"></b> / Max <span id="lvM"></span></div><span class="xp" id="lvB"></span></div></div>
 <div class="moves" id="moves"></div>
+<div class="worn l" id="wl"></div><div class="worn r" id="wr"></div>
 <p class="mid load" id="load" role="status"></p>
 <div class="mid name"><h2 id="hName"></h2><p class="soft" id="hTitle"></p><div class="stars" id="stars" role="img"></div></div>
 </div>
-<section class="list" aria-label="Your heroes"><div id="heroes"></div><p class="soft" id="status" role="status">Loading saved heroes…</p><button class="blue" id="plus">All Heroes</button></section>
+<section class="list" aria-label="Your heroes"><div id="heroes"></div><p class="soft" id="status" role="status"></p><button class="blue" id="plus">All Heroes</button></section>
 <section class="side" aria-label="Stats and damage">
 <div class="frame"><div class="bar1"><h2 id="ttl">Hero Info</h2><button class="g" id="fight">Battle</button></div>
 <div id="live"><i class="sl" id="liveI"></i><p><span id="liveN"></span><small>Average hit</small></p><b id="liveV"></b></div>
 <div class="scroll" id="pane">
-<div data-p="fHero" role="tabpanel" aria-labelledby="tHero"><div id="fHero"></div><div class="row"><button class="b" id="copyHero">Duplicate</button><button class="b" id="delHero">Delete Hero</button></div></div>
+<div data-p="fHero" role="tabpanel" aria-labelledby="tHero"><div id="fHero"></div><div class="row"><button class="b" id="delHero">Delete Hero</button></div></div>
 <div data-p="fGear" role="tabpanel" aria-labelledby="tGear" id="gear"></div>
 <div data-p="fPerk" role="tabpanel" aria-labelledby="tPerk" id="perk"></div>
-<div data-p="fSkill" role="tabpanel" aria-labelledby="tSkill"><div id="skills" role="group" aria-label="Skills"></div><div class="box" id="tip"></div><div id="fSkill"></div><div class="row"><button class="b" id="addSkill">Add Custom Skill</button><button class="b" id="delSkill">Delete Skill</button></div></div>
+<div data-p="fSkill" role="tabpanel" aria-labelledby="tSkill"><div id="skills" role="group" aria-label="Skills"></div></div>
 </div></div>
 <div class="pills" role="tablist" id="tabs"><button role="tab" data-t="fHero" id="tHero">Info</button><button role="tab" data-t="fSkill" id="tSkill">Skill</button><button role="tab" data-t="fGear" id="tGear">Gear</button><button role="tab" data-t="fPerk" id="tPerk">Transcend</button></div>
 </section>
 </div>
+<section id="skw" role="dialog" aria-modal="true" aria-labelledby="skT" hidden>
+<header><h2 id="skT">Skill Info</h2><button id="skX" aria-label="Close"></button></header>
+<div class="two"><div class="frame"><div class="bar1"><h2 id="skN"></h2></div><div class="scroll"><div id="tip"></div><div id="fSkill"></div></div></div>
+<div class="frame"><div class="bar1"><h2 id="skR">Acquire Attribute</h2></div><div class="scroll"><div id="ats"></div><div id="skn"></div></div></div></div>
+</section>
 <div id="bat" hidden>
 <div id="field"><div id="hit"></div></div>
 <div class="boss"><p id="bName"></p><i></i></div>
 <div class="meter" id="meter" role="group" aria-label="Damage of each skill"></div>
 <div class="cast"><div class="me"><div id="me"></div><div><p id="meN"></p><i></i></div></div><div id="skq" role="group" aria-label="Use a skill"></div></div>
 <section class="side bt" aria-label="Damage and enemy">
-<div class="frame"><div class="bar1"><h2 id="btl">Damage</h2><button class="g" id="pin">Pin Result</button></div>
+<div class="frame"><div class="bar1"><h2 id="btl">Damage</h2></div>
 <div class="scroll" id="bpane">
-<div data-p="fDmg" role="tabpanel" aria-labelledby="tDmg"><section class="box"><div class="big"><p id="mainLabel"></p><b id="oAvg"></b><span id="cmp" role="status"></span></div><dl class="sh"><div><dt>Normal hit</dt><dd id="oNorm"></dd></div><div><dt>Critical hit</dt><dd id="oCrit"></dd></div><div><dt>Crit chance</dt><dd id="oCh"></dd></div><div><dt id="useLabel">Per use</dt><dd id="oUse"></dd></div><div><dt>Per second</dt><dd id="oSec"></dd></div></dl></section><section class="box"><h3>Critical Hit, Step by Step</h3><div id="steps"></div></section><section class="box"><h3>What to Raise Next</h3><div id="next"></div></section><div class="box soft" id="foot">
-<p>Hero stats, gear values and option ranges were also read from the game files. Unique weapon, treasure, artifact and special set effects are skill effects, so they are not counted. Add them under Additional Options.</p><br>
-<p>The formula and soft caps were read from the installed game files. They have not been checked against real hits yet, so compare a few of your own before relying on them. Per second counts one use every cooldown and leaves out attack speed, mana and cast time.</p><br>
-<p>This is an unofficial fan tool. Hero art, models, icons, interface art and skill text come from King's Raid and belong to its owners. Your heroes are saved in this browser only. A "?" in skill text is a value the game files keep hidden. Skill effects are the game's own particles, but their timing and position here are estimated. Skills without their own animation use the attack motion.</p></div></div>
+<div data-p="fDmg" role="tabpanel" aria-labelledby="tDmg"><section class="box"><div class="big"><p id="mainLabel"></p><b id="oAvg"></b></div><dl class="sh"><div><dt>Normal hit</dt><dd id="oNorm"></dd></div><div><dt>Critical hit</dt><dd id="oCrit"></dd></div><div><dt>Crit chance</dt><dd id="oCh"></dd></div><div><dt id="useLabel">Per use</dt><dd id="oUse"></dd></div><div><dt>Per second</dt><dd id="oSec"></dd></div></dl></section><section class="box"><h3>Critical Hit, Step by Step</h3><div id="steps"></div></section><section class="box"><h3>What to Raise Next</h3><div id="next"></div></section><div class="box soft" id="foot"><p>From the game's files, not yet checked against a real fight. Passive buffs and special gear effects are not counted. Per second assumes one use every cooldown.</p></div></div>
 <div data-p="fEnemy" role="tabpanel" aria-labelledby="tEnemy"><div id="fEnemy"></div></div>
 </div></div>
 <div class="pills" role="tablist" id="btabs"><button role="tab" data-t="fDmg" id="tDmg">Damage</button><button role="tab" data-t="fEnemy" id="tEnemy">Enemy</button></div>
@@ -286,7 +314,7 @@ header.bt h1{visibility:visible}.meter{left:8px;right:8px;top:8px;width:auto;gri
 <p class="box"><b>Stun, Freeze and other control</b>One copy, no stacks. A shorter one from the same hero does not replace a longer one.</p>
 </div>
 <div id="fxl"></div>
-<p class="soft">From the installed game's skill text and effect tables. "Limit in tooltip" means the number changes by skill, so check the hero's tooltip. "Not stated" means the text gives no stacking rule. None of this has been tested in a fight.</p>
+<p class="soft">"Limit in tooltip" means the limit changes by skill. "Not stated" means the skill text gives no stacking rule.</p>
 </div>
 </section>
 </main>
@@ -306,10 +334,10 @@ const softResist=x=>x<=750?x:x<=1000?T(x/2)+375:1000-T(1e9/(3*x*x+4000*x+1e6));
 const CLASS=[0,8,16,28,40,52,64,80,96,112,128,144,160,...Array.from({length:18},(_,i)=>180+20*i)],LVS=(n,f)=>Array.from({length:n+1},(_,i)=>[i,i?`Lv. ${i}, +${f(i)/10}%`:'None']);
 // Damage flags from the game: 4 always crits, 8 never crits, 256 ignores defense, 16384 ignores block, 32768 ignores toughness.
 const flags=(h,s)=>gsk(h,s)?.dmg.find(d=>d.base===s.base&&d.atk===s.atk)?.f||0;
+const raw=(h,s,d)=>T(d.base)+T(T(d.base*300*(s.level-1)/1000)*AWK[h.star-1])+T(T(h.atk*Math.max(0,1000+Math.round(h.atkBuff*10))/1000)*Math.round(d.atk*10)/1000);
 function calc(h,s,e,crit){
   const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),out=[],f=flags(h,s);
-  const atk=mul(h.atk,1000+pc(h.atkBuff));
-  const amount=T(s.base)+T(T(s.base*300*(s.level-1)/1000)*AWK[h.star-1])+T(atk*pc(s.atk)/1000);
+  const amount=raw(h,s,s);
   let d=mul(amount,1000+pc(h.skillBonus));
   out.push(['Skill amount',d,f&8?'cannot crit':f&4?'always crits':'']);
   if((crit||f&4)&&!(f&8)){const m=2000+pc(h.critDmg)+pc(e.critTaken);d=mul(d,m);out.push(['Crit',d,'× '+m/1000])}
@@ -327,22 +355,22 @@ const chance=(h,e)=>Math.min(Math.max(softCrit(Math.round(h.critRate*10))-softRe
 const avg=(h,s,e)=>{const c=chance(h,e);return calc(h,s,e,0).d*(1-c)+calc(h,s,e,1).d*c};
 
 const F={
- fHero:[['name','Name','text'],['type','Damage type','type'],['level','Level',1,100,1,1],['star','Stars','pick',[[1,'★1'],[2,'★2'],[3,'★3'],[4,'★4'],[5,'★5']]],['tr','Transcend','pick',[[0,'None'],[1,'T1'],[2,'T2'],[3,'T3'],[4,'T4'],[5,'T5']]],['manual','Stats come from','pick',[[0,'Level and gear'],[1,'Typed from the game']]],['atk','ATK',0,1e8,1],['pen','Penetration',0,3000,1],['critRate','Crit chance %',0,300,1],['critDmg','Extra crit damage %',0,2000,1,'On top of the 200% base'],['sheet','','sheet'],['classLv','Class Buff, ATK','pick',LVS(30,i=>CLASS[i])],['guildLv','Guild Skill, ATK','pick',LVS(10,i=>10*i)],['atkBuff','Other ATK buffs %',0,1000,1,'Pet, party and guild raid buffs, added together'],['dmgBonus','Damage bonus %',0,1000,1,'Adds with damage taken'],['skillBonus','Skill damage bonus %',0,1000,1]],
- fSkill:[['level','Skill level',1,90,1,'Max 90'],['name','Name','text'],['base','Base number',0,1e6,1,'The first number in the tooltip'],['atk','% of ATK',0,1e5,1],['pen','Extra penetration',0,3000,1,'Only if the skill text says so'],['hits','Hits per use',1,100,1],['cd','Cooldown, seconds',0,600,.1]],
- fEnemy:[['name','Name','text'],['hero','Enemy is a hero','check',0,0,'Turns off bonuses against non-heroes'],['boss','Enemy is a boss','check',0,0,'Turns on bonuses against bosses'],['def','Defense',0,1e8,1,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,1000,1,1],['defBuff','Defense buffs %',0,1000,1],['taken','Damage taken increase %',0,1000,1],['critTaken','Crit damage taken %',0,1000,1],['tough','Toughness',0,3000,1],['critRes','Crit resist',0,3000,1],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
-const GR={fHero:{name:'Hero',manual:'Stats',classLv:'Additional Options'},fSkill:{level:'Skill Values'},fEnemy:{name:'Enemy',defDown:'Debuffs and Buffs',tough:'Resistances'}};
+ fHero:[['kind','','sheet'],['name','Name','text'],['type','Damage type','type'],['level','Level',1,100,1],['star','Stars','pick',[[1,'★1'],[2,'★2'],[3,'★3'],[4,'★4'],[5,'★5']]],['tr','Transcend','pick',[[0,'None'],[1,'T1'],[2,'T2'],[3,'T3'],[4,'T4'],[5,'T5']]],['manual','Stats come from','pick',[[0,'Level and gear'],[1,'Typed from the game']]],['atk','ATK',0,1e8,1],['pen','Penetration',0,3000,1],['critRate','Crit chance %',0,300,1],['critDmg','Extra crit damage %',0,2000,1,'On top of the 200% base'],['sheet','','sheet'],['classLv','Class Buff, ATK','pick',LVS(30,i=>CLASS[i])],['guildLv','Guild Skill, ATK','pick',LVS(10,i=>10*i)],['atkBuff','Other ATK buffs %',0,1000,1,'Pet, party and guild raid buffs, added together'],['dmgBonus','Damage bonus %',0,1000,1,'Adds with damage taken'],['skillBonus','Skill damage bonus %',0,1000,1]],
+ fSkill:[['level','Skill level',1,100,1],['name','Name','text'],['base','Base number',0,1e6,1,'The first number in the tooltip'],['atk','% of ATK',0,1e5,1],['pen','Extra penetration',0,3000,1,'Only if the skill text says so'],['hits','Hits per use',1,100,1],['cd','Cooldown, seconds',0,600,.1]],
+ fEnemy:[['hero','Enemy is a hero','check',0,0,'Turns off bonuses against non-heroes'],['boss','Enemy is a boss','check',0,0,'Turns on bonuses against bosses'],['def','Defense',0,1e8,1,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,1000,1,1],['defBuff','Defense buffs %',0,1000,1],['taken','Damage taken increase %',0,1000,1],['critTaken','Crit damage taken %',0,1000,1],['tough','Toughness',0,3000,1],['critRes','Crit resist',0,3000,1],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
+const GR={fHero:{kind:'Hero',manual:'Basic Stats',classLv:'Additional Options'},fSkill:{level:'Level and Hits'},fEnemy:{hero:'Enemy',defDown:'Debuffs and Buffs',tough:'Resistances'}};
 const uid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const newSkill=n=>({name:n,base:100,atk:100,level:1,pen:0,hits:1,cd:10});
+const newSkill=n=>({name:n,base:100,atk:100,level:1,up:0,pen:0,hits:1,cd:10});
 const newHero=n=>({id:uid(),name:n,type:'Magic',level:100,star:5,tr:5,manual:1,gear:{},runes:[],soul:{},perks:[],xp:0,atk:50000,classLv:0,guildLv:0,atkBuff:0,pen:0,critRate:50,critDmg:0,dmgBonus:0,skillBonus:0,skills:[newSkill('Skill 1')],enemy:{name:'Boss',hero:false,boss:true,def:200000,defDown:0,defBuff:0,taken:0,critTaken:0,tough:0,critRes:0,reduce:0,block:false,blockPower:0}});
 function sample(){const h=newHero('Lorraine');h.sample=true;h.code='Lorraine';h.manual=0;
  const o=[[45,113],[45,113],[67,90],[64,180]];for(const [s,sub] of [[1],[2],[3,11],[4],[6]])h.gear[s]={t:8,d:6001,star:5,...(sub&&{sub}),o:o.map(x=>[...x])};
- h.enemy.name='Sample boss';h.enemy.defDown=14;h.enemy.taken=25;return h}
+ h.enemy.defDown=14;h.enemy.taken=25;return h}
 let GD=null;
 const X=globalThis.Stats,auto=h=>!!(GD&&game(h)&&!h.manual);
 // Keeps a hero inside the game's limits.
 function norm(h){
   h.classLv??=0;h.guildLv??=0;h.enemy.critRes??=0;h.enemy.boss??=!h.enemy.hero;
-  if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills)s.level=Math.min(90,s.level);
+  if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills){s.level=Math.min(h.level,s.level);s.up??=0}
   const g=game(h);if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
     while(h.perks.length&&X.points(GD,h,g)>X.PTS[h.tr]+h.xp)h.perks.pop()}
   return h}
@@ -350,10 +378,10 @@ function norm(h){
 function live(h,s,e){
   const g=game(h),r={...h,atkBuff:h.atkBuff+CLASS[h.classLv]/10+h.guildLv};if(!GD||!g)return r;
   if(!h.manual){const o=X.sheet(GD,h,g).out;r.atk=o.atk;r.pen=o.pen;r.critRate=o.crit/10;r.critDmg=o.critd/10}
-  const p=X.perks(GD,h,g.sk.findIndex(x=>x.id===s.sid)+1);
+  const p=X.perks(GD,h,g.sk.findIndex(x=>x.id===s.sid)+1);for(const [,e] of (gsk(h,s)?.up||[]).slice(0,s.up))for(const k in e)p[k]=(p[k]||0)+e[k];
   r.pen+=p.pen||0;r.critRate+=(p.crit||0)/10;r.critDmg+=(p.critd||0)/10;r.atkBuff+=(p.atkP||0)/10;r.skillBonus+=(p.sb||0)/10;r.dmgBonus+=((p.all||0)+(e.hero?p.vsHero||0:(p.dmg||0)+(e.boss&&p.boss||0)))/10;
   return r}
-let S={heroes:[sample()],cur:0,sk:0,pin:null},db=null,ready=false,gone=null,timer,tt;
+let S={heroes:[sample()],cur:0,sk:0},db=null,ready=false,gone=null,timer,tt;
 let G=[],ICON={},view=null,shown=null,cls='',where='calc';
 const dirty=new Set(),dels=new Set();
 const H=()=>S.heroes[S.cur],K=()=>H().skills[S.sk],obj=b=>b==='fHero'?H():b==='fSkill'?K():H().enemy;
@@ -378,23 +406,24 @@ async function flush(){
       for(const id of [...dirty]){dirty.delete(id);const h=S.heroes.find(x=>x.id===id);
         if(h)try{await db.doc('heroes/'+id).set(JSON.parse(JSON.stringify(h)))}catch(e){dirty.add(id);throw e}}
     }
-    say('All changes saved');
+    say('');
   }catch(e){say('Could not save. Your changes are still here; edit anything to try again.')}
   saving=false;
 }
-function touch(h=H()){delete h.sample;dirty.add(h.id);if(ready){say('Saving…');clearTimeout(timer);timer=setTimeout(flush,700)}}
+function touch(h=H()){delete h.sample;dirty.add(h.id);if(ready){clearTimeout(timer);timer=setTimeout(flush,700)}}
 function toast(t,fn){$('toastText').textContent=t;gone=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 
 
-function card(h,name,on){const b=document.createElement('button');b.className='card';b.innerHTML=face(h)+`<em>${h.level}</em><span></span>`;b.lastChild.textContent=name;b.setAttribute('aria-pressed',on);return b}
+function card(h,name,on){const b=document.createElement('button');b.className='card';const g=game(h);b.innerHTML=face(h)+(g?`<img src="art/_${g.cls.toLowerCase()}.webp" alt=""><img src="art/u_${g.atk==='p'?'phys':'mag'}.webp" alt="">`:'')+`<em>${h.level}</em><span></span>`;b.lastChild.textContent=name;b.setAttribute('aria-pressed',on);return b}
+const ro=(h,s,n)=>`<i class="ro${n<s.up?'':' off'}">${icon(h,s)}<img src="art/u_g${n+2}.webp" alt="${['II','III','IV'][n]}${n<s.up?', acquired':''}"></i>`;
 function drawChips(){
-  $('heroes').replaceChildren(...S.heroes.map((h,i)=>{const b=card(h,h.name||'Unnamed',i===S.cur);b.onclick=()=>{S.cur=i;S.sk=0;S.pin=null;draw()};return b}));
+  $('heroes').replaceChildren(...S.heroes.map((h,i)=>{const b=card(h,h.name||'Unnamed',i===S.cur);b.onclick=()=>{S.cur=i;S.sk=0;S.open=false;draw()};return b}));
   const h=H(),g=game(h);
-  const use=(s,i)=>()=>{S.sk=i;S.pin=null;draw();const n=num(h,s),k='Skill'+(n+1);if(n<0||shown!==h.code){if(where==='bat')pop(1);return}
-    if(where!=='bat')return view?.play(k);$('hit').replaceChildren();view.play(k,n+1,s.base||s.atk?()=>pop(1):null)||pop(1)};
+  const use=(s,i)=>()=>{S.sk=i;draw();const n=num(h,s),k='Skill'+(n+1);if(n<0||shown!==h.code)return pop(1);
+    $('hit').replaceChildren();view.play(k,n+1,s.base||s.atk?()=>pop(1):null)||pop(1)};
   $('skq').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button');b.title=s.name;b.setAttribute('aria-label',s.name||'Unnamed');b.setAttribute('aria-pressed',i===S.sk);b.style.setProperty('--m',gsk(h,s)?.mana||0);b.innerHTML=icon(h,s);b.onclick=use(s,i);return b}));
   $('skills').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button'),x=gsk(h,s);b.className='sk';b.setAttribute('aria-pressed',i===S.sk);
-    b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv ${s.level}</em></b><span>${x?.passive?'Passive':(x?`Mana ${x.mana}, c`:'C')+`ooldown ${s.cd} sec`}</span>`;b.querySelector('b span').textContent=s.name||'Unnamed';b.onclick=use(s,i);return b}));
+    b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv. ${s.level}</em></b>${x?.up?`<div class="up">${x.up.map((_,n)=>(n?`<img src="art/u_arr${n<s.up?'':0}.webp" alt="">`:'')+ro(h,s,n)).join('')}</div>`:`<span>${x?.passive?'Passive':`Cooldown ${s.cd} sec`}</span>`}`;b.querySelector('b span').textContent=s.name||'Unnamed';b.onclick=()=>{S.open=true;S.sk=i;draw();for(const p of $('skw').querySelectorAll('.scroll'))p.scrollTop=0;$('skw').scrollTop=0;$('skX').focus()};return b}));
   $('me').innerHTML=`<div class="card">${face(h)}</div>`;$('meN').textContent='Lv '+h.level+'  '+(h.name||'Unnamed');
   $('stars').style.backgroundImage=`url(art/u_stars${h.star}.webp)`;$('stars').setAttribute('aria-label',h.star+(h.star>1?' stars':' star'));
   $('lvN').textContent=h.level;$('lvM').textContent=X.cap(h);$('lvB').style.setProperty('--w',h.level/X.cap(h)*100+'%');
@@ -434,7 +463,7 @@ addEventListener('resize',()=>{if(where==='bat')pop()});
 function build(){
   for(const b in F){let n=0;$(b).innerHTML=F[b].map(([k,l,a,z,st,hint])=>{const id=b+'-'+k,g=GR[b][k],o=g?(n++?'</section>':'')+`<section class="box${/Options|Debuffs/.test(g)?' opt':''}"><h3>${g}</h3>`:'';
     const row=(c,x)=>o+`<div class="f${c}" id="${id}-row"><label for="${id}">${l}${hint?`<small id="${id}-h">${hint===1?'':hint}</small>`:''}</label>${x}</div>`,at=`id="${id}" data-b="${b}" data-k="${k}"`;
-    if(a==='sheet')return o+'<div id="sheet"></div>';
+    if(a==='sheet')return o+`<div id="${k}"></div>`;
     if(a==='text')return row(' t',`<input ${at} maxlength="60">`);
     if(a==='type')return row(' t',`<select ${at}><option>Magic</option><option>Physical</option></select>`);
     if(a==='pick')return row(' t',`<select ${at}>${z.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`);
@@ -442,19 +471,19 @@ function build(){
     return row('',`<input type="number" inputmode="decimal" ${at} min="${a}" max="${z}" step="any">`)}).join('')+'</section>'}}
 function fill(){
   for(const b in F)for(const [k,,a] of F[b]){const v=obj(b)[k],e=$(b+'-'+k);if(!e)continue;if(a==='check')e.checked=v;else e.value=v}
-  const h=H(),g=game(h),hide=(k,v)=>$('fHero-'+k+'-row').hidden=v;
+  const h=H(),g=game(h),hide=(k,v,b='fHero')=>$(b+'-'+k+'-row').hidden=v,s=K(),x=gsk(h,s),known=x&&(!(s.base||s.atk)||parts(x).some(d=>d.base===s.base&&d.atk===s.atk));
+  hide('name',g&&g.name===h.name);hide('name',!!x,'fSkill');hide('base',known,'fSkill');hide('atk',known,'fSkill');hide('cd',x&&s.cd===(x.cd||0),'fSkill');
+  $('kind').innerHTML=g?`<dl class="sh"><div><dt>Class</dt><dd><img src="art/_${g.cls.toLowerCase()}.webp" alt="">${g.cls}</dd></div><div><dt>ATK Type</dt><dd><img src="art/u_${g.atk==='p'?'phys':'mag'}.webp" alt="">${h.type}</dd></div></dl>`:'';
   hide('type',!!g);hide('tr',h.star<5);hide('manual',!g);for(const k of ['atk','pen','critRate','critDmg'])hide(k,auto(h));
-  $('fHero-level').max=X.cap(h);$('fHero-level-h').textContent='Max '+X.cap(h)+' at this star and transcend';
+  $('fHero-level').max=X.cap(h);$('fSkill-level').max=h.level;
   sheet();gear();perk()}
 const val=(k,v)=>X.PCT.has(k)?'+'+v/10+'%':'+'+v.toLocaleString();
 function sheet(){
   const h=H(),g=game(h);$('sheet').hidden=!auto(h);if(!auto(h))return;
-  const {hero:b,gear:q,pct,flat,out:o}=X.sheet(GD,h,g),n=v=>(v||0).toLocaleString(),row=(l,v,w)=>`<div><dt>${l}</dt><dd>${v}</dd>${w?`<small>${w}</small>`:''}</div>`;
-  const from=k=>`Hero ${n(b[k])}, gear ${n(q[k])}${pct[k+'P']?', +'+pct[k+'P']/10+'%':''}${flat[k]?', +'+n(flat[k])+' flat':''}`;
-  const more=['aspd','ls','ccr','cca','pblock','mblock','pdodge','mdodge','ptough','mtough','pcres','mcres','mpa','mpd','mpt','rec'].filter(k=>o[k]);
-  $('sheet').innerHTML='<dl class="sh">'+['atk','hp','pdef','mdef'].map(k=>row(X.NAME[k+'P'],n(o[k]),from(k))).join('')
-    +row('Crit Chance',o.crit/10+'%')+row('Crit DMG','+'+o.critd/10+'%')+row('Penetration',n(o.pen))+row('ACC',n(o.acc))
-    +more.map(k=>row(X.NAME[k],X.PCT.has(k)&&k!=='aspd'?val(k,o[k]):n(o[k]))).join('')+'</dl>'}
+  const {hero:b,out:o}=X.sheet(GD,h,g),n=v=>(v||0).toLocaleString(),row=(l,v)=>`<div><dt>${l}</dt><dd>${v}</dd></div>`;
+  const cellv=k=>{const p=X.PCT.has(k)||k==='crit',f=v=>p?v/10+'%':n(v),e=o[k]-(b[k]||0);return `<b>${f(o[k])}</b>${e?` <span>(${f(b[k]||0)}<i>+${f(e)}</i>)</span>`:''}`};
+  const keys=['atk','hp','pdef','mdef','crit','critd','pen','acc',...['aspd','ls','ccr','cca','pblock','mblock','pdodge','mdodge','ptough','mtough','pcres','mcres','mpa','mpd','mpt','rec'].filter(k=>o[k])];
+  $('sheet').innerHTML='<dl class="sh">'+keys.map(k=>row(X.NAME[k+(k in {atk:1,hp:1,pdef:1,mdef:1}?'P':'')],cellv(k))).join('')+'</dl>'}
 const sel=(id,l,v,list)=>`<select data-g="${id}" aria-label="${l}">${list.map(([a,t])=>`<option value="${a}"${String(a)===String(v??'')?' selected':''}>${t}</option>`).join('')}</select>`;
 const field=(id,l,v,a,z,u)=>`<input type="number" inputmode="decimal" step="any" data-g="${id}" aria-label="${l}" value="${v}" min="${a}" max="${z}"><small>${a.toLocaleString()} to ${z.toLocaleString()}${u?'%':''}</small>`;
 const grade=i=>(i.d<9000?'T'+i.t+' ':'')+X.GRADE[i.d];
@@ -465,27 +494,28 @@ function line(id,l,cur,list,star){
 const GI={1:0,2:1,4:2,3:3,6:4,7:5,8:5,9:5,10:5,11:1,12:3,13:2,14:4},tone=d=>Math.min(7,Math.floor(d/1000)-1);
 const runeText=e=>{const o={...e},t=[];for(const [p,m,l] of [['pdodge','mdodge','All Dodge'],['pblock','mblock','All Block'],['ptough','mtough','All Tough'],['pcres','mcres','All Crit Resist'],['pdefP','mdefP','All DEF']])if(o[p]&&o[p]===o[m]){t.push(l+' '+val(p,o[p]));delete o[p];delete o[m]}
   return [...Object.entries(o).map(([k,v])=>X.NAME[k]+' '+val(k,v)),...t].join(', ')};
+const tile=(n,i)=>`<i class="tile${i?'':' no'}" style="--i:${GI[n]};--g:${i?tone(i.d):0}">${i?(i.d<9000?`<b>T${i.t}</b>`:'')+(i.star?`<s style="background-image:url(art/u_es${i.star}.webp)"></s>`:''):''}</i>`,iname=(l,i)=>i?grade(i)+' '+l+(i.star?', '+i.star+' stars':''):l+', empty';
+function worn(){const h=H(),on=GD&&game(h);for(const [id,l] of [['wl',[1,2,4]],['wr',[3,6,7]]])$(id).innerHTML=on?l.map(n=>{const i=h.gear[n],t=iname(X.SLOTS.find(x=>x[0]===n)[1],i);return `<button data-w="${n}" title="${t}" aria-label="${t}">${tile(n,i)}</button>`}).join(''):''}
 const need=t=>`<p class="box soft">${t}</p>`;
 function gear(){
+  worn();
   const h=H(),g=game(h),el=$('gear');if(!GD||!g){el.innerHTML=need(GD?'Tap All Heroes to choose a hero first. A custom hero uses typed stats.':'Loading gear…');return}
-  const s=S.slot||1,i=h.gear[s],list=X.items(GD,s,g.cls),name=X.SLOTS.find(x=>x[0]===s)[1];
+  const s=S.slot||1,i=h.gear[s],list=X.items(GD,s,g.cls),name=X.SLOTS.find(x=>x[0]===s)[1],main=i?X.main(GD,s,g.cls,i,h.level):0;
   let t=(h.manual?'<div class="box soft"><p>This hero uses typed stats, so gear is not counted.</p><button class="b" data-a="auto">Use Level and Gear</button></div>':'')
-    +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=i?grade(i)+', '+i.star+' stars':'Empty';return `<button data-slot="${n}" class="${i?'':'no'}" title="${t}" aria-label="${l}: ${t}" aria-pressed="${n===s}"><i style="--i:${GI[n]};--g:${i?tone(i.d):0}">${i?`<em>★${i.star}</em>`:''}</i>${l}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Fill Empty Slots</button><button class="b" data-a="clear">Remove All</button></div></section><section class="box"><h3>${name}</h3>`
+    +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=iname(l,i);return `<button data-slot="${n}" title="${t}" aria-label="${t}" aria-pressed="${n===s}">${tile(n,i)}${l}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Fill Empty Slots</button><button class="b" data-a="clear">Remove All</button></div></section><section class="box" id="item"><h3 class="h">${i?grade(i)+' ':''}${name}</h3>${i?`<div class="item">${tile(s,i)}<div>${main?`<p>${X.NAME[X.stat(s,i.sub)+'P']}</p><p>${main.toLocaleString()}</p>`:''}</div></div>`:''}`
     +`<div class="f t"><label>Item</label>${sel('item','Item',i&&i.t+','+i.d,[['','Empty'],...list.map(([a,b])=>[a+','+b,grade({t:a,d:b})])])}</div>`;
   if(i){
     if(s===3||s===12)t+=`<div class="f t"><label>Kind</label>${sel('sub','Kind',i.sub,Object.entries(X.KIND).map(([a,b])=>[a,b[0]]))}</div>`;
     t+=`<div class="f t"><label>Stars</label>${sel('star','Stars',i.star,[0,1,2,3,4,5].map(n=>[n,'★'+n]))}</div>`;
-    const m=X.main(GD,s,g.cls,i,h.level),st=X.stat(s,i.sub),sets=GD.sl[[s,i.t,i.d]];
-    if(m)t+=`<div class="f"><span>${X.NAME[st+'P']}</span><b>+${m.toLocaleString()}</b></div>`;
-    if(sets)t+=`<div class="f t"><label>Set</label>${sel('set','Set',i.set,[['','Other or none'],...sets.map(n=>[n,setText(n)])])}</div>`;
-    const ol=X.opts(GD,s,i),n=X.LINES[i.d]||0;for(let q=0;q<n;q++)t+=line('o'+q,'Option '+(q+1),i.o?.[q]||null,ol,i.star);
-    if([1,2,3,4,6].includes(s))t+='<p class="soft" style="margin-top:8px">Enchant</p>'+line('e','Enchant',i.e,GD.en,0);
+    const ol=X.opts(GD,s,i),n=X.LINES[i.d]||0,sets=GD.sl[[s,i.t,i.d]];if(n)t+='<p class="y">Additional Options</p>';for(let q=0;q<n;q++)t+=line('o'+q,'Option '+(q+1),i.o?.[q]||null,ol,i.star);
+    if([1,2,3,4,6].includes(s))t+='<p class="y">Enchant</p>'+line('e','Enchant',i.e,GD.en,0);
+    if(sets)t+=`<p class="y">Set Option</p><div class="line r">${sel('set','Set',i.set,[['','Other or none'],...sets.map(n=>[n,setText(n)])])}</div>`;
     if(i.d>90000&&s!==1||i.d===90001)t+='<p class="soft">Its special effect is not counted.</p>'}
   const on=Object.entries(X.sheet(GD,h,g).count).filter(([a,n])=>n>1);
   if(on.length)t+=`<p class="soft">Active sets: ${on.map(([a,n])=>setText(a)+', '+n+' pieces').join('; ')}</p>`;
   t+='</section><section class="box"><h3>Runes</h3>';
   ['Weapon rune 1','Weapon rune 2','Weapon rune 3','Armor rune','Secondary rune'].forEach((l,n)=>{t+=`<div class="f t"><label>${l}</label>${sel('r'+n,l,h.runes[n],[['','Empty'],...GD.runes.map((r,q)=>[q,r]).filter(x=>x[1][0].includes(n+1)).map(([q,r])=>[q,runeText(r[1]),Object.keys(r[1]).length]).sort((a,b)=>a[2]-b[2]||a[1].localeCompare(b[1],'en',{numeric:true}))])}</div>`});
-  t+='<p class="soft" style="margin-top:8px">Punishment runes, main option only</p>';
+  t+='<p class="y">Punishment Runes</p><p class="soft">Main option only</p>';
   for(let n=5;n<10;n++){const l='Punishment rune '+(n-4),c=h.runes[n],x=c&&GD.pun[GD.punIds.indexOf(c[0])],k=x&&X.PUN[x[0][0]],f=X.PCT.has(k)?10:1;
     t+=`<div class="line">${sel('p'+n+':k',l,c?.[0],[['',n-4+'. Empty'],...GD.punSlot[n+1].map(d=>[d,X.PUN[GD.pun[GD.punIds.indexOf(d)][0][0]]]).filter(z=>z[1]).map(([d,z])=>[d,n-4+'. '+(X.NAME[z]||X.NAME[z+'P']+' (flat)')])])}${x?field('p'+n+':v',l+' amount',c[1]/f,x[1]/f,x[2]/f,f>1):''}</div>`}
   t+=`</section><section class="box"><h3>Soul Weapon</h3><div class="f"><label>ATK<small>Copy from its in-game screen</small></label><input type="number" inputmode="numeric" data-g="soul:atk" aria-label="Soul weapon ATK" min="0" value="${h.soul.atk||0}"></div><div class="f"><label>Max HP</label><input type="number" inputmode="numeric" data-g="soul:hp" aria-label="Soul weapon HP" min="0" value="${h.soul.hp||0}"></div></section>`;
@@ -523,23 +553,29 @@ addEventListener('change',ev=>{const t=ev.target,id=t.dataset.g;if(!id)return;co
 
 function draw(){S.heroes.forEach(norm);drawChips();fill();tab();show()}
 const TT={fHero:'Hero Info',fGear:'Equipment',fPerk:'Transcend',fSkill:'Skill',fEnemy:'Enemy',fDmg:'Damage'},SETS=[['tabs','tab','fHero','ttl','pane'],['btabs','btab','fDmg','btl','bpane']];
-function tab(t,n=0){const [bar,k,first,title,pane]=SETS[n];if(t){S[k]=t;$(pane).scrollTop=0}const c=S[k]||first;$(title).textContent=TT[c];if(n)$('pin').hidden=c!=='fDmg';
+function tab(t,n=0){const [bar,k,first,title,pane]=SETS[n];if(t){S[k]=t;S.open=false;$(pane).scrollTop=0}const c=S[k]||first;$(title).textContent=TT[c];
+  if(!n){$('live').hidden=c==='fSkill';$('skw').hidden=!(c==='fSkill'&&S.open&&where==='calc')}
   for(const b of $(bar).children){const on=b.dataset.t===c;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1}
   for(const p of $(pane).children)p.hidden=p.dataset.p!==c;if(!t&&!n)tab(0,1)}
 SETS.forEach(([bar],n)=>{$(bar).onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t,n);
 $(bar).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const l=[...$(bar).children],b=l[(l.indexOf(e.target)+d+l.length)%l.length];tab(b.dataset.t,n);b.focus()}});
 function tip(){
-  const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s);$('tip').hidden=!x;if(!x)return;
-  const part=d=>`${d.base.toLocaleString()} + ${d.atk}% of ATK`,amt=d=>fmt(T(d.base*(.7+.3*s.level*AWK[h.star-1])+h.atk*(1+h.atkBuff/100)*d.atk/100));
-  $('tip').innerHTML=`<h3 class="h">${esc(x.name)}</h3><dl class="meta">${x.passive?'<dt>Type</dt><dd>Passive</dd>':`<dt>Mana</dt><dd>${x.mana}</dd><dt>Cooldown</dt><dd>${x.cd} sec</dd>`}</dl><p class="desc">${esc(x.desc).replace(/\{(\d+)\}/g,(m,i)=>x.dmg[i]?`<b>${amt(x.dmg[i])}</b> (${part(x.dmg[i])})`:'?').replace(/\n/g,'<br>')}</p>`;
-  const ps=parts(x);if(ps.length>1){const r=document.createElement('div');r.className='f t';r.innerHTML=`<label for="part">Damage number</label><select id="part"><option value="">Typed values</option>${ps.map((d,i)=>`<option value="${i}">${part(d)}</option>`).join('')}</select>`;
-    const q=r.lastChild,at=ps.findIndex(d=>s.base===d.base&&s.atk===d.atk);q.value=at<0?'':at;q.onchange=()=>{const d=ps[q.value];if(!d)return;s.base=d.base;s.atk=d.atk;S.pin=null;touch();fill();show();$('part').focus()};$('tip').append(r)}
-  if(!ps.length)$('tip').insertAdjacentHTML('beforeend','<p class="soft" style="margin-top:8px">This skill has no damage formula in its text. Type them under Skill Values if you know them.</p>')}
+  const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s),cx=T=>T.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>'),n=v=>v.toLocaleString();
+  const lv='(0.7 + 0.3 × Skill Level × Awakening Coefficient)',amt=d=>fmt(raw(h,s,d)),part=d=>[d.base&&`${n(d.base)} × ${lv}`,d.atk&&`${n(d.atk)}% of ATK`].filter(Boolean).join(' + ');
+  const e=H().enemy,f=flags(h,s),v=c=>fmt(calc(h,s,e,c).d),a=avg(h,s,e),row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`,dmg=s.base||s.atk;
+  $('skN').textContent=`${s.name||'Unnamed'}  Lv ${s.level}`;
+  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+row('Cooldown',s.cd+' sec')}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?`<b>${part(d)}</b> (= <em>${amt(d)}</em>)`:'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?'<br><br><b>Awakening Coefficient</b> (★1 to 5): <b>[</b>1 / 2 / 3.5 / 5.5 / 8<b>]</b>':''}</p>`:''}`;
+  $('skR').textContent=x?.up?'Acquire Attribute':'Damage';
+  $('ats').innerHTML=(x?.up||[]).map(([t],i)=>`<div class="at">${ro(H(),s,i)}<p class="desc"><span>${cx(esc(t))}</span></p><button class="b" data-up="${i+1}" aria-pressed="${i<s.up}">${i<s.up?'Acquired':'Acquire'}</button></div>`).join('');
+  $('skn').innerHTML=dmg?`<section class="box">${x?.up?'<h3>Damage</h3>':''}<dl class="sh">${row('Skill amount',fmt(calc(h,s,e,0).out[0][1]))}${f&4?'':row('Normal hit',v(0))}${f&8?'':row('Critical hit',v(1))}${row('Crit chance',f&8?'Never crits':f&4?'Always crits':+(chance(h,e)*100).toFixed(1)+'%')}${row('Average hit','<b>'+fmt(a)+'</b>')}${s.hits>1?row(s.hits+' hits',fmt(a*s.hits)):''}${s.cd>0?row('Per second',fmt(a*s.hits/s.cd)):''}</dl></section>`:'';
+  const ps=x?parts(x):[];if(ps.length>1){const r=document.createElement('div'),at=ps.findIndex(d=>s.base===d.base&&s.atk===d.atk);r.className='f t';r.innerHTML=`<label for="part">Counted damage</label><select id="part">${at<0?'<option value="">Typed values</option>':''}${ps.map((d,i)=>`<option value="${i}">${n(d.base)} + ${n(d.atk)}% of ATK</option>`).join('')}</select>`;
+    const q=r.lastChild;q.value=at<0?'':at;q.onchange=()=>{const d=ps[q.value];if(!d)return;s.base=d.base;s.atk=d.atk;touch();fill();show();$('part').focus()};($('skn').firstChild||$('skn')).append(r)}}
+$('ats').onclick=ev=>{const n=+ev.target.dataset.up;if(!n)return;const s=K();s.up=s.up>=n?n-1:n;redo(`[data-up="${n}"]`)};
 function show(){
   const s=K(),e=H().enemy,h=live(H(),s,e),n=calc(h,s,e,0),c=calc(h,s,e,1),a=avg(h,s,e);
   $('mainLabel').textContent='Average hit, '+(s.name||'Unnamed');$('oAvg').textContent=$('liveV').textContent=s.base||s.atk?fmt(a):'No damage';$('liveN').textContent=s.name||'Unnamed';$('liveI').innerHTML=icon(H(),s);
   const fl=flags(h,s);$('oNorm').textContent=fl&4?'–':fmt(n.d);$('oCrit').textContent=fl&8?'–':fmt(c.d);$('oCh').textContent=fl&8?'Never crits':fl&4?'Always crits':+(chance(h,e)*100).toFixed(1)+'%';
-  $('oUse').textContent=fmt(a*s.hits);$('oSec').textContent=s.cd>0?fmt(a*s.hits/s.cd):'–';$('bName').textContent=e.name||'Enemy';
+  $('oUse').textContent=fmt(a*s.hits);$('oSec').textContent=s.cd>0?fmt(a*s.hits/s.cd):'–';$('bName').textContent=e.boss?'Boss':e.hero?'Enemy hero':'Enemy';
   if(!(s.base||s.atk))for(const i of ['oNorm','oCrit','oCh','oUse','oSec'])$(i).textContent='–';
   const M=H().skills.filter(x=>x.base||x.atk).map(x=>[x,avg(live(H(),x,e),x,e)*x.hits]),mt=Math.max(1,...M.map(x=>x[1]));
   $('meter').innerHTML=M.map(([x,v])=>`<div${x===s?' aria-current="true"':''}><i class="sl">${icon(H(),x)}</i><p><small>Dps</small> ${x.cd>0?fmt(v/x.cd):'–'}</p><p style="--w:${v/mt*100}%">${fmt(v)}</p></div>`).join('');
@@ -549,33 +585,33 @@ function show(){
   $('steps').innerHTML=c.out.map(([l,v,t],i)=>`<div class="bar"><span>${l} <small>${t}</small></span><em>${fmt(v)}</em><i style="--w:${v/top*100}%" class="${i===c.out.length-1?'end':''}"></i></div>`).join('');
   const up=(o,k,v)=>({...o,[k]:o[k]+v}),g=[
     ['+10% ATK buffs',avg(up(h,'atkBuff',10),s,e)],['+200 penetration',avg(up(h,'pen',200),s,e)],['+10% defense reduction',avg(h,s,up(e,'defDown',10))],
-    ['+10% damage taken or bonus',avg(h,s,up(e,'taken',10))],['+10% crit damage',avg(up(h,'critDmg',10),s,e)],['+100 crit chance',avg(up(h,'critRate',10),s,e)],['+5 skill levels',avg(h,up(s,'level',5),e)]
+    ['+10% damage taken or bonus',avg(h,s,up(e,'taken',10))],['+10% crit damage',avg(up(h,'critDmg',10),s,e)],['+100 crit chance',avg(up(h,'critRate',10),s,e)],['+5 skill levels',avg(h,{...s,level:Math.min(h.level,s.level+5)},e)]
   ].map(([l,v])=>[l,(v/a-1)*100]).sort((x,y)=>y[1]-x[1]),m=Math.max(g[0][1],.01);
   $('next').innerHTML=g.map(([l,v],i)=>`<div class="bar"><span>${l}</span><em>+${Math.max(0,v).toFixed(1)}%</em><i style="--w:${Math.max(0,v)/m*100}%" class="${i?'':'end'}"></i></div>`).join('');
   tip();if(where==='bat'&&$('hit').firstChild)pop();
-  const p=S.pin;$('pin').textContent=p==null?'Pin Result':'Clear Pin';
-  $('cmp').textContent=p==null?'':`Pinned ${fmt(p)}. Now ${a>=p?'+':'−'}${Math.abs((a/p-1)*100).toFixed(1)}%.`;
 }
 addEventListener('input',ev=>{const t=ev.target,{b,k}=t.dataset;if(!b)return;const o=obj(b),f=F[b].find(x=>x[0]===k);
   if(f[2]==='pick'){o[k]=+t.value;if(k==='manual'&&o[k]&&GD){const x=X.sheet(GD,o,game(o)).out;o.atk=x.atk;o.pen=x.pen;o.critRate=x.crit/10;o.critDmg=x.critd/10}return redo()}
   if(t.type==='checkbox')o[k]=t.checked;
-  else if(t.type==='number'){let v=parseFloat(t.value);if(!isFinite(v))v=f[2];v=Math.min(b==='fHero'&&k==='level'?X.cap(o):f[3],Math.max(f[2],v));if(k==='level'||k==='hits')v=Math.round(v);o[k]=v}
+  else if(t.type==='number'){let v=parseFloat(t.value);if(!isFinite(v))v=f[2];v=Math.min(k==='level'?b==='fHero'?X.cap(o):H().level:f[3],Math.max(f[2],v));if(k==='level'||k==='hits')v=Math.round(v);o[k]=v}
   else o[k]=t.value;
   touch();if(k==='name'||k==='level'){drawChips();if(b==='fHero'&&k==='level'){sheet();gear()}}show()});
 addEventListener('change',ev=>{const t=ev.target;if(t.type==='number'&&t.dataset.b)t.value=obj(t.dataset.b)[t.dataset.k]});
-$('pin').onclick=()=>{S.pin=S.pin==null?avg(live(H(),K(),H().enemy),K(),H().enemy):null;show()};
-$('copyHero').onclick=()=>{const h=JSON.parse(JSON.stringify(H()));h.id=uid();h.name=(h.name+' copy').slice(0,60);S.heroes.push(h);S.cur=S.heroes.length-1;touch(h);draw()};
-$('delHero').onclick=()=>{const i=S.cur,h=H();S.heroes.splice(i,1);dirty.delete(h.id);dels.add(h.id);if(!S.heroes.length)S.heroes.push(newHero('New hero'));S.cur=Math.min(i,S.heroes.length-1);S.sk=0;S.pin=null;draw();clearTimeout(timer);timer=setTimeout(flush,700);
+
+
+$('delHero').onclick=()=>{const i=S.cur,h=H();S.heroes.splice(i,1);dirty.delete(h.id);dels.add(h.id);if(!S.heroes.length)S.heroes.push(newHero('New hero'));S.cur=Math.min(i,S.heroes.length-1);S.sk=0;draw();clearTimeout(timer);timer=setTimeout(flush,700);
   toast('Deleted '+(h.name||'hero'),()=>{dels.delete(h.id);S.heroes.splice(i,0,h);S.cur=i;S.sk=0;touch(h);draw()})};
-$('delSkill').onclick=()=>{const h=H(),i=S.sk,s=h.skills[i];h.skills.splice(i,1);if(!h.skills.length)h.skills.push(newSkill('Skill 1'));S.sk=Math.min(i,h.skills.length-1);S.pin=null;touch();draw();
-  toast('Deleted '+(s.name||'skill'),()=>{h.skills.splice(i,0,s);touch(h);if(H()===h)S.sk=i;draw()})};
 $('undo').onclick=()=>{$('toast').hidden=true;gone&&gone();gone=null};
 
 
 $('back').onclick=()=>go('#calculator');
 $('plus').onclick=()=>go('#heroes-list');
 $('fight').onclick=()=>go('#battle');
-$('addSkill').onclick=()=>{H().skills.push(newSkill('New skill'));S.sk=H().skills.length-1;S.pin=null;touch();draw();$('fSkill-name').select()};
+const shut=()=>{S.open=false;tab();$('skills').children[S.sk]?.focus()};$('skX').onclick=shut;
+addEventListener('keydown',e=>{if($('skw').hidden)return;if(e.key==='Escape')shut();
+  if(e.key==='Tab'){const l=[...$('skw').querySelectorAll('button,input,select')].filter(x=>x.offsetParent),a=l[0],z=l.at(-1);if(e.shiftKey?document.activeElement===a:document.activeElement===z){e.preventDefault();(e.shiftKey?z:a).focus()}}});
+for(const id of ['wl','wr'])$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S.slot=+b.dataset.w;gear();tab('fGear');$('item').scrollIntoView({block:'nearest'})};
+
 
 const CL=['Warrior','Knight','Archer','Mechanic','Wizard','Priest','Assassin'];
 const taps=(id,l,f)=>$(id).append(...l.map(c=>{const b=document.createElement('button');b.innerHTML=`<span>${c||'All'}</span>`;b.dataset.c=c;b.onclick=()=>f(c);return b})),tapped=(id,c)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.c===c)};
@@ -584,13 +620,13 @@ function roster(){
   const q=$('rq').value.trim().toLowerCase(),t=$('rt').value;
   tapped('rc',cls);
   const l=G.filter(g=>(!cls||g.cls===cls)&&(!t||g.atk===t)&&(!q||[g.name,g.title,...g.sk.map(s=>s.name)].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));
-  $('rn').textContent=!G.length?'Loading heroes…':l.length?`${l.length} of ${G.length} heroes`:'No hero matches. Try a shorter word or another class.';
+  $('rn').textContent=!G.length?'Loading heroes…':l.length?l.length<G.length?l.length+(l.length>1?' heroes':' hero'):'':'No hero matches. Try a shorter word or another class.';
   $('rl').replaceChildren(...l.map(g=>{const b=document.createElement('button');b.className='hc';b.title=g.title;b.innerHTML=`<u style="background-position:${G.indexOf(g)%12/11*100}% ${Math.floor(G.indexOf(g)/12)*12.39}%"></u><img src="art/_${g.cls.toLowerCase()}.webp" alt="${g.cls}"><img src="art/u_${g.atk==='p'?'phys':'mag'}.webp" alt="${g.atk==='p'?'Physical':'Magic'}"><span>${esc(g.name)}<small>${g.cls}</small></span>`;b.onclick=()=>pick(g);return b}))}
 function pick(g){
   const type=g.atk==='p'?'Physical':'Magic',old=game(H())||H().name!=='New hero'?null:H();
   if(old){old.name=g.name;old.code=g.code;old.type=type;old.manual=0;old.skills=fromGame(g);touch(old)}
   else{const h=newHero(g.name);h.code=g.code;h.type=type;h.manual=0;h.skills=fromGame(g);S.heroes.push(h);S.cur=S.heroes.length-1;touch(h)}
-  S.sk=Math.max(0,H().skills.findIndex(s=>s.base||s.atk));S.pin=null;draw();go('#calculator')}
+  S.sk=Math.max(0,H().skills.findIndex(s=>s.base||s.atk));draw();go('#calculator')}
 for(const i of ['rq','rt'])$(i).addEventListener('input',roster);
 
 const C='Control',D='Damage over time',W='Weakens enemies',B='Buff',R='Stacks a hero uses',L='Limit in tooltip',N='No',U='Not stated';
@@ -599,7 +635,7 @@ const FX=[
 ['Stun',C,N,'Cannot move, attack or use skills.','Shock makes Stuns last longer. Electrocute can lead to a Stun.'],
 ['Freeze',C,N,'Cannot move, attack or use skills.','Frost makes Freeze last longer, and some ice skills hit frozen enemies harder.'],
 ['Petrification',C,N,'Cannot move, attack or use skills.','Curse of Petrification turns into this if it is not dispelled in time.'],
-['Shackle',C,N,'Cannot move, attack or use skills. Bind may be the same effect, but the files do not confirm it.',''],
+['Shackle',C,N,'Cannot move, attack or use skills.',''],
 ['Knockdown',C,N,'Knocked to the ground. Cannot move, attack or use skills.',''],
 ['Knockback',C,N,'Pushed away. Cannot move, attack or use skills while it lasts.',''],
 ['Pull',C,N,'Dragged toward a point. Cannot move, attack or use skills while it lasts.',''],
@@ -730,11 +766,11 @@ function effects(){
   tapped('fxt',$('fxc').value);
   const q=$('fxq').value.trim().toLowerCase(),c=$('fxc').value,s=$('fxs').value;
   const l=FX.filter(x=>(!c||x[1]===c)&&(!s||(s==='y'?fxYes(x[2]):s==='n'?fxNo(x[2]):x[4]))&&(!q||x.join(' ').toLowerCase().includes(q)));
-  $('fxn').textContent=l.length?`${l.length} of ${FX.length} effects`:'No effect matches. Try a shorter word or another type.';
-  $('fxl').innerHTML=l.map(x=>`<article class="box e"><i>${x[0] in ICON?`<u style="background-size:1000%;background-position:${ICON[x[0]]%10/9*100}% ${IY(ICON[x[0]])}%"></u>`:''}</i><div><h3>${x[0]}</h3><small>${x[1]}</small></div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
+  $('fxn').textContent=l.length?l.length<FX.length?l.length+(l.length>1?' effects':' effect'):'':'No effect matches. Try a shorter word or another type.';
+  $('fxl').innerHTML=(l.length?'<div class="e eh" aria-hidden="true"><i></i><p>Effect</p><p>Stacks</p><p>What it does</p><p>Synergy</p></div>':'')+l.map(x=>`<article class="box e"><i>${x[0] in ICON?`<u style="background-size:1000%;background-position:${ICON[x[0]]%10/9*100}% ${IY(ICON[x[0]])}%"></u>`:''}</i><div><h3>${x[0]}</h3><small>${x[1]}</small></div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
 ['fxq','fxc','fxs'].forEach(i=>$(i).addEventListener('input',()=>{S.fx=[$('fxq').value,$('fxc').value,$('fxs').value];effects()}));
 
-function route(){const p={'#effects':'fx','#heroes-list':'ros','#battle':'bat'}[location.hash]||'calc';where=p;
+function route(){const p={'#effects':'fx','#heroes-list':'ros','#battle':'bat'}[location.hash]||'calc';where=p;if(p!=='calc'){S.open=false;$('skw').hidden=true}
   for(const i of ['calc','bat','ros','fx'])$(i).hidden=i!==p;$('back').hidden=p==='calc';$('nFx').hidden=p==='fx';document.querySelector('header').classList.toggle('bt',p==='bat');
   $('where').textContent={calc:'Damage Calculator',bat:'Battle',ros:'All Heroes',fx:'Status Effects'}[p];if(p==='ros')roster();else if(p!=='fx'){stage();if(p==='bat')pop()}}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
@@ -753,7 +789,7 @@ async function load(){
     const saved=q.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).filter(h=>h&&h.id&&Array.isArray(h.skills)&&h.skills.length&&!mine.has(h.id)&&!dels.has(h.id)).map(h=>({...base,...h,enemy:{...base.enemy,...h.enemy}}));
     const keep=H().id;
     if(saved.length){S.heroes=[...saved,...S.heroes.filter(h=>!h.sample)];S.cur=Math.max(0,S.heroes.findIndex(h=>h.id===keep));S.sk=Math.min(S.sk,H().skills.length-1);draw()}
-    ready=true;say(saved.length?'Saved heroes loaded':'Showing sample stats. Edit them or add your own hero, and it saves by itself.');
+    ready=true;say('');
     if(dirty.size||dels.size)flush();
   },()=>{clearTimeout(late);if(!done)say('Could not load saved heroes. Changes last until you close the page.')});
 }
