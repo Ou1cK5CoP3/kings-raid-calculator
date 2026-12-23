@@ -5,7 +5,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const loader=new GLTFLoader();
 // Load model textures through <img>, because the page's policy may block fetching blob URLs.
 loader.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return {name:'img-textures'}});
-let fxLib=null;const lib=import('./fx.js').then(m=>fxLib=m,()=>{});
+let fxLib=null;const lib=import('./fx.js'+new URL(import.meta.url).search).then(m=>fxLib=m,()=>{});
 
 export function create(canvas){
   const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true});

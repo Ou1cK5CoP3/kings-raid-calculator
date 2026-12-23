@@ -352,9 +352,10 @@ header.bt h1{visibility:visible}.meter{left:8px;right:8px;top:8px;width:auto;gri
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js"></script>
+<script src="stats.js?v=2" id="ver"></script>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
+const VER=new URL(document.getElementById('ver').src).search;
 {
 const LV=[222,306,391,476,561,645,730,815,900,984,1149,1315,1480,1646,1811,1977,2142,2308,2473,2639,2871,3104,3337,3570,3802,4035,4268,4501,4734,4966,5378,5791,6203,6616,7028,7441,7853,8266,8678,9091,9819,10548,11276,12005,12733,13462,14191,14919,15648,16376,22346,28316,34287,40257,46227,52198,58168,64139,70109,76079,84311,92544,100777,109010,117243,125476,133709,141942,150175,158408,162901,167395,171888,176382,180875,185369,189862,194356,198850,203343,203841,204340,204839,205337,205836,206335,206834,207332,207831,208330,208828,209327,209826,210325,210824,211322,211821,212320,212819,213318,213816,214315,214814,215312,215811,216310,216809,217307,217806,218305,218803,219302,219801,220300,220798,221297,221796,222294,222793,223292,223791,224289,224788,225287,225785,226284,226783,227282,227780,228279,228778,229277,229775,230274,230773,231271,231770,232269,232768,233266,233765,234264,234762,235261,235760,236259,236757,237256,237755,238253,238752,239251,239750,240248,240747,241246,241744,242243,242742,243241,243739,244238,244737,245236,245734,246233,246732,247230,247729,248228,248727,249225,249724,250223,250721,251220,251719,252218,252716,253215,253714,254212,254711,255210,255709,256207,256706,257205,257704,258202,258701,259200,259698,260197,260696,261195,261693,262192,262691,263189];
 const AWK=[1,2,3.5,5.5,8],T=Math.trunc,$=i=>document.getElementById(i);
@@ -483,7 +484,7 @@ function stage(){
   stage.busy=c||'foe';if(c)$('load').textContent='Loading 3D model…';
   (async()=>{
     try{
-      if(!view)view=(await import('./viewer.js')).create($('view'));
+      if(!view)view=(await import('./viewer.js'+VER)).create($('view'));
       if(c&&!await view.show(c))return;
       stage.busy=null;shown=c;$('load').textContent='';stage();if(where==='bat')pop();
     }catch(e){console.warn(e);if(stage.busy===(c||'foe')){stage.busy=null;$('load').textContent=fight?'The 3D models could not load.':'The 3D model could not load, so this is the hero art.'}}
@@ -878,7 +879,7 @@ async function load(){
 }
 
 async function gameData(){
-  const j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
+  const j=u=>fetch(u+VER).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
   try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO'))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
