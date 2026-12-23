@@ -145,7 +145,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .find>p{align-self:center}
 .grid{flex:1;align-content:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(216*var(--u)),1fr));gap:calc(16*var(--u));padding:calc(6*var(--u)) calc(40*var(--u)) calc(40*var(--u))}
 .hc{position:relative;aspect-ratio:300/560}
-.hc u{position:absolute;inset:3.2% 5.4% 3.2%;background:url(art/_tall.webp) no-repeat;background-size:1200% 900%}
+.hc u{position:absolute;inset:calc(18*var(--u)) calc(11*var(--u)) calc(18*var(--u)) calc(22*var(--u));background:url(art/_tall.webp) no-repeat;background-size:1200% 900%}
 .hc::before{content:"";position:absolute;z-index:1;inset:60% 5.4% 3.2%;background:linear-gradient(#0000,#000d 75%)}
 .hc::after{content:"";position:absolute;inset:0;border:solid transparent;border-width:calc(120*var(--u)) calc(56*var(--u)) calc(120*var(--u)) calc(140*var(--u));border-image:url(art/u_herof.webp) 169 76 169 189/round(125*var(--u),1px) round(56*var(--u),1px) round(125*var(--u),1px) round(139*var(--u),1px)}
 .hc img{position:absolute;z-index:2;left:9.5%;top:4.6%;width:19%}.hc img+img{left:32%;width:17%;top:5.2%}
@@ -222,7 +222,7 @@ header>div{position:static;height:auto;flex-wrap:wrap;gap:0 8px;padding:6px 10px
 </div>
 <section id="ros" class="page" aria-labelledby="where" hidden>
 <div class="tap scroll" id="rc" role="group" aria-label="Class"></div>
-<div class="find"><div><label for="rq">Search</label><input id="rq" type="search" placeholder="Name, title or skill"></div><div><label for="rt">Damage type</label><select id="rt"><option value="">Any</option><option value="p">Physical</option><option value="m">Magic</option></select></div><button class="b" id="blank">Add a Blank Hero</button><p class="soft" id="rn" role="status"></p></div>
+<div class="find"><div><label for="rq">Search</label><input id="rq" type="search" placeholder="Name, title or skill"></div><div><label for="rt">Damage type</label><select id="rt"><option value="">Any</option><option value="p">Physical</option><option value="m">Magic</option></select></div><p class="soft" id="rn" role="status"></p></div>
 <div class="grid scroll" id="rl"></div>
 </section>
 <section id="fx" class="page" aria-labelledby="where" hidden>
@@ -496,7 +496,6 @@ $('back').onclick=()=>go('#calculator');
 $('plus').onclick=()=>{linking=null;go('#heroes-list')};
 $('linkHero').onclick=()=>{linking=H().id;go('#heroes-list')};
 $('addSkill').onclick=()=>{H().skills.push(newSkill('New skill'));S.sk=H().skills.length-1;S.pin=null;touch();draw();$('fSkill-name').select()};
-$('blank').onclick=()=>{linking=null;const h=newHero('New hero');S.heroes.push(h);S.cur=S.heroes.length-1;S.sk=0;S.pin=null;touch(h);draw();go('#calculator')};
 
 const CL=['Warrior','Knight','Archer','Mechanic','Wizard','Priest','Assassin'];
 const taps=(id,l,f)=>$(id).append(...l.map(c=>{const b=document.createElement('button');b.innerHTML=`<span>${c||'All'}</span>`;b.dataset.c=c;b.onclick=()=>f(c);return b})),tapped=(id,c)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.c===c)};
