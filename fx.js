@@ -12,10 +12,11 @@ const QUAD='attribute vec4 rect,tint;varying vec2 vU;varying vec4 vR,vC;void mai
 const MESH='attribute vec4 vcol;uniform vec4 rect,tint,st;varying vec2 vU;varying vec4 vR,vC;void main(){vU=uv*st.xy+st.zw;vR=rect;vC=tint*vcol;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
 const cache=new Map();
 
+const GLOW={blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor};
 const mat=(map,add,mesh)=>new T.ShaderMaterial({
   uniforms:mesh?{map:{value:map},rect:{value:new T.Vector4()},tint:{value:new T.Vector4()},st:{value:new T.Vector4(1,1,0,0)}}:{map:{value:map}},
   vertexShader:mesh?MESH:QUAD,fragmentShader:add?FRAG.replace('*vC;','*vC;t.a*=.6;'):FRAG,transparent:true,depthWrite:false,side:T.DoubleSide,
-  ...(add?{blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor}:{blending:T.NormalBlending})});
+  ...(add?GLOW:{blending:T.NormalBlending})});
 
 function meshGeo(m){
   const g=new T.BufferGeometry(),n=m.v.length/3;
@@ -117,7 +118,7 @@ export function playFx(fx,skill,{scene,camera,weapon,center,height=1.8,delay=0})
     const m=Math.random();p.col=e.cs.length==2?e.cs[0].map((x,i)=>x+(e.cs[1][i]-x)*m):e.cs[0];p.cols=e.cs.length==3?e.cs:null;
     if(e.m!=null){
       const o=free.pop()||new T.Mesh(fx.geo[e.m],mat(fx.map,0,1));
-      o.geometry=fx.geo[e.m];o.material.blending=e.b?T.AdditiveBlending:T.NormalBlending;
+      o.geometry=fx.geo[e.m];Object.assign(o.material,e.b?GLOW:{blending:T.NormalBlending});
       o.material.uniforms.st.value.set(...(e.st||[1,1,0,0]));
       o.frustumCulled=false;o.renderOrder=e.b?12:11;o.visible=true;group.add(o);p.o=o;meshes++;
     }

@@ -73,6 +73,7 @@ export function create(canvas){
   function size(){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     r.setSize(w,h,false);cam.aspect=w/h;
+    cam.setViewOffset(w*.78,h*.78,-w*.11,-h*.2,w,h); // leaves room above the hero for the numbers
     if(cur){const d=cur.h*1.42/(2*Math.tan(cam.fov*Math.PI/360))/Math.min(1,cam.aspect*1.15);cam.position.set(0,cur.mid+cur.h*.1,d);cam.lookAt(0,cur.mid-cur.h*.02,0)}
     cam.updateProjectionMatrix()}
   const watch=new ResizeObserver(size);watch.observe(canvas);
