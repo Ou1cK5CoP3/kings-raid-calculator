@@ -26,7 +26,7 @@ const items=(D,s,cls)=>{const o=[];for(const t of Object.keys(D.gear[part(s)]).m
 const opts=(D,s,g)=>D.ol[D.oi[[part(s),g.t,g.d]]]||{};
 const range=(r,star)=>r.length>2?r.slice(star*2,star*2+2):r;
 function main(D,s,cls,g,level){
-  if(s>7&&s<11)return 0;const b=at(D,s,cls,g);if(b==null)return 0;
+  if(s>7&&s<11)return 0;const b=D.base1?.[g.k]?.base??at(D,s,cls,g);if(b==null)return 0;
   const u=D.up[g.d][g.star];return T(b*(g.d>90000?u[level-1]:u[{atk:0,hp:1}[stat(s,g.sub)]??2])/1000)}
 function sheet(D,h,g){
   const B=D.base[g.code],lv=h.level-1,base={},pct={},flat={},gear={};
