@@ -16,7 +16,7 @@ body{margin:0;overflow:hidden;color:var(--ink);background:#14161f;font:calc(26*v
 h1,h2,h3,p,dl,dd{margin:0;font-weight:400}
 button,a.n{font:inherit;color:#fff;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;text-align:center;line-height:1.15}
 button:hover,a.n:hover{filter:brightness(1.15)}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.mouse :focus-visible{outline:0}
 .soft{color:var(--soft);font-size:calc(20*var(--u))}
 
 /* Top bar */
@@ -246,7 +246,8 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .e>i{width:calc(76*var(--u));height:calc(76*var(--u));padding:calc(7*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .e>i u{display:block;width:100%;height:100%;background:url(art/_status.webp) no-repeat}
 .e h3{font-size:calc(29*var(--u))}.e small{color:var(--soft);font-size:calc(21*var(--u));display:block}.e p.y{color:var(--lv)}
-#toast{position:fixed;left:50%;bottom:calc(140*var(--u));transform:translateX(-50%);z-index:9;display:flex;gap:calc(20*var(--u));align-items:center;padding:calc(10*var(--u)) calc(24*var(--u));background:#0b0d16f2;border:solid #a98a5a;border-width:1px 0;max-width:94vw}
+#toast{position:fixed;left:68%;top:calc(8*var(--u));transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;gap:calc(20*var(--u));align-items:center;padding:calc(6*var(--u)) calc(24*var(--u));background:#0b0d16f2;border:solid #a98a5a;border-width:1px 0;max-width:94vw}
+@media(max-width:900px){#toast{left:50%;top:auto;bottom:12px;width:max-content;white-space:normal}}
 
 .lv button{flex:none;width:calc(84*var(--u));height:calc(84*var(--u));background:url(art/u_plus.webp) center/100% 100%}
 .lv input:not([type=checkbox]),#skL:not([type=checkbox]){width:2.4em;height:1.3em;padding:0;text-align:center;font-size:calc(40*var(--u));background:none;border:0;border-bottom:1px dashed #b8a27a;border-radius:0}
@@ -477,6 +478,8 @@ async function flush(){
   saving=false;
 }
 function touch(h=H()){delete h.sample;dirty.add(h.id);if(ready){clearTimeout(timer);timer=setTimeout(flush,700)}}
+// The focus outline is only for people moving with Tab.
+addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',e=>e.key==='Tab'&&document.documentElement.classList.remove('mouse'),true);
 function toast(t,fn){$('toastText').textContent=t;gone=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 
 
@@ -719,8 +722,8 @@ addEventListener('change',ev=>{const t=ev.target;if(t.type!=='number'||!t.datase
   if(t.was){for(const x of o.skills)if(x.level===t.was||x.level>o.level)x.level=o.level;t.was=0;redo()}});
 
 
-function removeHero(i){const h=S.heroes[i],was=S.cur;S.heroes.splice(i,1);dirty.delete(h.id);dels.add(h.id);if(!S.heroes.length)S.heroes.push(newHero('New hero'));S.cur=Math.min(was>i?was-1:was,S.heroes.length-1);S.sk=0;draw();clearTimeout(timer);timer=setTimeout(flush,700);
-  toast('Removed '+(h.name||'hero'),()=>{dels.delete(h.id);S.heroes.splice(i,0,h);S.cur=was;S.sk=0;touch(h);draw()})}
+function removeHero(i){const h=S.heroes[i],was=S.cur;let blank;S.heroes.splice(i,1);dirty.delete(h.id);dels.add(h.id);if(!S.heroes.length)S.heroes.push(blank=newHero('New hero'));S.cur=Math.min(was>i?was-1:was,S.heroes.length-1);S.sk=0;draw();clearTimeout(timer);timer=setTimeout(flush,700);
+  toast('Removed '+(h.name||'hero'),()=>{dels.delete(h.id);if(blank&&!blank.code)S.heroes=S.heroes.filter(x=>x!==blank);S.heroes.splice(i,0,h);S.cur=was;S.sk=0;touch(h);draw()})}
 $('undo').onclick=()=>{$('toast').hidden=true;gone&&gone();gone=null};
 
 
