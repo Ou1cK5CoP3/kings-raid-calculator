@@ -1,6 +1,6 @@
 # King's Raid damage calculator
 
-Unofficial fan tool: pick a hero, enter stats and enemy debuffs, and see normal, crit and average damage.
+Unofficial fan tool: pick a hero, set level, gear, runes, perks and enemy debuffs, and see normal, crit and average damage.
 
 Live site: https://ou1ck5cop3.github.io/kings-raid-calculator/
 
