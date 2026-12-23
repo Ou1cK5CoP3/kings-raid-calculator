@@ -382,7 +382,7 @@ function sample(){const h=newHero('Lorraine');h.sample=true;h.code='Lorraine';h.
 let GD=null;
 const X=globalThis.Stats,auto=h=>!!(GD&&game(h)&&!h.manual);
 // Keeps a hero inside the game's limits.
-function norm(h){for(const x of h.skills){const d=gsk(h,x)?.dmg.find(d=>d.base===x.base&&d.atk===x.atk);if(d&&!x.hn){x.hn=1;if(x.hits===1)x.hits=d.n||1}}
+function norm(h){for(const x of h.skills){const d=gsk(h,x)?.dmg.find(d=>d.base===x.base&&d.atk===x.atk);if(d&&!x.hn){x.hn=1;if(x.hits===1)x.hits=d.n||1}if(!x.hl&&gsk(h,x)){x.hl=1;if(x.level===1)x.level=h.level}}
   h.classLv??=0;h.guildLv??=0;h.enemy.critRes??=0;h.enemy.boss??=!h.enemy.hero;
   if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills){s.level=Math.min(h.level,s.level);s.up??=0}
   const g=game(h);if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
@@ -408,7 +408,7 @@ const num=(h,s)=>game(h)?game(h).sk.findIndex(x=>x.id===s.sid):-1,icon=(h,s)=>{c
 // Only amounts the text calls damage can be calculated; heals and buffs share the same format.
 const parts=s=>s.dmg.filter((d,i)=>{const [a,b]=s.desc.split('{'+i+'}');
   return b!=null&&(/^\s*(\+[^{]{1,30}(\{\d\} )?|and \{\d\} )?\s*(as )?(of )?((additional|bonus|extra|more|fixed|true|Block-ignoring|DEF-ignoring) )*(P\.|M\.|Physical |Magic(al)? )?(DMG|damage|DoT)/i.test(b)||/(damage|DMG)([^.{]{0,40}(equal to|of|for)|( is)? (increases|increased|changes)( by| to)|\s+by)\s*$/i.test(a))});
-const fromGame=(g,level=1)=>g.sk.map(s=>({...newSkill(s.name),sid:s.id,base:parts(s)[0]?.base||0,atk:parts(s)[0]?.atk||0,level,hits:parts(s)[0]?.n||1,hn:1,cd:s.cd||0}));
+const fromGame=(g,level=100)=>g.sk.map(s=>({...newSkill(s.name),sid:s.id,base:parts(s)[0]?.base||0,atk:parts(s)[0]?.atk||0,level,hits:parts(s)[0]?.n||1,hn:1,hl:1,cd:s.cd||0}));
 const go=p=>{if(location.hash===p)route();else location.hash=p};
 // One save runs at a time; anything changed meanwhile goes in the next pass.
 let saving=false;
@@ -610,10 +610,12 @@ function show(){
 addEventListener('input',ev=>{const t=ev.target,{b,k}=t.dataset;if(!b)return;const o=obj(b),f=F[b].find(x=>x[0]===k)||[k,'',1,100];
   if(f[2]==='pick'){o[k]=+t.value;if(k==='manual'&&o[k]&&GD){const x=X.sheet(GD,o,game(o)).out;o.atk=x.atk;o.pen=x.pen;o.critRate=x.crit/10;o.critDmg=x.critd/10}return redo()}
   if(t.type==='checkbox')o[k]=t.checked;
-  else if(t.type==='number'){let v=parseFloat(t.value);if(!isFinite(v))v=f[2];v=Math.min(k==='level'?b==='fHero'?X.cap(o):H().level:f[3],Math.max(f[2],v));if(k==='level'||k==='hits')v=Math.round(v);o[k]=v}
+  else if(t.type==='number'){let v=parseFloat(t.value);if(!isFinite(v))v=f[2];v=Math.min(k==='level'?b==='fHero'?X.cap(o):H().level:f[3],Math.max(f[2],v));if(k==='level'||k==='hits')v=Math.round(v);if(b==='fHero'&&k==='level')t.was||=o.level;o[k]=v}
   else o[k]=t.value;
   touch();if(k==='name'||k==='level'){drawChips();if(b==='fHero'&&k==='level'){sheet();gear()}}show()});
-addEventListener('change',ev=>{const t=ev.target;if(t.type==='number'&&t.dataset.b)t.value=obj(t.dataset.b)[t.dataset.k]});
+addEventListener('change',ev=>{const t=ev.target;if(t.type!=='number'||!t.dataset.b)return;const o=obj(t.dataset.b);t.value=o[t.dataset.k];
+  // skills at the old hero level move with it
+  if(t.was){for(const x of o.skills)if(x.level===t.was||x.level>o.level)x.level=o.level;t.was=0;redo()}});
 
 
 $('delHero').onclick=()=>{const i=S.cur,h=H();S.heroes.splice(i,1);dirty.delete(h.id);dels.add(h.id);if(!S.heroes.length)S.heroes.push(newHero('New hero'));S.cur=Math.min(i,S.heroes.length-1);S.sk=0;draw();clearTimeout(timer);timer=setTimeout(flush,700);
@@ -818,7 +820,7 @@ async function gameData(){
   const j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
   try{const [a,b]=await Promise.all([j('heroes.json'),j('stats.json')]);GD=b;G=a}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
-  for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h),90);
+  for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
   draw();if(!$('ros').hidden)roster()}
 function start(d){
   if(d?.S?.heroes?.length){S=d.S;(d.dirty||[]).forEach(x=>dirty.add(x));(d.dels||[]).forEach(x=>dels.add(x))}
