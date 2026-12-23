@@ -136,6 +136,8 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .up>img{width:calc(40*var(--u))}
 .ro{position:relative;flex:none;display:block;width:calc(56*var(--u));height:calc(56*var(--u));padding:calc(4*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .ro img{position:absolute;inset:0;margin:auto;height:62%}.ro.off u{filter:grayscale(1) brightness(.4)}.ro.off img{filter:grayscale(1) brightness(.7)}
+.sk .dm{position:absolute;right:calc(44*var(--u));bottom:calc(26*var(--u));font-size:calc(25*var(--u));color:#ffd98a}@media(max-width:760px){.sk .dm{position:static;grid-column:2;padding:0 0 4px 8px;font-size:15px}.sk .sl{grid-row:span 3}}.sk b>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#skD h3{margin:calc(18*var(--u)) 0 calc(8*var(--u));font-weight:400;font-size:calc(26*var(--u))}#skD dd b{font-weight:400;color:#ffd98a}#skD a{display:inline-block;padding:calc(10*var(--u)) 0;font-size:calc(21*var(--u))}
 .sk>span{padding-left:calc(14*var(--u));font-size:calc(21*var(--u));color:var(--soft)}
 #skw{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;padding:0 calc(28*var(--u)) calc(24*var(--u));background:linear-gradient(#232838f2,#2d3550f2 45%,#1f2a3af2)}
 #skw>header{position:relative;inset:auto;display:grid;place-items:center;flex:none;height:calc(96*var(--u));margin:0 calc(-28*var(--u)) calc(14*var(--u));border-width:0}
@@ -291,7 +293,7 @@ header.bt h1{visibility:visible}.meter{left:8px;right:8px;top:8px;width:auto;gri
 </div>
 <section id="skw" role="dialog" aria-modal="true" aria-labelledby="skT" hidden>
 <header><h2 id="skT">Skill Info</h2><button id="skX" aria-label="Close"></button></header>
-<div class="two"><div class="frame"><div class="bar1"><h2><span id="skN"></span> Lv <input type="number" inputmode="numeric" id="skL" data-b="fSkill" data-k="level" min="1" aria-label="Skill level"></h2></div><div class="scroll"><div id="tip"></div><div id="fSkill"></div></div></div>
+<div class="two"><div class="frame"><div class="bar1"><h2><span id="skN"></span> Lv <input type="number" inputmode="numeric" id="skL" data-b="fSkill" data-k="level" min="1" aria-label="Skill level"></h2></div><div class="scroll"><div id="tip"></div><div id="skD"></div><div id="fSkill"></div></div></div>
 <div class="frame"><div class="bar1"><h2 id="skR">Acquire Attribute</h2></div><div class="scroll"><div id="ats"></div></div></div></div>
 </section>
 <div id="bat" hidden>
@@ -437,7 +439,7 @@ function drawChips(){
     $('hit').replaceChildren();view.play(k,n+1,s.base||s.atk?()=>pop(1):null)||pop(1)};
   $('skq').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button');b.title=s.name;b.setAttribute('aria-label',s.name||'Unnamed');b.setAttribute('aria-pressed',i===S.sk);b.style.setProperty('--m',gsk(h,s)?.mana||0);b.innerHTML=icon(h,s);b.onclick=use(s,i);return b}));
   $('skills').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button'),x=gsk(h,s);b.className='sk';b.setAttribute('aria-pressed',i===S.sk);
-    b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv. ${s.level}</em></b>${x?.up?`<div class="up">${x.up.map((_,n)=>(n?`<img src="art/u_arr${n<s.up?'':0}.webp" alt="">`:'')+ro(h,s,n)).join('')}</div>`:`<span>${x?.passive?'Passive':`Cooldown ${s.cd} sec`}</span>`}`;b.querySelector('b span').textContent=s.name||'Unnamed';b.onclick=()=>{S.open=true;S.sk=i;draw();for(const p of $('skw').querySelectorAll('.scroll'))p.scrollTop=0;$('skw').scrollTop=0;$('skX').focus()};return b}));
+    b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv. ${s.level}</em></b>${x?.up?`<div class="up">${x.up.map((_,n)=>(n?`<img src="art/u_arr${n<s.up?'':0}.webp" alt="">`:'')+ro(h,s,n)).join('')}</div>`:`<span>${x?.passive?'Passive':`Cooldown ${s.cd} sec`}</span>`}<small class="dm"></small>`;b.querySelector('b span').textContent=s.name||'Unnamed';b.onclick=()=>{S.open=true;S.sk=i;draw();for(const p of $('skw').querySelectorAll('.scroll'))p.scrollTop=0;$('skw').scrollTop=0;$('skX').focus()};return b}));
   $('me').innerHTML=`<div class="card">${face(h)}</div>`;$('meN').textContent='Lv '+h.level+'  '+(h.name||'Unnamed');
   $('stars').style.backgroundImage=`url(art/${h.tr?'u_tr'+h.tr:'u_stars'+h.star}.webp)`;$('stars').classList.toggle('tr',!!h.tr);
   $('stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} star${n>1?'s':''}" aria-pressed="${n===h.star}"></button>`).join('');
@@ -599,6 +601,9 @@ function show(){
   const fl=flags(h,s);$('oNorm').textContent=fl&4?'–':fmt(n.d);$('oCrit').textContent=fl&8?'–':fmt(c.d);$('oCh').textContent=fl&8?'Never crits':fl&4?'Always crits':+(chance(h,e)*100).toFixed(1)+'%';
   $('oUse').textContent=fmt(a*s.hits);$('oSec').textContent=s.cd>0?fmt(a*s.hits/s.cd):'–';$('bName').textContent=e.boss?'Boss':e.hero?'Enemy hero':'Enemy';
   if(!(s.base||s.atk))for(const i of ['oNorm','oCrit','oCh','oUse','oSec'])$(i).textContent='–';
+  const ps=gsk(H(),s)?parts(gsk(H(),s)):[],none=!(s.base||s.atk),sec=s.cd>0&&fmt(a*s.hits/s.cd),dr=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`;
+  $('skD').innerHTML=`<h3>Damage</h3><dl class="sh m">${none?dr('DMG','No damage'):(fl&4?'':dr('Hit',fmt(n.d)))+(fl&8?'':dr('Crit Hit',fmt(c.d))+dr('Crit Chance',$('oCh').textContent))+dr('Average','<b>'+fmt(a)+'</b>')+(s.hits>1?dr(s.hits+' hits','<b>'+fmt(a*s.hits)+'</b>'):'')+(sec?dr('Per second',sec):'')}</dl>${ps.length>1?`<h3>Each part</h3><dl class="sh m">${ps.map(d=>{const v=avg(h,{...s,base:d.base,atk:d.atk},e),k=d.n||1;return dr([d.base,d.atk&&d.atk+'%'].filter(Boolean).join(' + '),fmt(v)+(k>1?` × ${k} = <b>${fmt(v*k)}</b>`:''))}).join('')}</dl>`:''}${none?'':`<a href="#battle">Against ${$('bName').textContent.toLowerCase()}, DEF ${fmt(e.def)}</a>`}`;
+  [...$('skills').children].forEach((b,i)=>{const x=H().skills[i],d=b.querySelector('.dm');if(x&&d)d.textContent=x.base||x.atk?'DMG '+fmt(avg(live(H(),x,e),x,e)*x.hits)+(gsk(H(),x)&&parts(gsk(H(),x)).length>1?' +':''):''});
   const M=H().skills.filter(x=>x.base||x.atk).map(x=>[x,avg(live(H(),x,e),x,e)*x.hits]),mt=Math.max(1,...M.map(x=>x[1]));
   $('meter').innerHTML=M.map(([x,v])=>`<div${x===s?' aria-current="true"':''}><i class="sl">${icon(H(),x)}</i><p><small>Dps</small> ${x.cd>0?fmt(v/x.cd):'–'}</p><p style="--w:${v/mt*100}%">${fmt(v)}</p></div>`).join('');
   $('useLabel').textContent=s.hits>1?'Per use, '+s.hits+' hits':'Per use';
