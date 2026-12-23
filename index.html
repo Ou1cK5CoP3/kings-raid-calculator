@@ -880,7 +880,7 @@ async function load(){
 async function gameData(){
   const j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
-  try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
+  try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO'))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
   draw();if(!$('ros').hidden)roster()}
 function start(d){
