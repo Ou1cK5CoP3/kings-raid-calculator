@@ -30,7 +30,7 @@ function main(D,s,cls,g,level){
   const u=D.up[g.d][g.star];return T(b*(g.d>90000?u[level-1]:u[{atk:0,hp:1}[stat(s,g.sub)]??2])/1000)}
 function sheet(D,h,g){
   const B=D.base[g.code],lv=h.level-1,base={},pct={},flat={},gear={};
-  const add=(o,k,v)=>{if(v)o[k]=(o[k]||0)+v},put=(k,v)=>k.endsWith('P')?add(pct,k,v):add(flat,k,v),grow=(b,f)=>T(b*D.F[f][lv]/1e6*STAR[h.star-1]/1000);
+  const add=(o,k,v)=>{if(v)o[k]=(o[k]||0)+v},put=(k,v)=>k.endsWith('P')?add(pct,k,v):add(flat,k,v),grow=(b,f)=>T(T(b*D.F[f][lv]/1e6)*STAR[h.star-1]/1000);
   base.atk=grow(B[g.atk==='p'?0:1],0);base.hp=grow(B[2],1);base.pdef=grow(B[3],0);base.mdef=grow(B[4],0);
   for(const [i,v] of Object.entries(D.fix[B[5]])){const k=FIX[g.atk][i]||FIX.b[i];if(k)add(base,k,v)}
   const hero={...base},count={};
