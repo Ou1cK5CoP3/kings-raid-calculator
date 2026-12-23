@@ -157,7 +157,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .ro{position:relative;flex:none;display:block;width:calc(56*var(--u));height:calc(56*var(--u));padding:calc(4*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .ro img{position:absolute;inset:0;margin:auto;height:62%}.ro.off u{filter:grayscale(1) brightness(.4)}.ro.off img{filter:grayscale(1) brightness(.7)}
 .sk .dm{position:absolute;right:calc(44*var(--u));bottom:calc(26*var(--u));font-size:calc(25*var(--u));color:#ffd98a}@media(max-width:760px){.sk .dm{position:static;grid-column:2;padding:0 0 4px 8px;font-size:15px}.sk .sl{grid-row:span 3}}.sk b>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#skD h3{margin:calc(18*var(--u)) 0 calc(8*var(--u));font-weight:400;font-size:calc(26*var(--u))}#skD dd b{font-weight:400;color:#ffd98a}#skD a{display:inline-block;padding:calc(10*var(--u)) 0;font-size:calc(21*var(--u))}
+#skD h3{margin:calc(18*var(--u)) 0 calc(8*var(--u));font-weight:400;font-size:calc(26*var(--u))}#skD dd b{font-weight:400;color:#ffd98a}
 .sk>span{padding-left:calc(14*var(--u));font-size:calc(21*var(--u));color:var(--soft)}
 .win{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;padding:0 calc(28*var(--u)) calc(24*var(--u));background:linear-gradient(#232838f2,#2d3550f2 45%,#1f2a3af2)}
 .win>header{position:relative;inset:auto;display:grid;place-items:center;flex:none;height:calc(96*var(--u));margin:0 calc(-28*var(--u)) calc(14*var(--u));border-width:0}
@@ -170,7 +170,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .top .sl{width:calc(128*var(--u));height:calc(128*var(--u))}
 .sh.m>div{grid-template-columns:calc(200*var(--u)) minmax(0,1fr)}
 .mana{display:block;height:calc(38*var(--u));width:calc(var(--m)*36*var(--u));background:url(art/b_mana.webp) 0/calc(36*var(--u)) calc(38*var(--u)) repeat-x}
-.desc strong{font-weight:400;color:#fff;white-space:nowrap}
+.desc strong{font-weight:400;color:#7fe05a;white-space:nowrap}
 .dt{margin-bottom:calc(10*var(--u));font-size:calc(23*var(--u));font-variant-numeric:tabular-nums}.dt div{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:0 calc(8*var(--u));align-items:center;min-height:calc(46*var(--u));padding:calc(4*var(--u)) calc(14*var(--u));background:#50525c;border-top:1px solid #2b2d38}.dt span+span{text-align:right}.dt .hd{background:#2b2d38;color:#d8d5d2}.dt .sum{background:#2b2d38;color:#ffd98a}.dt .off{background:#3a3c46;color:#c9c6c2}.dt p,.note{padding:calc(8*var(--u)) calc(14*var(--u));font-size:calc(21*var(--u));color:var(--soft)}
 #dmgN{font-weight:400;font-size:calc(28*var(--u));margin-bottom:calc(8*var(--u))}
 #vs{flex:none}#cmp .sh dd i{margin-left:.3em}#cmp .stars{display:block;flex:none;width:calc(200*var(--u));height:calc(60*var(--u));margin:0 auto 0 calc(10*var(--u));background-position:left;background-size:contain;background-repeat:no-repeat}
@@ -686,11 +686,11 @@ function tab(t,n=0){const [bar,k,first,title,pane]=SETS[n];if(t){S[k]=t;S.open=f
 SETS.forEach(([bar],n)=>{$(bar).onclick=e=>e.target.dataset.t&&tab(e.target.dataset.t,n);
 $(bar).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const l=[...$(bar).children],b=l[(l.indexOf(e.target)+d+l.length)%l.length];tab(b.dataset.t,n);b.focus()}});
 function tip(){
-  const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s),cx=T=>T.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>'),part=d=>[d.base&&d.base+'*(0.7+(0.3*Skill Level*Awakening Coefficient))',d.atk&&d.atk+'% × ATK'].filter(Boolean).join('+');
-  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d);return r?` <strong>[${[r.c<1&&fmt(r.no),r.cr&&'Crit '+fmt(r.cr)].filter(Boolean).join(' / ')}]</strong>`:''};
+  const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s),cx=T=>T.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>');
+  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d);return `<strong>${!r?fmt(raw(h,s,d)):r.c===1?fmt(r.cr):fmt(r.no)+(r.cr?` (Crit ${fmt(r.cr)})`:'')}</strong>`};
   const row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`,sl=$('skL');if(document.activeElement!==sl)sl.value=s.level;sl.max=H().level;
   $('skN').textContent=slot(s,S.sk);
-  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?`<b>${part(d)}</b>${dmg(d)}`:'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?'<br><br><b>Awakening Coefficient(</b>★1 ~ 5<b>): [</b> 1 / 2 / 3.5 / 5.5 / 8 <b>]</b>':''}</p>`:''}`;
+  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?dmg(d):'?':cx(t)}).join('').replace(/\n/g,'<br>')}</p>`:''}`;
   $('skR').parentElement.parentElement.hidden=!x?.up;
   $('ats').innerHTML=(x?.up||[]).map(([t],i)=>`<div class="at">${ro(H(),s,i)}<p class="desc"><span>${cx(esc(t))}</span></p><button class="b" data-up="${i+1}" aria-pressed="${i<s.up}"${i>s.up?' disabled':''}>${i<s.up?'Enhance complete':i>s.up?'Requirement missing':'Enhance'}</button></div>`).join('')}
 $('ats').onclick=ev=>{const n=+ev.target.dataset.up;if(!n)return;const s=K();s.up=s.up>=n?n-1:n;redo(`[data-up="${n}"]`)};
@@ -702,7 +702,7 @@ const foeName=e=>e.boss?'Boss':e.hero?'Enemy hero':'Enemy';
 function show(){
   const s=K(),e=H().enemy,h=live(H(),s,e),t=table(h,s,e);
   $('bName').textContent=foeName(e);$('dmgT').innerHTML=t;$('dmgN').textContent=slot(s,S.sk);
-  $('skD').innerHTML=`<h3>Damage</h3>${t}<a href="#battle">Against ${foeName(e).toLowerCase()}, DEF ${fmt(e.def)}</a>`;
+  $('skD').innerHTML=gsk(h,s)?'':`<h3>Damage</h3>${t}`;
   const M=H().skills.map(x=>[x,total(live(H(),x,e),x,e)]),all=M.reduce((a,x)=>a+x[1].v,0)||1,top=Math.max(1,...M.map(x=>x[1].v)),lab=t=>t.any?fmt(t.v)+(t.more?'+':''):'No damage';
   [...$('skills').children].forEach((b,i)=>{const t=M[i]?.[1],d=b.querySelector('.dm');if(t&&d)d.textContent=t.any?'DMG '+lab(t):''});
   const me=M[S.sk][1];
