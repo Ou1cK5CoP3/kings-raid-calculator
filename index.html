@@ -249,33 +249,41 @@ const AWK=[1,2,3.5,5.5,8],T=Math.trunc,$=i=>document.getElementById(i);
 // Soft caps and step order mirror the game's integer math, where 1000 = 100%.
 const soft=x=>x<=450?x:x<=1000?T(x*409/1000)+266:900-T(9e8/(2*x*x+1000*x+1e6));
 const shred=s=>s>=-500?s:-1000+T(1e9/(2*s*s-1000*s+1e6));
+const softBlock=x=>x<=225?x:x<=450?T(x*204/1000)+179:450-T(4.5e8/(3*x*x+2000*x+1e6));
+const softCrit=x=>x<=1000?x:x<=1500?T(x/2)+500:1500-T(1.5e9/(x*x+1833*x+1e6));
+const softResist=x=>x<=750?x:x<=1000?T(x/2)+375:1000-T(1e9/(3*x*x+4000*x+1e6));
+// Class and guild attack buffs by level, from the game's skill data.
+const CLASS=[0,8,16,28,40,52,64,80,96,112,128,144,160,...Array.from({length:18},(_,i)=>180+20*i)],LVS=(n,f)=>Array.from({length:n+1},(_,i)=>[i,i?`Lv. ${i}, +${f(i)/10}%`:'None']);
+// Damage flags from the game: 4 always crits, 8 never crits, 256 ignores defense, 16384 ignores block, 32768 ignores toughness.
+const flags=(h,s)=>gsk(h,s)?.dmg.find(d=>d.base===s.base&&d.atk===s.atk)?.f||0;
 function calc(h,s,e,crit){
-  const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),out=[];
+  const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),out=[],f=flags(h,s);
   const atk=mul(h.atk,1000+pc(h.atkBuff));
-  const amount=T(s.base*(0.7+0.3*s.level*AWK[h.star-1])+atk*s.atk/100);
+  const amount=T(s.base)+T(T(s.base*300*(s.level-1)/1000)*AWK[h.star-1])+T(atk*pc(s.atk)/1000);
   let d=mul(amount,1000+pc(h.skillBonus));
-  out.push(['Skill amount',d,'']);
-  if(crit){const m=2000+pc(h.critDmg)+pc(e.critTaken);d=mul(d,m);out.push(['Crit',d,'× '+m/1000])}
+  out.push(['Skill amount',d,f&8?'cannot crit':f&4?'always crits':'']);
+  if((crit||f&4)&&!(f&8)){const m=2000+pc(h.critDmg)+pc(e.critTaken);d=mul(d,m);out.push(['Crit',d,'× '+m/1000])}
   d=Math.max(d,T(amount*20/1000),1);
   const ch=shred(pc(e.defBuff)-pc(e.defDown)),pen=soft(h.pen+s.pen);
-  const left=mul(mul(e.def,1000+ch),1000-pen),blk=Math.min(T(900*left/LV[h.level-1]),900);
+  const left=f&256?0:mul(mul(e.def,1000+ch),1000-pen),blk=Math.min(T(900*left/LV[h.level-1]),900);
   d=mul(d,1000-blk);out.push(['Defense',d,blk/10+'% blocked, '+pen/10+'% penetrated, '+left.toLocaleString()+' defense left']);
-  if(e.block){d=mul(d,1000-Math.min(500+pc(e.blockPower),1000));out.push(['Block',d,''])}
+  if(e.block&&!(f&16384)){d=mul(d,500-softBlock(pc(e.blockPower)));out.push(['Block',d,''])}
   const amp=pc(e.taken)+pc(h.dmgBonus);d=mul(d,1000+amp);out.push(['Damage taken and bonuses',d,'+'+amp/10+'%']);
-  const r=mul(1000-soft(e.tough),1000-pc(e.reduce));
-  if(e.tough||e.reduce){d=mul(mul(d,1000-soft(e.tough)),1000-pc(e.reduce));out.push(['Toughness and reduction',d,'× '+r/1000])}
+  const tough=f&32768?0:soft(e.tough),r=mul(1000-tough,1000-pc(e.reduce));
+  if(e.tough||e.reduce){d=mul(mul(d,1000-tough),1000-pc(e.reduce));out.push(['Toughness and reduction',d,'× '+r/1000])}
   return {d:Math.max(d,1),out,blk,ch,pen};
 }
-const avg=(h,s,e)=>{const c=Math.min(h.critRate,100)/100;return calc(h,s,e,0).d*(1-c)+calc(h,s,e,1).d*c};
+const chance=(h,e)=>Math.min(Math.max(softCrit(Math.round(h.critRate*10))-softResist(e.critRes||0),0),1000)/1000;
+const avg=(h,s,e)=>{const c=chance(h,e);return calc(h,s,e,0).d*(1-c)+calc(h,s,e,1).d*c};
 
 const F={
- fHero:[['name','Name','text'],['type','Damage type','type'],['level','Level',1,100,1,1],['star','Stars','pick',[[1,'★1'],[2,'★2'],[3,'★3'],[4,'★4'],[5,'★5']]],['tr','Transcend','pick',[[0,'None'],[1,'T1'],[2,'T2'],[3,'T3'],[4,'T4'],[5,'T5']]],['manual','Stats come from','pick',[[0,'Level and gear'],[1,'Typed from the game']]],['atk','ATK',0,1e8,1],['pen','Penetration',0,3000,1],['critRate','Crit chance %',0,100,1],['critDmg','Extra crit damage %',0,2000,1,'On top of the 200% base'],['sheet','','sheet'],['atkBuff','Other ATK buffs %',0,1000,1,'Class buff, guild, pet and party buffs, added together'],['dmgBonus','Damage bonus %',0,1000,1,'Adds with damage taken'],['skillBonus','Skill damage bonus %',0,1000,1]],
+ fHero:[['name','Name','text'],['type','Damage type','type'],['level','Level',1,100,1,1],['star','Stars','pick',[[1,'★1'],[2,'★2'],[3,'★3'],[4,'★4'],[5,'★5']]],['tr','Transcend','pick',[[0,'None'],[1,'T1'],[2,'T2'],[3,'T3'],[4,'T4'],[5,'T5']]],['manual','Stats come from','pick',[[0,'Level and gear'],[1,'Typed from the game']]],['atk','ATK',0,1e8,1],['pen','Penetration',0,3000,1],['critRate','Crit chance %',0,300,1],['critDmg','Extra crit damage %',0,2000,1,'On top of the 200% base'],['sheet','','sheet'],['classLv','Class Buff, ATK','pick',LVS(30,i=>CLASS[i])],['guildLv','Guild Skill, ATK','pick',LVS(10,i=>10*i)],['atkBuff','Other ATK buffs %',0,1000,1,'Pet, party and guild raid buffs, added together'],['dmgBonus','Damage bonus %',0,1000,1,'Adds with damage taken'],['skillBonus','Skill damage bonus %',0,1000,1]],
  fSkill:[['name','Name','text'],['base','Base number',0,1e6,1,'The first number in the tooltip'],['atk','% of ATK',0,1e5,1],['level','Skill level',1,90,1,'Max 90'],['pen','Extra penetration',0,3000,1,'Only if the skill text says so'],['hits','Hits per use',1,100,1],['cd','Cooldown, seconds',0,600,.1]],
- fEnemy:[['name','Name','text'],['hero','Enemy is a hero','check',0,0,'Turns off the Monster Hunting perk'],['def','Defense',0,1e8,1,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,1000,1,1],['defBuff','Defense buffs %',0,1000,1],['taken','Damage taken increase %',0,1000,1],['critTaken','Crit damage taken %',0,1000,1],['tough','Toughness',0,3000,1],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
-const GR={fHero:{name:'Hero',manual:'Stats',atkBuff:'Additional Options'},fSkill:{name:'Skill Values'},fEnemy:{name:'Enemy',defDown:'Debuffs and Buffs',tough:'Resistances'}};
+ fEnemy:[['name','Name','text'],['hero','Enemy is a hero','check',0,0,'Turns off bonuses against non-heroes'],['boss','Enemy is a boss','check',0,0,'Turns on bonuses against bosses'],['def','Defense',0,1e8,1,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,1000,1,1],['defBuff','Defense buffs %',0,1000,1],['taken','Damage taken increase %',0,1000,1],['critTaken','Crit damage taken %',0,1000,1],['tough','Toughness',0,3000,1],['critRes','Crit resist',0,3000,1],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
+const GR={fHero:{name:'Hero',manual:'Stats',classLv:'Additional Options'},fSkill:{name:'Skill Values'},fEnemy:{name:'Enemy',defDown:'Debuffs and Buffs',tough:'Resistances'}};
 const uid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const newSkill=n=>({name:n,base:100,atk:100,level:1,pen:0,hits:1,cd:10});
-const newHero=n=>({id:uid(),name:n,type:'Magic',level:100,star:5,tr:5,manual:1,gear:{},runes:[],soul:{},perks:[],xp:0,atk:50000,atkBuff:0,pen:0,critRate:50,critDmg:0,dmgBonus:0,skillBonus:0,skills:[newSkill('Skill 1')],enemy:{name:'Boss',hero:false,def:200000,defDown:0,defBuff:0,taken:0,critTaken:0,tough:0,reduce:0,block:false,blockPower:0}});
+const newHero=n=>({id:uid(),name:n,type:'Magic',level:100,star:5,tr:5,manual:1,gear:{},runes:[],soul:{},perks:[],xp:0,atk:50000,classLv:0,guildLv:0,atkBuff:0,pen:0,critRate:50,critDmg:0,dmgBonus:0,skillBonus:0,skills:[newSkill('Skill 1')],enemy:{name:'Boss',hero:false,boss:true,def:200000,defDown:0,defBuff:0,taken:0,critTaken:0,tough:0,critRes:0,reduce:0,block:false,blockPower:0}});
 function sample(){const h=newHero('Lorraine');h.sample=true;h.code='Lorraine';h.manual=0;
  const o=[[45,113],[45,113],[67,90],[64,180]];for(const [s,sub] of [[1],[2],[3,11],[4],[6]])h.gear[s]={t:8,d:6001,star:5,...(sub&&{sub}),o:o.map(x=>[...x])};
  h.enemy.name='Sample boss';h.enemy.defDown=14;h.enemy.taken=25;return h}
@@ -283,16 +291,17 @@ let GD=null;
 const X=globalThis.Stats,auto=h=>!!(GD&&game(h)&&!h.manual);
 // Keeps a hero inside the game's limits.
 function norm(h){
+  h.classLv??=0;h.guildLv??=0;h.enemy.critRes??=0;h.enemy.boss??=!h.enemy.hero;
   if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills)s.level=Math.min(90,s.level);
   const g=game(h);if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
     while(h.perks.length&&X.points(GD,h,g)>X.PTS[h.tr]+h.xp)h.perks.pop()}
   return h}
 // The hero as the damage formula sees it: stat sheet plus perks.
 function live(h,s,e){
-  const g=game(h),r={...h};if(!GD||!g)return r;
+  const g=game(h),r={...h,atkBuff:h.atkBuff+CLASS[h.classLv]/10+h.guildLv};if(!GD||!g)return r;
   if(!h.manual){const o=X.sheet(GD,h,g).out;r.atk=o.atk;r.pen=o.pen;r.critRate=o.crit/10;r.critDmg=o.critd/10}
   const p=X.perks(GD,h,g.sk.findIndex(x=>x.id===s.sid)+1);
-  r.pen+=p.pen||0;r.critRate+=(p.crit||0)/10;r.critDmg+=(p.critd||0)/10;r.atkBuff+=(p.atkP||0)/10;r.skillBonus+=(p.sb||0)/10;if(!e.hero)r.dmgBonus+=(p.dmg||0)/10;
+  r.pen+=p.pen||0;r.critRate+=(p.crit||0)/10;r.critDmg+=(p.critd||0)/10;r.atkBuff+=(p.atkP||0)/10;r.skillBonus+=(p.sb||0)/10;r.dmgBonus+=((p.all||0)+(e.hero?p.vsHero||0:(p.dmg||0)+(e.boss&&p.boss||0)))/10;
   return r}
 let S={heroes:[sample()],cur:0,sk:0,pin:null},db=null,ready=false,gone=null,timer,tt;
 let G=[],ICON={},view=null,shown=null,linking=null,cls='';
@@ -477,7 +486,7 @@ function show(){
   $('cmp').textContent=p==null?'':`Pinned ${fmt(p)}. Now ${a>=p?'+':'−'}${Math.abs((a/p-1)*100).toFixed(1)}%.`;
 }
 addEventListener('input',ev=>{const t=ev.target,{b,k}=t.dataset;if(!b)return;const o=obj(b),f=F[b].find(x=>x[0]===k);
-  if(f[2]==='pick'){o[k]=+t.value;if(k==='manual'&&o[k]&&GD){const x=X.sheet(GD,o,game(o)).out;o.atk=x.atk;o.pen=x.pen;o.critRate=Math.min(100,x.crit/10);o.critDmg=x.critd/10}return redo()}
+  if(f[2]==='pick'){o[k]=+t.value;if(k==='manual'&&o[k]&&GD){const x=X.sheet(GD,o,game(o)).out;o.atk=x.atk;o.pen=x.pen;o.critRate=x.crit/10;o.critDmg=x.critd/10}return redo()}
   if(t.type==='checkbox')o[k]=t.checked;
   else if(t.type==='number'){let v=parseFloat(t.value);if(!isFinite(v))v=f[2];v=Math.min(b==='fHero'&&k==='level'?X.cap(o):f[3],Math.max(f[2],v));if(k==='level'||k==='hits')v=Math.round(v);o[k]=v}
   else o[k]=t.value;
