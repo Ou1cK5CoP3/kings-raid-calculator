@@ -241,7 +241,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .hc small{display:block;font-size:calc(19*var(--u));color:var(--soft)}
 #fx>.scroll:not(.tap){flex:1;padding:calc(6*var(--u)) calc(40*var(--u)) calc(40*var(--u))}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(420*var(--u))),1fr));gap:0 calc(10*var(--u))}
-.rules .box,.e .box{margin:0}.rules b{display:block;font-weight:400;color:var(--gold);font-size:calc(28*var(--u))}.rules p{font-size:calc(24*var(--u))}
+.rules .box,.e .box{margin:0}.rules b{display:block;font-weight:400;color:var(--gold);font-size:calc(28*var(--u))}.rules p,.rules li{font-size:calc(24*var(--u))}.rules ul{margin:0;padding-left:1.1em}#fxh{margin:calc(10*var(--u)) 0}#fxh>summary{color:var(--gold);font-size:calc(28*var(--u));cursor:pointer}
 .e{display:grid;grid-template-columns:calc(76*var(--u)) minmax(0,1.1fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,2fr);gap:calc(4*var(--u)) calc(24*var(--u));align-items:start;font-size:calc(25*var(--u))}
 .e>i{width:calc(76*var(--u));height:calc(76*var(--u));padding:calc(7*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .e>i u{display:block;width:100%;height:100%;background:url(art/_status.webp) no-repeat}
@@ -366,6 +366,15 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <p class="box"><b>Damage taken</b>All "Damage taken" modifiers are additive.<br><span class="soft">+25% and +20% M.DMG taken = +45%</span></p>
 <p class="box"><b>Stun, Freeze and other control</b>Does not stack. From the same hero, the longer one stays.</p>
 </div>
+<details id="fxh"><summary>Hidden rules</summary><p class="soft">Checked against the code of game version 1.7.8. Not yet measured in a real fight.</p><div class="rules">
+<div class="box"><b>Healing</b><ul><li>Heals can crit. They use the healer's M.Crit Chance and M.Crit DMG, even on physical heroes.</li><li>Crit Resistance does not reduce heal crits.</li><li>Heals based on max HP or on damage dealt cannot crit. May S2 is unclear.</li><li>Other heals that cannot crit: Aselica S4, Gau S4, Shakmeh S4, Valance S2, and part of Aselica S3, Isaiah S1 and S3, Jane S4.</li><li>Skill DMG bonuses also raise heals.</li><li>Lifesteal and HP regen cannot crit. Only the target's Heal Rate changes them.</li></ul></div>
+<div class="box"><b>Shields</b><ul><li>Skill shields cannot crit.</li><li>Shields absorb damage before DEF and block reduce it.</li><li>Shield size scales with M.ATK.</li></ul></div>
+<div class="box"><b>Hit and dodge</b><ul><li>ACC cancels Dodge point for point.</li><li>Blinded attackers always miss, unless the attack cannot be dodged.</li></ul></div>
+<div class="box"><b>Damage over time</b><ul><li>Hero skill DoTs cannot crit, be dodged or be blocked.</li><li>Each tick uses the caster's current ATK. Heals over time do the same.</li></ul></div>
+<div class="box"><b>Damage</b><ul><li>One hit can both crit and be blocked.</li><li>A block cuts 50% before any Block DEF.</li><li>The 2% minimum applies before DEF. After DEF, a hit can drop to 1.</li><li>Skill DMG does not raise normal attacks.</li><li>Reflected damage cannot be reflected again.</li></ul></div>
+<div class="box"><b>Crowd control</b><ul><li>The attacker's CC ACC is subtracted from the target's CC Resist, down to 0.</li><li>CC drains a boss's CC Gauge by its duration. Longer CC drains more.</li></ul></div>
+<div class="box"><b>Mana and survival</b><ul><li>Mana from being hit scales with the share of max HP lost.</li><li>Death prevention triggers after all damage reduction, and only on a fatal hit.</li></ul></div>
+</div></details>
 <div id="fxl"></div>
 <p class="soft" id="fxf">Limit in tooltip: varies by skill. Not stated: the skill text gives no stacking rule.</p>
 </div>
@@ -905,7 +914,7 @@ function byMech(){
   $('fxl').innerHTML=(l.length?`<div class="e eh" aria-hidden="true"><i></i><p>Hero</p><p>${name}</p><p>Skill</p><p>Skill text</p></div>`:'')+l.map(({g,k,r})=>`<article class="box e">${face(g).replace('<i>','<i class="pt">')}<div><h3>${esc(g.name)}</h3><small>${g.cls}</small></div><p class="y">${val(r)}</p><p>S${r[2]} ${esc(k.name)}<small class="nt">${esc(r[5])}</small></p><details><summary>Show text</summary>${text(k)}</details></article>`).join('')+'<p class="soft">Base values, before upgrades and gear. Not yet checked in a real fight.</p>'}
 function effects(){
   const mech=$('fxc').value===M;tapped('fxt',$('fxc').value);
-  $('fxm').parentElement.hidden=!mech;$('fxs').parentElement.hidden=$('fxf').hidden=document.querySelector('.rules').hidden=mech;$('fxq').placeholder=mech?'Hero, class or skill':'Poison, M.DEF, Heal Rate';
+  $('fxm').parentElement.hidden=!mech;$('fxs').parentElement.hidden=$('fxf').hidden=document.querySelector('.rules').hidden=$('fxh').hidden=mech;$('fxq').placeholder=mech?'Hero, class or skill':'Poison, M.DEF, Heal Rate';
   if(mech)return byMech();
   const q=$('fxq').value.trim().toLowerCase(),c=$('fxc').value,s=$('fxs').value;
   const l=FX.filter(x=>(!c||x[1]===c)&&(!s||(s==='y'?fxYes(x[2]):s==='n'?fxNo(x[2]):x[4]))&&(!q||x.join(' ').toLowerCase().includes(q)));

@@ -18,6 +18,8 @@ Every unique weapon, class weapon and unique treasure shows its effect at each s
 
 The Artifact slot lists all 99 artifacts with their effect at each star. Only effects that are always on are counted in the damage (for example a flat ATK or Crit DMG bonus, or a bonus against a single boss). Timed, stacking and triggered effects are shown but not counted, and the item window says so.
 
+Status Effects > Hidden rules lists combat rules the game never states (heal crits, shield order, DoT flags, CC Gauge). They were read twice from the game code (1.7.8, code files and the 385 tables used match the installed game) and are not measured in a fight. No skill shield crit was found: only damage and heals roll for one.
+
 Status Effects > Hero Skills lists which hero skills have a mechanic (stun, CC immunity, shields, DEF down and so on), longest or strongest first. `mechanics.json` comes from the game's skill records: `cats` are `[group, name, unit]` and `rows` are `[category, hero code, skill slot, value, seconds, note]`. Effects the game leaves switched off are listed only when a perk, upgrade or unique gear turns them on, and the note says which. Values are the base ones, before upgrades. The same records filled all but 55 of the 760 "?" in the skill texts (45 skills); those are left because no record proves them. A record's own stack count field says how many stacks one use adds.
 
 Hero art, models, icons and skill text belong to King's Raid and its owners.
