@@ -399,7 +399,9 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <div class="box"><b>“Skill DMG raises normal attacks”</b><p><span class="v">False.</span> It raises skill damage and heals only.</p></div>
 <div class="box"><b>“Damage taken debuffs multiply each other”</b><p><span class="v">False.</span> They are added together first.</p><ul><li>+25% and +20% M.DMG taken = +45%.</li></ul></div>
 <div class="box"><b>“Shields can crit”</b><p><span class="v">False.</span> Shield size never rolls a crit.</p></div>
-<div class="box"><b>“CC is useless on bosses”</b><p><span class="v">False.</span> It drains the CC Gauge by its duration, so longer CC drains more.</p></div>
+<div class="box"><b>“Short CC does nothing to a boss's CC Gauge”</b><p><span class="v">False.</span> The drain is the CC's length times its type. There is no minimum and no cap.</p><ul><li>One 10 sec Stun drains the same as a hundred 0.1 sec Stuns.</li><li>Silence and Knockback drain half as much per second. Blind drains a quarter. Stun, Freeze, Knockdown, Petrify, Shackle, Pull and Charm drain in full.</li><li>Many gauges hold 20 or 40 sec of Stun. Some bosses hold far more.</li></ul></div>
+<div class="box"><b>“Many short CCs are always as good as one long CC”</b><p><span class="v">False.</span> A refilling gauge pauses for as long as the CC drained, and pauses do not add up.</p><ul><li>One 10 sec Stun stops the refill for 10 sec. A hundred 0.1 sec Stuns at once stop it for 0.1 sec.</li></ul></div>
+<div class="box"><b>“CC that is resisted does not drain the CC Gauge”</b><p><span class="v">False.</span> The gauge drains before immunity and CC Resist are checked, so CC ACC makes no difference to it.</p></div>
 </div>
 </div>
 </section>
