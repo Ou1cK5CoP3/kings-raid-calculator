@@ -235,7 +235,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .hc{position:relative;aspect-ratio:338/732;container-type:inline-size;padding:0}
 .hc u{position:absolute;left:7.7%;top:5.33%;width:85.2%;height:91.6%;background:url(art/_tall.webp) no-repeat;background-size:1200% 967.7%}
 .hc::before{content:"";position:absolute;z-index:1;left:7.7%;right:7.1%;bottom:3%;height:25.5%;background:linear-gradient(#0000,#000c 70%)}
-.hc::after{content:"";position:absolute;inset:0;border:solid transparent;border-width:50cqw 22.4cqw 50cqw 55.9cqw;border-image:url(art/u_herof.webp) 169 76 169 189}
+.hc::after{content:"";position:absolute;inset:0;border:solid transparent;border-width:50cqw 22.4cqw 50cqw 55.9cqw;border-image:url(art/u_herof.webp?v=2) 169 76 173 189/50cqw 22.4cqw 51.18cqw 55.9cqw/0 0 1.18cqw}
 .hc img{position:absolute;z-index:2;left:13.9%;top:6.7%;width:15.4%}.hc img+img{left:31%;top:7.2%;width:13%}
 .hc span{position:absolute;z-index:2;inset:auto 10% 6.4%;font-size:calc(26*var(--u));line-height:1.2;text-shadow:0 1px 4px #000}
 .hc small{display:block;font-size:calc(19*var(--u));color:var(--soft)}
@@ -688,10 +688,10 @@ SETS.forEach(([bar],n)=>{$(bar).onclick=e=>e.target.dataset.t&&tab(e.target.data
 $(bar).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const l=[...$(bar).children],b=l[(l.indexOf(e.target)+d+l.length)%l.length];tab(b.dataset.t,n);b.focus()}});
 function tip(){
   const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s),cx=T=>T.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>');
-  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d);return `<strong>${!r?fmt(raw(h,s,d)):r.c===1?fmt(r.cr):fmt(r.no)+(r.cr?` (Crit ${fmt(r.cr)})`:'')}</strong>`};
+  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d);return `<strong>${!r?fmt(raw(h,s,d)):r.c===1?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&d.base+'*(0.7+(0.3*Skill Level*Awakening Coefficient))',d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
   const row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`,sl=$('skL');if(document.activeElement!==sl)sl.value=s.level;sl.max=H().level;
   $('skN').textContent=slot(s,S.sk);
-  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?dmg(d):'?':cx(t)}).join('').replace(/\n/g,'<br>')}</p>`:''}`;
+  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d):'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?'<br><br>Awakening Coefficient(★1 ~ 5): [ 1 / 2 / 3.5 / 5.5 / 8 ]':''}</p>`:''}`;
   $('skR').parentElement.parentElement.hidden=!x?.up;
   $('ats').innerHTML=(x?.up||[]).map(([t],i)=>`<div class="at">${ro(H(),s,i)}<p class="desc"><span>${cx(esc(t))}</span></p><button class="b" data-up="${i+1}" aria-pressed="${i<s.up}"${i>s.up?' disabled':''}>${i<s.up?'Enhance complete':i>s.up?'Requirement missing':'Enhance'}</button></div>`).join('')}
 $('ats').onclick=ev=>{const n=+ev.target.dataset.up;if(!n)return;const s=K();s.up=s.up>=n?n-1:n;redo(`[data-up="${n}"]`)};
