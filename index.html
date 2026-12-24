@@ -245,6 +245,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .e{display:grid;grid-template-columns:calc(76*var(--u)) minmax(0,1.1fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,2fr);gap:calc(4*var(--u)) calc(24*var(--u));align-items:start;font-size:calc(25*var(--u))}
 .e>i{width:calc(76*var(--u));height:calc(76*var(--u));padding:calc(7*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .e>i u{display:block;width:100%;height:100%;background:url(art/_status.webp) no-repeat}
+.e>i.pt{padding:0}.e>i.pt u{background-image:url(art/_portraits.webp);background-size:1200% 900%}.e p small.nt{display:block!important}.e summary{cursor:pointer;color:var(--soft)}
 .e h3{font-size:calc(29*var(--u))}.e small{color:var(--soft);font-size:calc(21*var(--u));display:block}.e p.y{color:var(--lv)}
 #toast{position:fixed;left:68%;top:calc(8*var(--u));transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;gap:calc(20*var(--u));align-items:center;padding:calc(6*var(--u)) calc(24*var(--u));background:#0b0d16f2;border:solid #a98a5a;border-width:1px 0;max-width:94vw}
 @media(max-width:900px){#toast{left:50%;top:auto;bottom:12px;width:max-content;white-space:normal}}
@@ -283,7 +284,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 .side{position:static;width:auto;padding:0 8px 12px}.pills{order:-1;margin:0;position:sticky;top:0;z-index:4;background:#1f2430}.side .frame{overflow:visible}.side .scroll{overflow:visible}
 .f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
 .tap{justify-content:start}.find,.grid{padding-inline:10px}#fx>.scroll:not(.tap){padding-inline:8px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.hc span{font-size:14px}.hc small{font-size:12px}
-.e{grid-template-columns:46px minmax(0,1fr)}.e p{grid-column:2}.eh{display:none}.scroll{overflow:visible}
+.e{grid-template-columns:46px minmax(0,1fr)}.e p,.e details{grid-column:2}.eh{display:none}.scroll{overflow:visible}
 .tap.scroll{overflow-x:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -356,8 +357,8 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 <section id="fx" class="page" aria-labelledby="where" hidden>
 <div class="tap scroll" id="fxt" role="group" aria-label="Effect type"></div>
-<div class="find"><div><label for="fxq">Search</label><input id="fxq" type="search" placeholder="Poison, M.DEF, Heal Rate"></div><div hidden><select id="fxc" aria-label="Type"></select></div><div><label for="fxs">Stacking</label><select id="fxs"><option value="">Any</option><option value="y">Stacks</option><option value="n">Does not stack</option><option value="s">Has a synergy</option></select></div><p class="soft" id="fxn" role="status"></p></div>
-<div class="scroll">
+<div class="find"><div><label for="fxq">Search</label><input id="fxq" type="search" placeholder="Poison, M.DEF, Heal Rate"></div><div hidden><select id="fxc" aria-label="Type"></select></div><div hidden><label for="fxm">Mechanic</label><select id="fxm"></select></div><div><label for="fxs">Stacking</label><select id="fxs"><option value="">Any</option><option value="y">Stacks</option><option value="n">Does not stack</option><option value="s">Has a synergy</option></select></div><p class="soft" id="fxn" role="status"></p></div>
+<div class="scroll" id="fxb">
 <div class="rules">
 <p class="box"><b>Same hero, same effect</b>Adds stacks up to the limit and restarts the timer. At the limit, it only restarts the timer.</p>
 <p class="box"><b>Two heroes, same effect</b>Each hero normally keeps a separate copy with its own stacks and timer. Some skills are set to share one copy.</p>
@@ -365,12 +366,12 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <p class="box"><b>Stun, Freeze and other control</b>One copy, no stacks. A shorter one from the same hero does not replace a longer one.</p>
 </div>
 <div id="fxl"></div>
-<p class="soft">"Limit in tooltip" means the limit changes by skill. "Not stated" means the skill text gives no stacking rule.</p>
+<p class="soft" id="fxf">"Limit in tooltip" means the limit changes by skill. "Not stated" means the skill text gives no stacking rule.</p>
 </div>
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=5" id="ver"></script>
+<script src="stats.js?v=6" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -438,7 +439,7 @@ function live(h,s,e){
   r.pen+=p.pen||0;r.critRate+=(p.crit||0)/10;r.critDmg+=(p.critd||0)/10;r.atkBuff+=(p.atkP||0)/10;r.skillBonus+=(p.sb||0)/10;r.dmgBonus+=((p.all||0)+(e.hero?p.vsHero||0:(p.dmg||0)+(e.boss&&p.boss||0)))/10;
   return r}
 let S={heroes:[sample()],cur:0,sk:0},db=null,ready=false,gone=null,timer,tt;
-let G=[],ICON={},view=null,shown=null,cls='',where='calc';
+let G=[],ICON={},MC=null,view=null,shown=null,cls='',where='calc';
 const dirty=new Set(),dels=new Set();
 const slot=(s,i)=>`S${i+1} ${s.name||'Unnamed'}`;
 const H=()=>S.heroes[S.cur],K=()=>H().skills[S.sk],obj=b=>b==='fHero'||b==='fBuff'?H():b==='fSkill'||b==='fUse'?K():H().enemy;
@@ -755,7 +756,7 @@ function pick(g){
   S.sk=Math.max(0,H().skills.findIndex(s=>s.base||s.atk));draw();go('#calculator')}
 for(const i of ['rq','rt'])$(i).addEventListener('input',roster);
 
-const C='Control',D='Damage over time',W='Weakens enemies',B='Buff',R='Stacks a hero uses',L='Limit in tooltip',N='No',U='Not stated';
+const C='Control',D='Damage over time',W='Weakens enemies',B='Buff',R='Stacks a hero uses',M='Hero Skills',L='Limit in tooltip',N='No',U='Not stated';
 // name, type, stacking, what it does, synergy
 const FX=[
 ['Stun',C,N,'Cannot move, attack or use skills.','Shock makes Stuns last longer. Electrocute can lead to a Stun.'],
@@ -886,15 +887,27 @@ const FX=[
 ];
 const IY=n=>Math.floor(n/10)/(Math.ceil((Math.max(...Object.values(ICON))+1)/10)-1)*100;
 const fxNo=s=>/^No(,|$)/.test(s),fxYes=s=>!fxNo(s)&&!s.startsWith(U);
-$('fxc').innerHTML='<option value="">All types</option>'+[C,D,W,B,R].map(x=>`<option>${x}</option>`).join('');
-taps('fxt',['',C,D,W,B,R],c=>{$('fxc').value=c;S.fx=[$('fxq').value,c,$('fxs').value];effects()});
+$('fxc').innerHTML='<option value="">All types</option>'+[C,D,W,B,R,M].map(x=>`<option>${x}</option>`).join('');
+const keep=()=>{S.fx=['fxq','fxc','fxs','fxm'].map(i=>$(i).value);effects()};
+taps('fxt',['',C,D,W,B,R,M],c=>{$('fxc').value=c;keep();$('fxb').scrollTop=0});
+// Which hero skills have a mechanic, longest or strongest first. Data comes from the game's skill records.
+function byMech(){
+  if(!MC||!G.length){$('fxn').textContent='';$('fxl').innerHTML='<p class="soft">Loading hero skills…</p>';return}
+  const c=+$('fxm').value,[,name,u]=MC.cats[c],q=$('fxq').value.trim().toLowerCase(),sec=x=>x+' sec',pct='+e-'.includes(u[0])&&u;
+  const l=MC.rows.filter(r=>r[0]===c).map(r=>{const g=G.find(g=>g.code===r[1]);return {g,k:g.sk[r[2]-1],r}}).filter(({g,k})=>!q||[g.name,g.cls,k.name].join(' ').toLowerCase().includes(q));
+  const val=([,,,v,d])=>u==='s'?v?sec(v):'Yes':u==='m'?fmt(v)+' Mana':pct||u==='n+'?(u==='n+'&&v>=1000?'Always':(u==='-'?'−':'+')+v+(pct?'%':''))+(d?`<small class="nt">for ${sec(d)}</small>`:''):'Yes';
+  const text=k=>esc(k.desc).replace(/\{(\d+)\}/g,(m,i)=>k.dmg[i]?`(${fmt(k.dmg[i].base)} + ${k.dmg[i].atk}% ATK)`:'?').replace(/\n/g,'<br>');
+  $('fxn').textContent=l.length?l.length+(l.length>1?' skills':' skill'):'No skill matches. Try a hero name or another mechanic.';
+  $('fxl').innerHTML=(l.length?`<div class="e eh" aria-hidden="true"><i></i><p>Hero</p><p>${name}</p><p>Skill</p><p>Skill text</p></div>`:'')+l.map(({g,k,r})=>`<article class="box e">${face(g).replace('<i>','<i class="pt">')}<div><h3>${esc(g.name)}</h3><small>${g.cls}</small></div><p class="y">${val(r)}</p><p>S${r[2]} ${esc(k.name)}<small class="nt">${esc(r[5])}</small></p><details><summary>Show text</summary>${text(k)}</details></article>`).join('')+'<p class="soft">Base values from the game\'s skill records, before upgrades or gear that change them. Not yet checked in a real fight.</p>'}
 function effects(){
-  tapped('fxt',$('fxc').value);
+  const mech=$('fxc').value===M;tapped('fxt',$('fxc').value);
+  $('fxm').parentElement.hidden=!mech;$('fxs').parentElement.hidden=$('fxf').hidden=document.querySelector('.rules').hidden=mech;$('fxq').placeholder=mech?'Hero, class or skill':'Poison, M.DEF, Heal Rate';
+  if(mech)return byMech();
   const q=$('fxq').value.trim().toLowerCase(),c=$('fxc').value,s=$('fxs').value;
   const l=FX.filter(x=>(!c||x[1]===c)&&(!s||(s==='y'?fxYes(x[2]):s==='n'?fxNo(x[2]):x[4]))&&(!q||x.join(' ').toLowerCase().includes(q)));
   $('fxn').textContent=l.length?l.length<FX.length?l.length+(l.length>1?' effects':' effect'):'':'No effect matches. Try a shorter word or another type.';
   $('fxl').innerHTML=(l.length?'<div class="e eh" aria-hidden="true"><i></i><p>Effect</p><p>Stacks</p><p>What it does</p><p>Synergy</p></div>':'')+l.map(x=>`<article class="box e"><i>${x[0] in ICON?`<u style="background-size:1000%;background-position:${ICON[x[0]]%10/9*100}% ${IY(ICON[x[0]])}%"></u>`:''}</i><div><h3>${x[0]}</h3><small>${x[1]}</small></div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
-['fxq','fxc','fxs'].forEach(i=>$(i).addEventListener('input',()=>{S.fx=[$('fxq').value,$('fxc').value,$('fxs').value];effects()}));
+['fxq','fxc','fxs','fxm'].forEach(i=>$(i).addEventListener('input',keep));
 
 // The same setup on another hero of the same class and attack type. Unique gear and perks become that hero's own.
 function dress(a,g){
@@ -958,9 +971,10 @@ async function load(){
 async function gameData(){
   const j=u=>fetch(u+VER).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
+  j('mechanics.json').then(x=>{MC=x;const g=[...new Set(x.cats.map(c=>c[0]))];$('fxm').innerHTML=g.map(n=>`<optgroup label="${n}">${x.cats.map((c,i)=>c[0]===n?`<option value="${i}">${c[1]}</option>`:'').join('')}</optgroup>`).join('');if(S.fx?.[3])$('fxm').value=S.fx[3];effects()},()=>{});
   try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO')&&(d>=9000||t<=TOP))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT;GD.art=c.art}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
-  draw();if(!$('ros').hidden)roster()}
+  draw();effects();if(!$('ros').hidden)roster()}
 function start(d){
   if(d?.S?.heroes?.length){S=d.S;(d.dirty||[]).forEach(x=>dirty.add(x));(d.dels||[]).forEach(x=>dels.add(x))}
   if(S.fx)['fxq','fxc','fxs'].forEach((i,n)=>$(i).value=S.fx[n]);
