@@ -20,6 +20,8 @@ The Artifact slot lists all 99 artifacts with their effect at each star. Only ef
 
 Status Effects > Hidden rules lists combat rules the game never states (heal crits, shield order, DoT flags, CC Gauge). They were read twice from the game code (1.7.8, code files and the 385 tables used match the installed game) and are not measured in a fight. No skill shield crit was found: only damage and heals roll for one.
 
+Misconceptions (header link, right of Status Effects) pairs common claims with what the code and skill records say, plus exceptions by hero, skill, perk or item. The list is plain HTML in `index.html` (`#mis`). A damage-over-time tick runs the same crit roll as a hit; only the record's "cannot crit" flag stops it, and Maya's unique weapon is the one hero DoT without that flag.
+
 Status Effects > Hero Skills lists which hero skills have a mechanic (stun, CC immunity, shields, DEF down and so on), longest or strongest first. `mechanics.json` comes from the game's skill records: `cats` are `[group, name, unit]` and `rows` are `[category, hero code, skill slot, value, seconds, note]`. Effects the game leaves switched off are listed only when a perk, upgrade or unique gear turns them on, and the note says which. Values are the base ones, before upgrades. The same records filled all but 55 of the 760 "?" in the skill texts (45 skills); those are left because no record proves them. A record's own stack count field says how many stacks one use adds.
 
 Hero art, models, icons and skill text belong to King's Raid and its owners.

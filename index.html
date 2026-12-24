@@ -239,9 +239,9 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .hc img{position:absolute;z-index:2;left:13.9%;top:6.7%;width:15.4%}.hc img+img{left:31%;top:7.2%;width:13%}
 .hc span{position:absolute;z-index:2;inset:auto 10% 6.4%;font-size:calc(26*var(--u));line-height:1.2;text-shadow:0 1px 4px #000}
 .hc small{display:block;font-size:calc(19*var(--u));color:var(--soft)}
-#fx>.scroll:not(.tap){flex:1;padding:calc(6*var(--u)) calc(40*var(--u)) calc(40*var(--u))}
+#fx>.scroll:not(.tap),#mis>.scroll{flex:1;padding:calc(6*var(--u)) calc(40*var(--u)) calc(40*var(--u))}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(420*var(--u))),1fr));gap:0 calc(10*var(--u))}
-.rules .box,.e .box{margin:0}.rules b{display:block;font-weight:400;color:var(--gold);font-size:calc(28*var(--u))}.rules p,.rules li{font-size:calc(24*var(--u))}.rules ul{margin:0;padding-left:1.1em}#fxh{margin:calc(10*var(--u)) 0}#fxh>summary{color:var(--gold);font-size:calc(28*var(--u));cursor:pointer}
+.rules .box,.e .box{margin:0}.rules b{display:block;font-weight:400;color:var(--gold);font-size:calc(28*var(--u))}.rules p,.rules li{font-size:calc(24*var(--u))}.rules .v{color:#7fe05a}.rules ul{margin:0;padding-left:1.1em}#fxh{margin:calc(10*var(--u)) 0}#fxh>summary{color:var(--gold);font-size:calc(28*var(--u));cursor:pointer}
 .e{display:grid;grid-template-columns:calc(76*var(--u)) minmax(0,1.1fr) minmax(0,1fr) minmax(0,2.2fr) minmax(0,2fr);gap:calc(4*var(--u)) calc(24*var(--u));align-items:start;font-size:calc(25*var(--u))}
 .e>i{width:calc(76*var(--u));height:calc(76*var(--u));padding:calc(7*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .e>i u{display:block;width:100%;height:100%;background:url(art/_status.webp) no-repeat}
@@ -265,7 +265,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 :root{--u:.6px}
 html,body{height:auto}body{overflow:auto;background:#1f2430}
 header{position:static;border-width:0;border-image:none;height:auto;background:url(art/u_topbar.webp) center/auto 100%}
-header>div{position:static;height:auto;flex-wrap:wrap;gap:0 8px;padding:6px 10px 8px}a.n{font-size:15px;padding:12px 4px}
+header>div{position:static;height:auto;flex-wrap:wrap;gap:0 8px;padding:6px 10px 8px}a.n{font-size:13px;padding:12px 3px}
 #calc,.page{position:static;overflow:visible}
 #calc{position:relative;background-size:auto 640px;background-position:50% 0;background-repeat:repeat-x}
 #calc::before{height:640px;bottom:auto;background:radial-gradient(60% 14% at 50% 92%,#0009,#0000),linear-gradient(#0c0d14b0,#0c0d1433 22%,#0c0d1433 75%,#1f2430)}
@@ -284,7 +284,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 .pills button{font-size:15px;border-width:0 3px;padding:0}.line{grid-template-columns:minmax(0,1fr) 84px 76px}.line small,.f small{font-size:12.5px}.y{font-size:16px}.sh>div{font-size:16px}
 .side{position:static;width:auto;padding:0 8px 12px}.pills{order:-1;margin:0;position:sticky;top:0;z-index:4;background:#1f2430}.side .frame{overflow:visible}.side .scroll{overflow:visible}
 .f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
-.tap{justify-content:start}.find,.grid{padding-inline:10px}#fx>.scroll:not(.tap){padding-inline:8px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.hc span{font-size:14px}.hc small{font-size:12px}
+.tap{justify-content:start}.find,.grid{padding-inline:10px}#fx>.scroll:not(.tap),#mis>.scroll{padding-inline:8px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.hc span{font-size:14px}.hc small{font-size:12px}
 .e{grid-template-columns:46px minmax(0,1fr)}.e p,.e details{grid-column:2}.eh{display:none}.scroll{overflow:visible}
 .tap.scroll{overflow-x:auto}
 }
@@ -295,7 +295,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <body>
 <header><div>
 <button id="back" aria-label="Back to the hero"></button><h1 id="where">Hero Info</h1>
-<nav aria-label="Pages"><a class="n" href="#battle" id="fight">Battle</a><a class="n" href="#effects" id="nFx">Status Effects</a></nav>
+<nav aria-label="Pages"><a class="n" href="#battle" id="fight">Battle</a><a class="n" href="#effects" id="nFx">Status Effects</a><a class="n" href="#misconceptions" id="nMis">Misconceptions</a></nav>
 </div></header>
 <main>
 <div id="calc">
@@ -377,6 +377,31 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </div></details>
 <div id="fxl"></div>
 <p class="soft" id="fxf">Limit in tooltip: varies by skill. Not stated: the skill text gives no stacking rule.</p>
+</div>
+</section>
+<section id="mis" class="page" aria-labelledby="where" hidden>
+<div class="scroll">
+<p class="soft">Common claims checked against the code and skill records of game version 1.7.8. Not yet measured in a real fight. S1 to S4 are the skill slots.</p>
+<div class="rules">
+<div class="box"><b>“Damage over time never crits”</b><p><span class="v">Mostly true.</span> Every hero skill DoT is marked “cannot crit”. The DoT type itself does not block crits.</p><ul><li>Maya's unique weapon, Serrated Claws, Satis: its Bleed is not marked, so each tick can crit.</li></ul></div>
+<div class="box"><b>“Every repeating hit is a DoT, so none can crit”</b><p><span class="v">False.</span> Zones and summons that hit again and again deal normal hits. Those can crit, be dodged and be blocked.</p><ul><li>Examples: Aisha S2, Bernheim S1, Chrisha S3, Crow S2, Erze S3, Isolet S3, Kibera S1, Lorraine S2, Shakmeh S2, Sonia S1, Zafir S3.</li></ul></div>
+<div class="box"><b>“DoTs ignore DEF”</b><p><span class="v">False.</span> Each tick is reduced by DEF, like a normal hit.</p><ul><li>Tome of Black Magic (artifact): ignores DEF.</li><li>Abyssal Nail Ornament (artifact): both DoTs ignore DEF.</li><li>Fluss S1 with the Tempest Blade [Light] perk: ignores DEF against a single enemy.</li></ul></div>
+<div class="box"><b>“DoTs can be dodged or blocked”</b><p><span class="v">Mostly false.</span> Hero skill DoTs always land and ignore Block.</p><ul><li>Maya's unique weapon, Serrated Claws, Satis: its Bleed can be dodged and blocked.</li></ul></div>
+<div class="box"><b>“DoTs keep the ATK they were cast with”</b><p><span class="v">False.</span> Each tick uses the caster's current ATK. Losing an ATK buff weakens a DoT that is already running.</p></div>
+<div class="box"><b>“Heals over time cannot crit”</b><p><span class="v">False.</span> Each tick rolls its own crit.</p><ul><li>Can crit: Annette S2, Baudouin S3, Dakaris S2, Laias S1, Estelle S3, Isaiah S1 and S2, Juno S1, Lavril S2, Leo S2, Rephy S1, Xerah S2.</li><li>Cannot crit: Aselica S4, and heals based on max HP (May S2 is unclear).</li></ul></div>
+<div class="box"><b>“Physical healers crit heals with P.Crit”</b><p><span class="v">False.</span> All heals use M.Crit Chance and M.Crit DMG.</p></div>
+<div class="box"><b>“A guaranteed crit can still fail”</b><p><span class="v">False.</span> It skips the crit roll, so the target's Crit Resist does not matter.</p><ul><li>Priscilla S1: always crits.</li><li>Cecilia's Meteor Kick (after S3): always crits, though the skill text does not say so.</li><li>Seria [Dark] perk: the text says guaranteed, but the game files only add 43.4% Crit Chance. Crit Resist can still stop it.</li></ul></div>
+<div class="box"><b>“Crit Chance above 100% is wasted”</b><p><span class="v">Partly true.</span> The excess counts at half value and only offsets the target's Crit Resist.</p><ul><li>120% Crit Chance works as 110% before Crit Resist.</li></ul></div>
+<div class="box"><b>“Enough Penetration removes all DEF”</b><p><span class="v">False.</span> Up to 450 counts in full. Past that each point does less, and it never passes 90%.</p><ul><li>1000 Penetration ignores 67.5% of DEF.</li></ul></div>
+<div class="box"><b>“DEF Down stacks to zero DEF”</b><p><span class="v">False.</span> Up to 50% counts in full. Past that it weakens and never reaches 100%.</p><ul><li>A total of 100% DEF Down removes 75% of DEF.</li></ul></div>
+<div class="box"><b>“Ignoring DEF means full damage”</b><p><span class="v">False.</span> Block, Toughness and damage reduction still apply.</p><ul><li>Ignores DEF and Block: Yuria S1 on a target with [Threading Destiny].</li></ul></div>
+<div class="box"><b>“An attack that never misses cannot be blocked”</b><p><span class="v">False.</span> It skips dodge and Blind only. Block and immunity still work.</p><ul><li>Ophelia S3 and Cecilia S2 never miss, but both can be blocked.</li></ul></div>
+<div class="box"><b>“A blocked hit cannot crit”</b><p><span class="v">False.</span> One hit can do both. The crit is applied first, then the block halves it.</p><ul><li>Block DEF cuts it further.</li></ul></div>
+<div class="box"><b>“Skill DMG raises normal attacks”</b><p><span class="v">False.</span> It raises skill damage and heals only.</p></div>
+<div class="box"><b>“Damage taken debuffs multiply each other”</b><p><span class="v">False.</span> They are added together first.</p><ul><li>+25% and +20% M.DMG taken = +45%.</li></ul></div>
+<div class="box"><b>“Shields can crit”</b><p><span class="v">False.</span> Shield size never rolls a crit.</p></div>
+<div class="box"><b>“CC is useless on bosses”</b><p><span class="v">False.</span> It drains the CC Gauge by its duration, so longer CC drains more.</p></div>
+</div>
 </div>
 </section>
 </main>
@@ -963,9 +988,9 @@ $('cmp').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 function report(t){S.bst=!!t;$('bst').hidden=!t;if(t){tab(t,1);$('bsX').focus()}else $('meter').focus()}
 $('bat').addEventListener('click',ev=>{const b=ev.target.closest('[data-bs]');if(b)report(b.dataset.bs)});$('bsX').onclick=()=>report();
 $('bsL').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.sk=+b.dataset.i;draw();$('bsL').children[S.sk].focus()};
-function route(){const p={'#effects':'fx','#heroes-list':'ros','#battle':'bat'}[location.hash]||'calc';where=p;$('bst').hidden=$('cmp').hidden=true;seat();S.bst=false;VS=null;if(p!=='calc'){S.open=false;PW=null;$('skw').hidden=$('pw').hidden=true}
-  for(const i of ['calc','bat','ros','fx'])$(i).hidden=i!==p;$('back').hidden=p==='calc';$('nFx').hidden=p==='fx';$('fight').hidden=p!=='calc';document.querySelector('header').classList.toggle('bt',p==='bat');
-  $('where').textContent={calc:'Hero Info',bat:'Battle',ros:'All Heroes',fx:'Status Effects'}[p];if(p==='ros')roster();else if(p!=='fx'){stage();if(p==='bat')pop()}}
+function route(){const p={'#effects':'fx','#heroes-list':'ros','#battle':'bat','#misconceptions':'mis'}[location.hash]||'calc';where=p;$('bst').hidden=$('cmp').hidden=true;seat();S.bst=false;VS=null;if(p!=='calc'){S.open=false;PW=null;$('skw').hidden=$('pw').hidden=true}
+  for(const i of ['calc','bat','ros','fx','mis'])$(i).hidden=i!==p;$('back').hidden=p==='calc';$('nFx').hidden=p==='fx';$('nMis').hidden=p==='mis';$('fight').hidden=p!=='calc';document.querySelector('header').classList.toggle('bt',p==='bat');
+  $('where').textContent={calc:'Hero Info',bat:'Battle',ros:'All Heroes',fx:'Status Effects',mis:'Misconceptions'}[p];if(p==='ros')roster();else if(p!=='fx'&&p!=='mis'){stage();if(p==='bat')pop()}}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 // Outside Claude, heroes are kept in this browser, behind the same calls the Claude database uses.
