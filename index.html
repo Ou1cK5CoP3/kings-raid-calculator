@@ -412,7 +412,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=16" id="ver"></script>
+<script src="stats.js?v=17" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -689,7 +689,7 @@ function perk(){
    +`<div class="tp"><span><img src="art/u_tp.webp" alt="Transcend Points">${used}/<input type="number" inputmode="numeric" data-g="tp" aria-label="Transcend Points" min="${max}" max="${max+15}" value="${max+h.xp}"${h.tr?'':' disabled'}></span><button class="b" data-a="reset"${h.perks.length?'':' disabled'}>Reset Perks</button></div>`}
 const pic=p=>{const l=Object.keys(GD.perks);return `<u style="background-position:${cell(l.indexOf(String(p)),33,Math.ceil(l.length/33))}"></u>`};
 let asked,wait;
-const about=p=>{const [,d,e]=GD.perks[p];return worth(H())(esc(d||'No text in the game files.')).replace(/\{\d+\}/g,'?')+(!e?'<br><span class="soft">Not counted in the damage.</span>':Object.keys(e).join()==='n'?'<br><span class="soft">Counted in the skill text, not in the damage.</span>':'')};
+const about=p=>{const [,d,e]=GD.perks[p];return worth(H())(esc(d||'No text in the game files.')).replace(/\{=(\d+)\}/g,(_,b)=>`<strong>${fmt(raw(H(),H().skills[String(p)[6]-1],{base:+b,atk:0}))}</strong>`)+(!e?'<br><span class="soft">Not counted in the damage.</span>':Object.keys(e).join()==='n'?'<br><span class="soft">Counted in the skill text, not in the damage.</span>':'')};
 // Hovering a perk for one second shows what it does.
 const unhover=()=>{clearTimeout(wait);$('ptip').hidden=true};
 $('perk').addEventListener('pointerover',ev=>{const b=ev.target.closest('[data-perk]');if(!b||ev.pointerType!=='mouse'||b.contains(ev.relatedTarget))return;unhover();
