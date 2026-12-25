@@ -150,8 +150,11 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .tg u,.pkI u{display:block;width:100%;height:100%;background:url(art/_perks.webp) no-repeat;background-size:3300% 3300%}
 .tg button img{position:absolute;inset:-17%;width:134%;height:134%;max-width:none;pointer-events:none}.tg em{position:absolute;right:5%;bottom:3%;line-height:1;font-style:normal;color:#00b0ff;font-size:calc(24*var(--u));text-shadow:0 0 3px #000,0 0 3px #000}
 .tp{display:flex;align-items:flex-start;gap:calc(6*var(--u));padding:0}.tp span{display:flex;align-items:center;gap:calc(6*var(--u));color:#59cfff;font-size:calc(28*var(--u))}.tp img{width:calc(60*var(--u))}.tpr{display:grid;justify-items:end;gap:calc(6*var(--u));width:50%}.tpr .b{width:100%}.tp .b:disabled,#pk .g:disabled{opacity:.45}
-#pk,#bgw{width:min(calc(930*var(--u)),calc(100vw - 16px));margin:auto;padding:calc(16*var(--u));border:1px solid #5a6170;background:#262b36f5;color:var(--ink)}#pk::backdrop,#bgw::backdrop{background:#000000b5}#pk header,#bgw header{display:flex;align-items:center;justify-content:center;position:relative;inset:auto;border:0;height:calc(90*var(--u));background:url(art/u_title2.webp) center/100% 100%}#pk h2,#bgw h2{font-size:calc(34*var(--u))}
-#pkX,#bgX{position:absolute;right:calc(14*var(--u));width:calc(66*var(--u));height:calc(66*var(--u));background:url(art/u_close.webp) center/contain no-repeat}.pkB{display:grid;grid-template-columns:calc(130*var(--u)) minmax(0,1fr);gap:calc(24*var(--u));padding:calc(28*var(--u)) calc(36*var(--u)) calc(10*var(--u));align-items:start}#pkN{text-align:center;font-size:calc(28*var(--u));padding-bottom:calc(16*var(--u))}#pkN.no{color:#ff4b3e}.pkF{display:flex;justify-content:center;gap:calc(14*var(--u))}.pkF button{flex:1}
+dialog#op{--c:4;width:min(calc((var(--c)*330 + 60)*var(--u)),calc(100vw - 16px))}#opL{max-height:calc(100dvh - 260*var(--u));overflow:auto;padding:calc(20*var(--u)) calc(14*var(--u)) calc(14*var(--u));scrollbar-width:thin;scrollbar-color:#a98a5a #0000}.opg{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:calc(18*var(--u)) calc(24*var(--u))}
+#opL h3{width:70%;margin:calc(22*var(--u)) 0 calc(18*var(--u));padding:calc(8*var(--u)) 0;color:var(--gold);border:solid transparent;border-width:0 calc(40*var(--u)) 0 calc(20*var(--u));border-image:url(art/u_opth.webp) 0 50 0 40 fill/0 calc(40*var(--u)) 0 calc(30*var(--u))}#opL h3:first-child{margin-top:0}
+.opg button{min-height:calc(76*var(--u));padding:calc(6*var(--u)) calc(12*var(--u));color:var(--ink);font-size:calc(26*var(--u));line-height:1.15;border:0;background:none;border-image:url(art/u_opt0.webp) 10 fill/10px}.opg button[aria-pressed=true]{color:#dff4ff;border-image:url(art/u_opt1.webp) 17 fill/17px/5px}.opg button:disabled{opacity:.45}
+#pk,#bgw,#op{width:min(calc(930*var(--u)),calc(100vw - 16px));margin:auto;padding:calc(16*var(--u));border:1px solid #5a6170;background:#262b36f5;color:var(--ink)}#pk::backdrop,#bgw::backdrop,#op::backdrop{background:#000000b5}#pk header,#bgw header,#op header{display:flex;align-items:center;justify-content:center;position:relative;inset:auto;border:0;height:calc(90*var(--u));background:url(art/u_title2.webp) center/100% 100%}#pk h2,#bgw h2,#op h2{font-size:calc(34*var(--u))}
+#pkX,#bgX,#opX{position:absolute;right:calc(14*var(--u));width:calc(66*var(--u));height:calc(66*var(--u));background:url(art/u_close.webp) center/contain no-repeat}.pkB{display:grid;grid-template-columns:calc(130*var(--u)) minmax(0,1fr);gap:calc(24*var(--u));padding:calc(28*var(--u)) calc(36*var(--u)) calc(10*var(--u));align-items:start}#pkN{text-align:center;font-size:calc(28*var(--u));padding-bottom:calc(16*var(--u))}#pkN.no{color:#ff4b3e}.pkF{display:flex;justify-content:center;gap:calc(14*var(--u))}.pkF button{flex:1}
 
 /* Skill tab */
 .sk{position:relative;display:grid;grid-template-columns:calc(104*var(--u)) minmax(0,1fr);gap:0 calc(14*var(--u));width:100%;min-height:calc(136*var(--u));text-align:left;align-items:center;margin-bottom:calc(6*var(--u));padding:calc(14*var(--u)) calc(30*var(--u)) calc(14*var(--u)) calc(24*var(--u));border:0 solid transparent;border-image:url(art/u_slot2.webp) 40 100 40 32 fill/round(40*var(--u),1px) round(90*var(--u),1px) round(40*var(--u),1px) round(32*var(--u),1px)}
@@ -427,9 +430,10 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=29" id="ver"></script>
+<script src="stats.js?v=30" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
+<dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><div id="opL"></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
 const VER=new URL(document.getElementById('ver').src).search;
@@ -759,11 +763,29 @@ $('pw').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)
   if(d.sa){h.soul.a=+d.sa;return redo(`[data-sa="${d.sa}"]`)}
   if(d.a==='sw'||d.a==='item'){PW.w=d.a==='sw'?'soul':'item';$('pwL').innerHTML=$('pwR').innerHTML='';$('pw').scrollTop=0;pop2();return $('pwL').querySelector(`[data-a="${d.a==='sw'?'item':'sw'}"]`)?.focus()}
   if(d.a==='soff'){const o=h.soul;h.soul={};toast('Removed the typed amounts.',()=>{h.soul=o;touch(h);draw()});return redo('#pwX')}
+  if('off' in d){const k=PW.w==='rune'?'runes':'gear',v=h[k][s];toast('',()=>{const w=k==='gear'&&twin(h,s,v.k);if(w)delete h.gear[w];h[k][s]=v;touch(h);draw()})}
   if(PW.w==='rune')h.runes[s]='off' in d?null:s<5?+d.put:[+d.put,GD.pun[GD.punIds.indexOf(+d.put)][2]];
   else if('off' in d)delete h.gear[s];else{const w=twin(h,s,d.put);if(w)delete h.gear[w];const i=h.gear[s]??={star:0,o:[]};if(i.k!==d.put)i.star=0;wear(i,IT[d.put]);refit(i,s)}
   redo('off' in d?'#pwX':`#pwR [data-put="${d.put}"]`)});
 $('perk').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.perk)return b.ariaDisabled==='true'||ask(+b.dataset.perk);const h=H(),old=h.perks,n=+b.dataset.tk;if(n){h.xp=h.xp===n?n-5:n;return redo(`[data-tk="${n}"]`)}h.perks=[];toast('Perks reset',()=>{h.perks=old;touch(h);draw()});redo('#tPerk')});
 $('pkY').onclick=()=>{const h=H(),p=asked;h.perks=h.perks.includes(p)?h.perks.filter(x=>x!==p):[...h.perks,p];$('pk').close();redo(`[data-perk="${p}"]`)};
+// Every dropdown opens the game's option window (EquipmentItemDetailOptionComponent) instead of the browser's list.
+let OP=null,moved=false;
+function options(s){
+  const l=[...s.options].filter(o=>!o.hidden),c=innerWidth<=900?2:l.length<5?2:l.length<10?3:4;OP=s;s.focus();$('op').style.setProperty('--c',c);
+  $('opT').textContent=s.getAttribute('aria-label')||s.labels[0]?.firstChild.textContent||'Select';$('opL').replaceChildren();let last,g;
+  for(const o of l){const p=o.parentNode===s?'':o.parentNode.label;if(p!==last){last=p;if(p){const h=document.createElement('h3');h.textContent=p;$('opL').append(h)}g=document.createElement('div');g.className='opg';$('opL').append(g)}
+    const b=document.createElement('button');b.textContent=o.text;b.disabled=o.disabled;b.setAttribute('aria-pressed',o.selected);b.onclick=()=>{$('op').close();if(o.selected)return;o.selected=true;for(const e of ['input','change'])s.dispatchEvent(new Event(e,{bubbles:true}))};g.append(b)}
+  $('op').showModal();const on=$('opL').querySelector('[aria-pressed=true]');on?.focus();on?.scrollIntoView({block:'center'})}
+const isSel=e=>e.target.closest?.('select');
+addEventListener('mousedown',e=>{if(isSel(e))e.preventDefault()});
+addEventListener('click',e=>{const s=isSel(e);if(s)options(s)});
+addEventListener('touchstart',()=>{moved=false},{passive:true});addEventListener('touchmove',()=>{moved=true},{passive:true});
+addEventListener('touchend',e=>{const s=isSel(e);if(s&&!moved){e.preventDefault();options(s)}},{passive:false});
+addEventListener('keydown',e=>{const s=isSel(e);if(s&&/^(Enter| |Arrow(Up|Down))$/.test(e.key)){e.preventDefault();options(s)}});
+$('opX').onclick=()=>$('op').close();
+$('op').onclick=e=>{if(e.target===$('op'))$('op').close()};
+$('op').onkeydown=e=>{e.stopPropagation();const c=+$('op').style.getPropertyValue('--c'),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-c,ArrowDown:c}[e.key];if(!d)return;e.preventDefault();const l=[...$('opL').querySelectorAll('button:enabled')];l[l.indexOf(document.activeElement)+d]?.focus()};
 $('pkC').onclick=$('pkX').onclick=()=>$('pk').close();
 const clamp=(a,b,x)=>Math.min(b,Math.max(a,Math.round(x)||a));
 // Keeps option and enchant amounts inside what the item allows.
