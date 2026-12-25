@@ -427,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=24" id="ver"></script>
+<script src="stats.js?v=25" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -674,8 +674,7 @@ function gear(){
   const h=H(),g=game(h),el=$('gear');if(!RN||!g){el.innerHTML=need(RN?'Tap All Heroes to choose a hero first. A custom hero uses typed stats.':'Loading gear…');return}
   el.innerHTML=(h.manual?'<div class="box soft"><p>This hero uses typed stats, so gear is not counted.</p><button class="b" data-a="auto">Use Level and Gear</button></div>':'')
     +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=iname(l,i),v=i&&X.main(GD,n,g.cls,i,h.level);return `<button data-slot="${n}" title="${t}" aria-label="${t}">${tile(n,i,swOf(h,i))}${l}${v?`<small>${X.NAME[X.stat(n,i.sub)+'P'].replace('Max ','')} ${v.toLocaleString()}</small>`:''}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Equip All</button><button class="b" data-a="clear">Unequip all</button></div></section>`
-    +`<section class="box"><h3>Runehenge</h3><div class="mini">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button data-rune="${n}" title="${rname(h,n)}" aria-label="${rname(h,n)}">${rtile(h,n)}</button>`).join('')}</div></section>`
-    +`${bestBox()}<section class="box"><h3>Gear Templates</h3><div class="row"><input data-tn maxlength="40" placeholder="Template name" aria-label="Template name"><button class="b" data-a="tsave"${Object.keys(h.gear).length?'':' disabled'}>Save Gear</button></div>${S.tpl?.length?S.tpl.map(t=>`<div class="tpl"><span>${esc(t.name)}<small>${X.SLOTS.filter(([n])=>t.g[n]).map(x=>x[1]).join(', ')}</small></span><button class="b" data-tv="${esc(t.id)}">View</button></div>`).join(''):'<p class="soft">Saves this hero’s equipment, with stars, options and enchants, to equip on any hero.</p>'}</section>`;
+    +`${bestBox()}<section class="box"><h3>Gear Templates</h3><div class="row"><input data-tn maxlength="40" placeholder="Template name" aria-label="Template name"><button class="b" data-a="tsave"${Object.keys(h.gear).length?'':' disabled'}>Save Gear</button></div>${S.tpl?.length?S.tpl.map(t=>`<div class="tpl"><span>${esc(t.name)}<small>${[...new Set(X.SLOTS.filter(([n])=>t.g[n]).map(x=>x[1]))].join(', ')}</small></span><button class="b" data-tv="${esc(t.id)}">View</button></div>`).join(''):'<p class="soft">Saves this hero’s equipment, with stars, options and enchants, to equip on any hero.</p>'}</section>`;
   pop2()}
 const HENGE=['Doh','Laz','Geb','Orh','Ans'],AT=[[42.8,23],[16.1,47.6],[69.5,47.6],[22.2,74.5],[63.1,74.5]];
 // Slots 0 to 4 hold normal runes, 5 to 9 Runes of Blasphemy.
@@ -723,7 +722,7 @@ function effect(s,i){const [t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0]
   return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length?'.':''):'Not counted in the damage.'}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
 let back;
 function openPW(w,n){back=document.activeElement;PW={w,n};$('pwL').innerHTML=$('pwR').innerHTML='';$('pw').scrollTop=0;pop2();$('pwX').focus()}
-const shutPW=()=>{const q=PW.w==='rune'?`#gear [data-rune="${PW.n}"]`:`#gear [data-slot="${PW.n}"]`;PW=null;pop2();(back?.isConnected?back:document.querySelector(q))?.focus()};
+const shutPW=()=>{const q=PW.w==='rune'?'#henge':`#gear [data-slot="${PW.n}"]`;PW=null;pop2();(back?.isConnected?back:document.querySelector(q))?.focus()};
 const setText=n=>{const [a,b]=GD.sets[n],o=X.OP[a[0]],f=v=>o[2]?v/10+'%':v;return `${o[0]} ${f(a[1])} / ${f(b[1])}`};
 function perk(){
   const h=H(),g=game(h),el=$('perk');if(!GD||!g){el.innerHTML=need(GD?'Tap All Heroes to choose a hero first.':'Loading perks…');return}
