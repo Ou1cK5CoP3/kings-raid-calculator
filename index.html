@@ -427,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=27" id="ver"></script>
+<script src="stats.js?v=28" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -857,22 +857,22 @@ const BG=()=>S.bg??={tier:TOP,st:5,uws:5,roll:1,s:Object.fromEntries([1,2,3,4,6]
 const wearT=h=>Math.max(...pool(game(h),2).filter(x=>x.d<90000&&x.lv<=h.level).map(x=>x.t));
 const bestBox=()=>`<section class="box"><h3>Best Gear</h3><button class="b" data-a="best">Find Best Gear</button></section>`;
 // The settings asked for before a search.
-function bestAsk(){const h=H(),g=game(h),q=BG(),mx=wearT(h),N=[6,5,4,3,2,1],own=s=>pool(g,s).filter(x=>x.lv<=h.level),same=[['','Same as All Gear']],keep=['keep','Keep equipped'],SL=X.SLOTS.filter(([s])=>q.s[s]),
+function bestAsk(){const h=H(),g=game(h),q=BG(),mx=wearT(h),N=[6,5,4,3,2,1],own=s=>pool(g,s).filter(x=>x.lv<=h.level),same=[['','Same as All Gear']],keep=['keep','Don’t change'],SL=X.SLOTS.filter(([s])=>q.s[s]),
     stars=[5,4,3,2,1,0].map(n=>[n,'★'+n]),rolls=[[1,'Highest'],[.5,'Average'],[0,'Lowest']],row=(l,k,v,list,grp='')=>`<div class="f"><label>${l}</label>${sel('bg:'+k,l,v,list).replace('</select>',grp+'</select>')}</div>`,was=[...$('bgO').querySelectorAll('details[open]')].map(d=>d.dataset.n),
     box=(n,name,now,b)=>`<details class="bgs" data-n="${n}"${was.includes(n+'')?' open':''}><summary><span>${name}</span><em>${now}</em></summary>${b}</details>`,opt=(x,v)=>`<option value="${x.k}"${x.k===v?' selected':''}>${esc(x.n)}${x.d>90000&&noGet(x.k)?' (Not obtainable)':''}</option>`;
   // Whether a slot's choice can have option lines and an enchant; unique weapons have neither.
   const takes=(s,i)=>{const d=IT[i]?.d||(i===''&&own(s).some(x=>x.d>90000&&!noGet(x.k))?90001:6001);return [X.LINES[d]||X.canEn(d),X.canEn(d)]};
   q.tier=Math.min(q.tier,mx);for(const [s] of SL){const c=q.s[s],i=c.item;if(i&&i!=='keep'&&!(i[0]==='t'?i.slice(1)<=mx:own(s).some(x=>x.k===i)))c.item='';const [o,e]=takes(s,c.item);if(!o)c.roll='';if(!e)c.en=''}
   const uts=own(7).filter(x=>x.d===90004).slice(0,4),arts=own(5);if(q.main!=='keep'&&!uts.some(x=>x.k===q.main))q.main='';if(q.art!=='keep'&&!arts.some(x=>x.k===q.art))q.art='';
-  const name=i=>esc(IT[i].n),now=(v,w)=>v==='keep'?'Keep equipped':!v?w||'Best':v[0]==='t'?'Best Tier '+v.slice(1):name(v);
+  const name=i=>esc(IT[i].n),now=(v,w)=>v==='keep'?'Don’t change':!v?w||'Best':v[0]==='t'?'Best Tier '+v.slice(1):name(v);
   $('bgO').innerHTML=`<h3>All Gear</h3>`+row('Gear Tier','tier',q.tier,N.filter(n=>n<=mx).map(n=>[n,'Tier '+n]))+row('Gear Stars','st',q.st,stars)+row('Unique Item and Artifact Stars','uws',q.uws,stars)+row('Option and Enchant amounts','roll',q.roll,rolls)+'<h3>Each Slot</h3>'
     +SL.map(([s,l])=>{const c=q.s[s],p=own(s),u=p.filter(x=>x.d>90000);return box(s,l,now(c.item),row('Item',s+':item',c.item,[['','Best'],keep,...N.filter(n=>p.some(x=>x.t===n)).map(n=>['t'+n,'Best Tier '+n])],
         (u.length?`<optgroup label="Unique">${u.map(x=>opt(x,c.item)).join('')}</optgroup>`:'')+N.filter(n=>p.some(x=>x.t===n)).map(n=>`<optgroup label="Tier ${n}">${p.filter(x=>x.t===n&&x.d<90000&&!noGet(x.k)).map(x=>opt(x,c.item)).join('')}</optgroup>`).join('')+(p.some(x=>noGet(x.k))?`<optgroup label="Not obtainable">${p.filter(x=>noGet(x.k)).map(x=>opt(x,c.item)).join('')}</optgroup>`:''))
       +(c.item==='keep'?'':row('Stars',s+':st',c.st,[...same,...stars])+(!takes(s,c.item)[0]?'':row('Option and Enchant amounts',s+':roll',c.roll,[...same,...rolls]))+(!takes(s,c.item)[1]?'':row('Enchant',s+':en',c.en,[['','Best'],keep,['none','None'],...Object.keys(GD.en).filter(o=>X.OP[o]).map(o=>[o,X.OP[o][0]])]))))}).join('')
     +(uts.length?box('ut','Unique Treasures',now(q.main),row('Main Treasure','main',q.main,[['','Best'],keep],uts.map(x=>opt(x,q.main)).join(''))+(q.main==='keep'?'':uts.map((x,i)=>row(esc(x.n)+' Stars','ts:'+i,q.ts[i],[...same,...stars])).join('')+row('Option amounts','tr',q.tr,[...same,...rolls]))):'')
     +box('art','Artifact',now(q.art),row('Item','art',q.art,[['','Best'],keep],arts.map(x=>opt(x,q.art)).join(''))+(q.art==='keep'?'':row('Stars','ars',q.ars,[...same,...stars])))
-    +box('rn','Normal Runes',{'':'Best',keep:'Keep equipped',v:'Velkazar',6:'Legendary',5:'Ancient',4:'Heroic',3:'Rare',2:'Uncommon',1:'Common'}[q.rn],row('Runes','rn',q.rn,[['','Best'],keep,[6,'Legendary'],[5,'Ancient'],[4,'Heroic'],[3,'Rare'],[2,'Uncommon'],[1,'Common'],['v','Velkazar (Not obtainable)']]))
-    +box('rp','Runes of Blasphemy',{'':'None',keep:'Keep equipped',all:'Best'}[q.rp],row('Runes','rp',q.rp,[['','None'],keep,['all','Best (Not obtainable)']])+(q.rp!=='all'?'':row('Amounts','pr',q.pr,[...same,...rolls])))}
+    +box('rn','Normal Runes',{'':'Best',keep:'Don’t change',v:'Velkazar',6:'Legendary',5:'Ancient',4:'Heroic',3:'Rare',2:'Uncommon',1:'Common'}[q.rn],row('Runes','rn',q.rn,[['','Best'],keep,[6,'Legendary'],[5,'Ancient'],[4,'Heroic'],[3,'Rare'],[2,'Uncommon'],[1,'Common'],['v','Velkazar (Not obtainable)']]))
+    +box('rp','Runes of Blasphemy',{'':'None',keep:'Don’t change',all:'Best'}[q.rp],row('Runes','rp',q.rp,[['','None'],keep,['all','Best (Not obtainable)']])+(q.rp!=='all'?'':row('Amounts','pr',q.pr,[...same,...rolls])))}
 $('bgC').onclick=$('bgX').onclick=()=>$('bgw').close();
 $('bgY').onclick=()=>{$('bgw').close();const h=H(),q=BG(),old={gear:h.gear,runes:h.runes,manual:h.manual},was=topShot({...h,manual:0},h.enemy),r=bestGear(h,q);if(!r)return toast('No skill of this hero deals damage.',()=>{});
   Object.assign(h,{gear:r.gear,runes:r.runes,manual:0});norm(h);const n=topShot(h,h.enemy);toast(`Best gear equipped. ${slot(n.s,n.i)}, ${n.l}: ${fmt(was?.av||0)} → ${fmt(n.av)}`,()=>{Object.assign(h,old);touch(h);draw()});redo('[data-a="best"]')};
