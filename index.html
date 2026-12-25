@@ -427,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=25" id="ver"></script>
+<script src="stats.js?v=26" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -632,9 +632,9 @@ const sel=(id,l,v,list)=>`<select data-g="${id}" aria-label="${l}">${list.map(([
 const field=(id,l,v,a,z,u)=>`<input type="number" inputmode="decimal" step="any" data-g="${id}" aria-label="${l}" value="${v}" min="${a}" max="${z}"><small>${a.toLocaleString()} to ${z.toLocaleString()}${u?'%':''}</small>`;
 const grade=i=>(i.d<9000?'T'+i.t+' ':'')+X.GRADE[i.d];
 // One option line: which stat, then the amount inside the game's range.
-function line(id,l,cur,list,star){
+function line(id,l,cur,list,star,used=[]){
   const u=cur&&X.OP[cur[0]]?.[2],k=u?10:1,rg=cur&&list[cur[0]]&&X.range(list[cur[0]],star);
-  return `<div class="line">${sel(id+':k',l,cur?.[0],[['','No option'],...Object.keys(X.OP).filter(o=>list[o]).map(o=>[o,X.OP[o][0]])])}${rg?field(id+':v',l+' amount',cur[1]/k,rg[0]/k,rg[1]/k,u):''}</div>`}
+  return `<div class="line">${sel(id+':k',l,cur?.[0],[['','No option'],...Object.keys(X.OP).filter(o=>list[o]&&(o==cur?.[0]||!used.some(u=>u?.[0]==o))).map(o=>[o,X.OP[o][0]])])}${rg?field(id+':v',l+' amount',cur[1]/k,rg[0]/k,rg[1]/k,u):''}</div>`}
 const HUE=['#e8e6e3','#6fdc5a','#59a9ff','#c98bff','var(--orange)','var(--orange)','#ff6a5e','var(--orange)'],hue=(d,t)=>`<span style="color:${HUE[tone(d)]}">${t}</span>`;
 const art=(sh,n)=>`--a:url(art/_i${sh}.webp) ${cell(n,20,RN.rows[sh])}/2000% ${RN.rows[sh]*100}%`;
 // Items a hero can wear in a slot, best first. Unique items belong to one hero.
@@ -700,7 +700,7 @@ function pop2(){const w=$('pw');w.hidden=!PW||where!=='calc'||!RN;if(w.hidden)re
   else{const i=h.gear[s],x=IT[i?.k],name=X.SLOTS.find(z=>z[0]===s)[1],main=i?X.main(GD,s,g.cls,i,h.level):0,cls=x=>x.who?x.who===g.code?g.name:x.who===g.cls?g.cls:Object.keys(RN.arm).filter(c=>RN.arm[c]===x.who).join(', '):'ALL';
     $('pwT').textContent=name;let t='<p class="soft">Choose an item from the list.</p>';
     if(i){t=`<div class="item">${tile(s,i,swOf(h,i))}<div>${main?`<p>${X.NAME[X.stat(s,i.sub)+'P']}</p><p>${main}</p>`:`<p>${X.GRADE[i.d]}</p>`}</div></div>`+dl([['Grade',hue(i.d,X.GRADE[i.d])],...(x?[['Level Limit',x.lv>h.level?`<span style="color:#ff6464">${x.lv}</span>`:x.lv],['Class Limit',cls(x)]]:[])])+(noGet(i.k)?`<p>${NOT}</p>`:'')+`<div class="f t"><label>Stars</label>${sel('star','Stars',i.star,(s===5?GD.art[i.k]:[0,1,2,3,4,5]).map((_,n)=>[n,'★'+n]))}</div>`+(s===1&&hasSoul(h,g)?`<div class="f t"><label>Soul Weapon</label><button class="b" data-a="sw">${h.soul.on?`Unleashed, A${h.soul.a||0}, Ether ${h.soul.lv||0}`:'Not unleashed'}</button></div>`:'')+(s===5||i.d>90000?effect(s,i):'');
-      const ol=X.opts(GD,s,i),n=X.LINES[i.d]||0;if(n)t+='<p class="y">Additional Options</p>';for(let q=0;q<n;q++)t+=line('o'+q,'Option '+(q+1),i.o?.[q]||null,ol,i.star);
+      const ol=X.opts(GD,s,i),n=X.LINES[i.d]||0;if(n)t+='<p class="y">Additional Options</p>';for(let q=0;q<n;q++)t+=line('o'+q,'Option '+(q+1),i.o?.[q]||null,ol,i.star,i.o);
       if([1,2,3,4,6].includes(s))t+='<p class="y">Enchant</p>'+line('e','Enchant',i.e,GD.en,0);
       if(i.set){const c=X.sheet(GD,h,g).count[i.set]||0;t+=`<p class="y">Set Option</p>`+GD.sets[i.set].map(([o,v],q)=>`<p class="set${c>=2+q*2?' on':''}">${2+q*2} Set Effect: ${X.OP[o][0]} +${X.OP[o][2]?v/10+'%':v}</p>`).join('')+`<p class="soft">${c} equipped</p>`}
       else if(RN.sfx[x?.set]){const c=X.worn(GD,h,x.set);t+='<p class="y">Set Option</p>'+RN.sfx[x.set].map(([d],q)=>`<p class="set${c>=2+q*2?' on':''}">${2+q*2} Set Effect: ${esc(d)}</p>`).join('')+`<p class="soft">${c} equipped. ${RN.sfx[x.set][0][1]?'Counted in the damage against bosses.':'Not counted in the damage.'}</p>`}
@@ -813,11 +813,11 @@ function settle(base,slots,score,deep){let best=null,seed=7;const rnd=n=>(seed=s
     if(!best||now>best.now)best={now,at,pick:slots.map((l,i)=>l[at[i]])}}
   return best}
 const AIM=['45','67','64','57'];
-// Every way to fill n option lines with damage options, at most "same" of one kind.
-function fills(ol,star,n,same,at){const ops=AIM.filter(o=>ol[o]),out=[];
-  const rec=(i,left,o)=>{if(i===ops.length||!left)return void out.push({o,v:o.reduce((v,[a,b])=>plusV(v,opV(a,b)),V0())});for(let c=Math.min(same,left);c>=0;c--)rec(i+1,left-c,[...o,...Array.from({length:c},()=>[+ops[i],at(X.range(ol[ops[i]],star))])])};
+// Every way to fill n option lines with damage options. An item cannot have the same option twice.
+function fills(ol,star,n,at){const ops=AIM.filter(o=>ol[o]),out=[];
+  const rec=(i,left,o)=>{if(i===ops.length||!left)return void out.push({o,v:o.reduce((v,[a,b])=>plusV(v,opV(a,b)),V0())});rec(i+1,left-1,[...o,[+ops[i],at(X.range(ol[ops[i]],star))]]);rec(i+1,left,o)};
   rec(0,n,[]);return prune(out)}
-// The gear that makes one hero's strongest single skill hit as big as possible. q: tier, same, and what may change.
+// The gear that makes one hero's strongest single skill hit as big as possible. q: tier, and what may change.
 function bestGear(h0,q){
   const g=game(h0),e=h0.enemy,h=structuredClone(h0),MAIN=[1,2,3,4,6],own=s=>pool(g,s).filter(x=>x.lv<=h.level);h.manual=0;
   const roll=v=>r=>Math.round(r[0]+(r[1]-r[0])*(v===''?q.roll:v)),own2=(v,d)=>v===''?d:v,starOf=(x,s)=>own2(q.s[s].st,x.d>90000?q.uws:q.st),allT=own(7).filter(x=>x.d===90004).slice(0,4),utS=x=>own2(q.ts[allT.indexOf(x)],q.uws);
@@ -827,11 +827,11 @@ function bestGear(h0,q){
   const card=(s,x,star)=>({s,x,ol:X.opts(GD,s,x),n:X.LINES[x.d]||0,star,atk:X.stat(s,x.sub)==='atk'?X.main(GD,s,g.cls,{...x,star},h.level)+(x.d===90001&&sw?sw.atk.v:0):0});
   const list=MAIN.map(s=>{const i=h.gear[s];return q.s[s].item!=='keep'?own(s).filter(x=>fit(s,x)).map(x=>card(s,x,starOf(x,s))):i?[{...card(s,IT[i.k],i.star||0),n:0,keep:i}]:[]});
   const uts=ut?allT.filter(x=>!noGet(x.k)||x.k===q.main):[],arts=art?own(5).filter(x=>!q.art||x.k===q.art).map(x=>({x,star:Math.min(own2(q.ars,q.uws),GD.art[x.k].length-1)})):[];
-  const memo={},lines=c=>memo[c.x.t+'/'+c.x.d+'/'+c.s]??=fills(c.ol,c.star,c.n,q.same,roll(q.s[c.s].roll)),free=[];
+  const memo={},lines=c=>memo[c.x.t+'/'+c.x.d+'/'+c.s]??=fills(c.ol,c.star,c.n,roll(q.s[c.s].roll)),free=[];
   for(const [n,s] of MAIN.entries()){const c=q.s[s].en,k=list[n][0]?.keep;if(!list[n].length||c==='none')continue;
     if(k||c==='keep'){const e=h.gear[s]?.e;if(e)free.push([{s,e,v:opV(...e)}])}
     else free.push(prune((c===''?AIM:[c]).filter(o=>GD.en[o]).map(o=>{const e=[+o,roll(q.s[s].roll)(GD.en[o])];return {e,s,v:opV(...e)}})))}
-  for(const x of uts)free.push(fills(X.opts(GD,7,x),utS(x),X.LINES[x.d],q.same,roll(q.tr)).map(c=>({...c,ut:x})));
+  for(const x of uts)free.push(fills(X.opts(GD,7,x),utS(x),X.LINES[x.d],roll(q.tr)).map(c=>({...c,ut:x})));
   for(let n=0;n<10;n++)if(n<5?q.rn!=='keep':q.rp==='all')free.push(prune([{v:V0()},...(n<5?GD.runes.map((r,i)=>({n,rune:i,v:statV(r[1])})).filter(c=>GD.runes[c.rune][0].includes(n+1)&&runeIs(c.rune,q.rn)):RN.pun.filter(p=>p[0]===n+1).map(p=>{const o=GD.pun[GD.punIds.indexOf(p[1])];return {n,rune:[p[1],roll(q.pr)(o.slice(1))],v:statV({[X.PUN[o[0][0]]]:roll(q.pr)(o.slice(1))})}}))]));
   let top=null;const tries=[];
   for(const t of shots(bare,e)){
@@ -853,7 +853,7 @@ function bestGear(h0,q){
   return {gear:bare.gear,runes:bare.runes,t:top.t,v:top.now}}
 const runeIs=(i,f)=>velk(i)?f==='v':f===''||RN.runes[i][1]===+f;
 // "" means the choice under All Gear, or the best one where there is no such choice.
-const BG=()=>S.bg??={tier:TOP,st:5,uws:5,roll:1,same:2,s:Object.fromEntries([1,2,3,4,6].map(s=>[s,{item:'',st:'',roll:'',en:''}])),main:'',ts:['','','',''],tr:'',art:'',ars:'',rn:'',rp:'',pr:''};
+const BG=()=>S.bg??={tier:TOP,st:5,uws:5,roll:1,s:Object.fromEntries([1,2,3,4,6].map(s=>[s,{item:'',st:'',roll:'',en:''}])),main:'',ts:['','','',''],tr:'',art:'',ars:'',rn:'',rp:'',pr:''};
 const wearT=h=>Math.max(...pool(game(h),2).filter(x=>x.d<90000&&x.lv<=h.level).map(x=>x.t));
 const bestBox=()=>`<section class="box"><h3>Best Gear</h3><button class="b" data-a="best">Find Best Gear</button></section>`;
 // The settings asked for before a search.
@@ -863,7 +863,7 @@ function bestAsk(){const h=H(),g=game(h),q=BG(),mx=wearT(h),N=[6,5,4,3,2,1],own=
   q.tier=Math.min(q.tier,mx);for(const [s] of SL){const c=q.s[s],i=c.item;if(i&&i!=='keep'&&!(i[0]==='t'?i.slice(1)<=mx:own(s).some(x=>x.k===i)))c.item=''}
   const uts=own(7).filter(x=>x.d===90004).slice(0,4),arts=own(5);if(q.main!=='keep'&&!uts.some(x=>x.k===q.main))q.main='';if(q.art!=='keep'&&!arts.some(x=>x.k===q.art))q.art='';
   const name=i=>esc(IT[i].n),now=(v,w)=>v==='keep'?'Keep equipped':!v?w||'Best':v[0]==='t'?'Best Tier '+v.slice(1):name(v);
-  $('bgO').innerHTML=`<h3>All Gear</h3>`+row('Gear Tier','tier',q.tier,N.filter(n=>n<=mx).map(n=>[n,'Tier '+n]))+row('Gear Stars','st',q.st,stars)+row('Unique Item and Artifact Stars','uws',q.uws,stars)+row('Option and Enchant amounts','roll',q.roll,rolls)+row('Same option on one item','same',q.same,[1,2,3,4].map(n=>[n,'Up to '+n]))+'<h3>Each Slot</h3>'
+  $('bgO').innerHTML=`<h3>All Gear</h3>`+row('Gear Tier','tier',q.tier,N.filter(n=>n<=mx).map(n=>[n,'Tier '+n]))+row('Gear Stars','st',q.st,stars)+row('Unique Item and Artifact Stars','uws',q.uws,stars)+row('Option and Enchant amounts','roll',q.roll,rolls)+'<h3>Each Slot</h3>'
     +SL.map(([s,l])=>{const c=q.s[s],p=own(s),u=p.filter(x=>x.d>90000);return box(s,l,now(c.item),row('Item',s+':item',c.item,[['','Best'],keep,...N.filter(n=>p.some(x=>x.t===n)).map(n=>['t'+n,'Best Tier '+n])],
         (u.length?`<optgroup label="Unique">${u.map(x=>opt(x,c.item)).join('')}</optgroup>`:'')+N.filter(n=>p.some(x=>x.t===n)).map(n=>`<optgroup label="Tier ${n}">${p.filter(x=>x.t===n&&x.d<90000&&!noGet(x.k)).map(x=>opt(x,c.item)).join('')}</optgroup>`).join('')+(p.some(x=>noGet(x.k))?`<optgroup label="Not obtainable">${p.filter(x=>noGet(x.k)).map(x=>opt(x,c.item)).join('')}</optgroup>`:''))
       +(c.item==='keep'?'':row('Stars',s+':st',c.st,[...same,...stars])+row('Option and Enchant amounts',s+':roll',c.roll,[...same,...rolls])+row('Enchant',s+':en',c.en,[['','Best'],keep,['none','None'],...Object.keys(GD.en).filter(o=>X.OP[o]).map(o=>[o,X.OP[o][0]])])))}).join('')
