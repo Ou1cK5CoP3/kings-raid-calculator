@@ -255,7 +255,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .e>i.pt{padding:0}.e>i.pt u{background-image:url(art/_portraits.webp);background-size:1200% 900%}.e p small.nt{display:block!important}.e summary{cursor:pointer;color:var(--soft)}
 .e h3{font-size:calc(29*var(--u))}.e small{color:var(--soft);font-size:calc(21*var(--u));display:block}.e p.y{color:var(--lv)}
 #toast{position:fixed;left:68%;top:calc(8*var(--u));transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;gap:calc(20*var(--u));align-items:center;padding:calc(6*var(--u)) calc(24*var(--u));background:#0b0d16f2;border:solid #a98a5a;border-width:1px 0;max-width:94vw}
-.name #toast{position:absolute;left:50%;top:auto;bottom:calc(100% + 8*var(--u));pointer-events:auto;white-space:normal;width:max-content;max-width:min(860*var(--u),90vw)}#toast button{flex:none}
+.name #toast{position:absolute;left:50%;top:auto;bottom:calc(100% + 8*var(--u));pointer-events:auto;white-space:normal;width:max-content;max-width:min(860*var(--u),90vw)}#toast button{flex:none}#toastText:empty{display:none}
 @media(min-width:901px){.pw{--u:max(.6px,.8*min(100vw/1920,100dvh/1080));font-size:calc(26*var(--u));padding:9dvh 10vw;background:linear-gradient(#232838fa,#2d3550fa 45%,#1f2a3afa) content-box,#000000a8}.pw>header{margin:0 0 calc(14*var(--u))}.pw .two{padding:0 calc(24*var(--u)) calc(24*var(--u))}}
 @media(max-width:900px){#bgO .f{grid-template-columns:repeat(2,minmax(0,1fr))}#cmT{font-size:18px;line-height:1.2;padding:0 52px 0 8px}}
 @media(max-width:480px){header nav{flex-wrap:wrap;justify-content:flex-end;max-width:200px}header a.n{padding:7px 5px}}
@@ -427,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=28" id="ver"></script>
+<script src="stats.js?v=29" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -795,7 +795,6 @@ function aim(h,s,d,e){
     return (c<1?end(dm)*(1-c):0)+(c?end(mul(dm,cm+v[4]))*c:0)}}
 // Every single hit a hero's skills land on this enemy, without damage over time.
 const shots=(h,e)=>h.skills.flatMap((s,i)=>{const x=gsk(h,s);return x?hits(live(h,s,e),s,e).filter(r=>r.on&&r.k!=='dot').map(r=>({s,i,n:num(h,s)+1,x,d:r.d,j:x.dmg.indexOf(r.d),l:r.l,av:r.av})):[]});
-const topShot=(h,e)=>shots(h,e).reduce((a,b)=>!a||b.av>a.av?b:a,null);
 function baseV(h,t,e){const g=game(h),o=X.sheet(GD,h,g),{d,x,s,n,j}=t,v=[(o.hero.atk||0)+(o.gear.atk||0),o.pct.atkP||0,o.flat.atk||0,o.out.crit,o.out.critd,o.out.pen+s.pen,Math.round(h.atkBuff*10)+CLASS[h.classLv]+h.guildLv*10,Math.round(h.skillBonus*10)+(d.u?steps(x,d,s.up)-steps(x,{},s.up):0),Math.round(h.dmgBonus*10)];
   return plusV(v,fxV([...X.gearFx(GD,h),...h.perks.map(p=>GD.perks[p]?.[2]),...(x.up||[]).slice(0,s.up).map(u=>u[1])],n,j,e))}
 // Leaves out choices that another one beats or equals in every stat.
@@ -874,8 +873,8 @@ function bestAsk(){const h=H(),g=game(h),q=BG(),mx=wearT(h),N=[6,5,4,3,2,1],own=
     +box('rn','Normal Runes',{'':'Best',keep:'Don’t change',v:'Velkazar',6:'Legendary',5:'Ancient',4:'Heroic',3:'Rare',2:'Uncommon',1:'Common'}[q.rn],row('Runes','rn',q.rn,[['','Best'],keep,[6,'Legendary'],[5,'Ancient'],[4,'Heroic'],[3,'Rare'],[2,'Uncommon'],[1,'Common'],['v','Velkazar (Not obtainable)']]))
     +box('rp','Runes of Blasphemy',{'':'None',keep:'Don’t change',all:'Best'}[q.rp],row('Runes','rp',q.rp,[['','None'],keep,['all','Best (Not obtainable)']])+(q.rp!=='all'?'':row('Amounts','pr',q.pr,[...same,...rolls])))}
 $('bgC').onclick=$('bgX').onclick=()=>$('bgw').close();
-$('bgY').onclick=()=>{$('bgw').close();const h=H(),q=BG(),old={gear:h.gear,runes:h.runes,manual:h.manual},was=topShot({...h,manual:0},h.enemy),r=bestGear(h,q);if(!r)return toast('No skill of this hero deals damage.',()=>{});
-  Object.assign(h,{gear:r.gear,runes:r.runes,manual:0});norm(h);const n=topShot(h,h.enemy);toast(`Best gear equipped. ${slot(n.s,n.i)}, ${n.l}: ${fmt(was?.av||0)} → ${fmt(n.av)}`,()=>{Object.assign(h,old);touch(h);draw()});redo('[data-a="best"]')};
+$('bgY').onclick=()=>{$('bgw').close();const h=H(),q=BG(),old={gear:h.gear,runes:h.runes,manual:h.manual},r=bestGear(h,q);if(!r)return toast('No skill of this hero deals damage.',()=>{});
+  Object.assign(h,{gear:r.gear,runes:r.runes,manual:0});norm(h);toast('',()=>{Object.assign(h,old);touch(h);draw()});redo('[data-a="best"]')};
 
 // Hero ranking: every hero wears the same set, and the strongest single hit counts.
 const RK=()=>{const a=H();if(S.rk?.id!==a.id){const w=a.gear[1],u=a.gear[7];S.rk={id:a.id,src:'',cls:S.rk?.cls||'',level:a.level,star:a.star,tr:a.tr,opt:1,en:1,rune:1,art:1,uw:+(IT[w?.k]?.d===90001),uws:w?.d===90001?w.star:5,soul:+!!a.soul.on,a:a.soul.a??2,lv:a.soul.lv??20,ut:+!!u,uts:u?.star??5,perk:1,up:Math.max(0,...a.skills.map(s=>s.up||0))}}return S.rk};
