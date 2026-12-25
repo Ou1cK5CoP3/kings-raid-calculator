@@ -17,6 +17,8 @@ const PUN={2:'atkP',12:'pen',5:'crit',6:'critd',48:'cca',10:'pblockp',13:'ptough
 const SLOTS=[[1,'Weapon'],[2,'Armor'],[3,'Accessory'],[4,'Secondary'],[6,'Orb'],[7,'Main Treasure'],[8,'Secondary Treasure'],[9,'Secondary Treasure'],[10,'Secondary Treasure'],[5,'Artifact']];
 const KIND={10:['Ring','hp'],11:['Earring','atk'],12:['Necklace','mdef'],13:['Bracelet','pdef']};
 const GRADE={1001:'Common',2001:'Uncommon',3001:'Rare',4001:'Heroic',5001:'Ancient',6001:'Legendary',6002:'Legendary Treasure',7001:'Mystical',9001:'Technomagic',9011:'Restored Technomagic',90001:'Unique Weapon',90002:'Artifact',90003:'Class Weapon',90004:'Unique Treasure',90005:'Unique Gear'};
+// EquipEnchantableConditionTable: only Ancient and Legendary gear takes an enchant.
+const canEn=d=>d===5001||d===6001;
 const LINES={1001:0,2001:1,3001:2,4001:3,5001:3,6001:4,6002:4,7001:4,9001:2,9011:2,90004:2};
 const PTS=[0,10,25,45,65,90];
 const part=s=>s>7&&s<11?7:s,stat=(s,sub)=>({1:'atk',2:'pdef',4:'mdef',6:'hp',7:'hp',11:'pdef',13:'mdef',14:'hp'})[s]||KIND[sub||11][1];
@@ -61,5 +63,5 @@ function perks(D,h,digit){const o={part:[],num:[]},own=v=>o.num.push(...v.filter
   for(const p of h.perks||[]){const e=D.perks[p]?.[2];if(!e)continue;
   for(const [k,v] of Object.entries(e))if(k==='sb'){if(e.s===digit)o.sb=(o.sb||0)+v}else if(k==='n')own(v);else if(k!=='s')o[k]=(o[k]||0)+v}return o}
 const cost=t=>t===0?10:15,points=(D,h,g)=>(h.perks||[]).reduce((n,p)=>n+(D.base[g.code][6][0].includes(p)?10:15),0);
-globalThis.Stats={soul,cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,gearFx,artifact,worn,perks,cost,points};
+globalThis.Stats={soul,cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,canEn,PTS,items,opts,range,main,stat,sheet,gearFx,artifact,worn,perks,cost,points};
 })();

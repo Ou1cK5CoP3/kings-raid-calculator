@@ -427,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=26" id="ver"></script>
+<script src="stats.js?v=27" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -491,7 +491,7 @@ function norm(h){for(const x of h.skills){const d=gsk(h,x)?.dmg.find(d=>d.base==
   h.classLv??=0;h.guildLv??=0;h.enemy.critRes??=0;h.enemy.boss??=!h.enemy.hero;
   h.soul??={};if(RN&&GD&&game(h))oldSoul(h,game(h));oneRoll(h.soul);delete h.soul.qa;delete h.soul.qh;
   if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills){s.level=Math.min(h.level,s.level);s.up??=0}
-  const g=game(h);if(RN&&g)for(const [n,i] of Object.entries(h.gear||{}))adopt(g,+n,i);if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
+  const g=game(h);if(RN&&g)for(const [n,i] of Object.entries(h.gear||{})){adopt(g,+n,i);if(!X.canEn(i.d))delete i.e}if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
     h.xp=Math.min(15,Math.ceil((h.xp||0)/5)*5);while(h.perks.length&&X.points(GD,h,g)>X.PTS[h.tr]+h.xp)h.perks.pop()}
   return h}
 // The hero as the damage formula sees it: stat sheet plus perks.
@@ -701,7 +701,7 @@ function pop2(){const w=$('pw');w.hidden=!PW||where!=='calc'||!RN;if(w.hidden)re
     $('pwT').textContent=name;let t='<p class="soft">Choose an item from the list.</p>';
     if(i){t=`<div class="item">${tile(s,i,swOf(h,i))}<div>${main?`<p>${X.NAME[X.stat(s,i.sub)+'P']}</p><p>${main}</p>`:`<p>${X.GRADE[i.d]}</p>`}</div></div>`+dl([['Grade',hue(i.d,X.GRADE[i.d])],...(x?[['Level Limit',x.lv>h.level?`<span style="color:#ff6464">${x.lv}</span>`:x.lv],['Class Limit',cls(x)]]:[])])+(noGet(i.k)?`<p>${NOT}</p>`:'')+`<div class="f t"><label>Stars</label>${sel('star','Stars',i.star,(s===5?GD.art[i.k]:[0,1,2,3,4,5]).map((_,n)=>[n,'★'+n]))}</div>`+(s===1&&hasSoul(h,g)?`<div class="f t"><label>Soul Weapon</label><button class="b" data-a="sw">${h.soul.on?`Unleashed, A${h.soul.a||0}, Ether ${h.soul.lv||0}`:'Not unleashed'}</button></div>`:'')+(s===5||i.d>90000?effect(s,i):'');
       const ol=X.opts(GD,s,i),n=X.LINES[i.d]||0;if(n)t+='<p class="y">Additional Options</p>';for(let q=0;q<n;q++)t+=line('o'+q,'Option '+(q+1),i.o?.[q]||null,ol,i.star,i.o);
-      if([1,2,3,4,6].includes(s))t+='<p class="y">Enchant</p>'+line('e','Enchant',i.e,GD.en,0);
+      if([1,2,3,4,6].includes(s)&&X.canEn(i.d))t+='<p class="y">Enchant</p>'+line('e','Enchant',i.e,GD.en,0);
       if(i.set){const c=X.sheet(GD,h,g).count[i.set]||0;t+=`<p class="y">Set Option</p>`+GD.sets[i.set].map(([o,v],q)=>`<p class="set${c>=2+q*2?' on':''}">${2+q*2} Set Effect: ${X.OP[o][0]} +${X.OP[o][2]?v/10+'%':v}</p>`).join('')+`<p class="soft">${c} equipped</p>`}
       else if(RN.sfx[x?.set]){const c=X.worn(GD,h,x.set);t+='<p class="y">Set Option</p>'+RN.sfx[x.set].map(([d],q)=>`<p class="set${c>=2+q*2?' on':''}">${2+q*2} Set Effect: ${esc(d)}</p>`).join('')+`<p class="soft">${c} equipped. ${RN.sfx[x.set][0][1]?'Counted in the damage against bosses.':'Not counted in the damage.'}</p>`}
       if(sub(s))t+='<p class="soft">A Secondary Treasure only gives its Additional Options, so this effect works only in the Main Treasure slot.</p>';
@@ -767,7 +767,7 @@ $('pkY').onclick=()=>{const h=H(),p=asked;h.perks=h.perks.includes(p)?h.perks.fi
 $('pkC').onclick=$('pkX').onclick=()=>$('pk').close();
 const clamp=(a,b,x)=>Math.min(b,Math.max(a,Math.round(x)||a));
 // Keeps option and enchant amounts inside what the item allows.
-function refit(n,s){if(s===5)n.star=Math.min(n.star,GD.art[n.k].length-1);const ol=X.opts(GD,s,n),fit=(o,l)=>{const r=o&&l[o[0]]&&X.range(l[o[0]],n.star);return r?[o[0],clamp(r[0],r[1],o[1])]:null};n.o=Array.from((n.o||[]).slice(0,X.LINES[n.d]||0),o=>fit(o,ol));if(n.e)n.e=fit(n.e,GD.en)}
+function refit(n,s){if(s===5)n.star=Math.min(n.star,GD.art[n.k].length-1);const ol=X.opts(GD,s,n),fit=(o,l)=>{const r=o&&l[o[0]]&&X.range(l[o[0]],n.star);return r?[o[0],clamp(r[0],r[1],o[1])]:null};n.o=Array.from((n.o||[]).slice(0,X.LINES[n.d]||0),o=>fit(o,ol));if(!X.canEn(n.d))delete n.e;else if(n.e)n.e=fit(n.e,GD.en)}
 $('pw').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.g!=='soul:r')return;const h=H(),r=+t.value;t.style.setProperty('--p',(r-300)/4+'%');$('rtT').innerHTML=rollText(X.soul(GD,{...h,soul:{...h.soul,r}},game(h)),r)});
 addEventListener('change',ev=>{const t=ev.target,id=t.dataset.g;if(!id)return;const h=H(),s=PW?.n,i=PW?.w==='item'&&h.gear[s],v=t.value,[a,b]=id.split(':');
   if(a==='f'||a==='fk'){PW[a==='f'?'f':'k']=a==='f'&&v>0&&PW.w==='item'?+v:v;$('pwR').querySelector('.scroll').scrollTop=0;pop2();return $('pwR').querySelector(`[data-g="${id}"]`).focus()}
@@ -827,10 +827,10 @@ function bestGear(h0,q){
   const card=(s,x,star)=>({s,x,ol:X.opts(GD,s,x),n:X.LINES[x.d]||0,star,atk:X.stat(s,x.sub)==='atk'?X.main(GD,s,g.cls,{...x,star},h.level)+(x.d===90001&&sw?sw.atk.v:0):0});
   const list=MAIN.map(s=>{const i=h.gear[s];return q.s[s].item!=='keep'?own(s).filter(x=>fit(s,x)).map(x=>card(s,x,starOf(x,s))):i?[{...card(s,IT[i.k],i.star||0),n:0,keep:i}]:[]});
   const uts=ut?allT.filter(x=>!noGet(x.k)||x.k===q.main):[],arts=art?own(5).filter(x=>!q.art||x.k===q.art).map(x=>({x,star:Math.min(own2(q.ars,q.uws),GD.art[x.k].length-1)})):[];
-  const memo={},lines=c=>memo[c.x.t+'/'+c.x.d+'/'+c.s]??=fills(c.ol,c.star,c.n,roll(q.s[c.s].roll)),free=[];
+  const memo={},lines=c=>memo[c.x.t+'/'+c.x.d+'/'+c.s]??=fills(c.ol,c.star,c.n,roll(q.s[c.s].roll)),free=[],en={};
   for(const [n,s] of MAIN.entries()){const c=q.s[s].en,k=list[n][0]?.keep;if(!list[n].length||c==='none')continue;
-    if(k||c==='keep'){const e=h.gear[s]?.e;if(e)free.push([{s,e,v:opV(...e)}])}
-    else free.push(prune((c===''?AIM:[c]).filter(o=>GD.en[o]).map(o=>{const e=[+o,roll(q.s[s].roll)(GD.en[o])];return {e,s,v:opV(...e)}})))}
+    if(k||c==='keep'){const e=h.gear[s]?.e;if(e)en[s]=[{s,e,v:opV(...e)}]}
+    else en[s]=prune((c===''?AIM:[c]).filter(o=>GD.en[o]).map(o=>{const e=[+o,roll(q.s[s].roll)(GD.en[o])];return {e,s,v:opV(...e)}}))}
   for(const x of uts)free.push(fills(X.opts(GD,7,x),utS(x),X.LINES[x.d],roll(q.tr)).map(c=>({...c,ut:x})));
   for(let n=0;n<10;n++)if(n<5?q.rn!=='keep':q.rp==='all')free.push(prune([{v:V0()},...(n<5?GD.runes.map((r,i)=>({n,rune:i,v:statV(r[1])})).filter(c=>GD.runes[c.rune][0].includes(n+1)&&runeIs(c.rune,q.rn)):RN.pun.filter(p=>p[0]===n+1).map(p=>{const o=GD.pun[GD.punIds.indexOf(p[1])];return {n,rune:[p[1],roll(q.pr)(o.slice(1))],v:statV({[X.PUN[o[0][0]]]:roll(q.pr)(o.slice(1))})}}))]));
   let top=null;const tries=[];
@@ -844,7 +844,7 @@ function bestGear(h0,q){
     let mix=[{v:V0(),items:[],sets:{},key:''}];
     for(const l of cand)if(l.length){const seen={};for(const m of mix)for(const c of l){const sets={...m.sets};if(c.set)sets[c.set]=(sets[c.set]||0)+1;const v=plusV([...m.v],c.v),key=[...m.items.map(i=>i.x.t+i.x.d+''),c.x.t+c.x.d+''].sort()+'|'+v+'|'+Object.keys(sets).sort().map(k=>k+':'+sets[k]);seen[key]??={v,items:[...m.items,c],sets}}mix=Object.values(seen)}
     const done={};for(const m of mix){for(const k in m.sets)plusV(m.v,setV(k,m.sets[k]));const k=m.items.map(i=>i.x.d>90000?i.x.k:i.x.d).sort().join();(done[k]??=[]).push(m)}
-    for(const m of Object.values(done).flatMap(prune)){const slots=[...m.items.filter(c=>c.n).map(c=>lines(c).map(o=>({...o,s:c.s}))),...free,...extra].filter(l=>l.length),b=plusV([...base],m.v);tries.push({t,m,b,slots,score,...settle(b,slots,score)})}}
+    for(const m of Object.values(done).flatMap(prune)){const slots=[...m.items.filter(c=>c.n).map(c=>lines(c).map(o=>({...o,s:c.s}))),...m.items.filter(c=>en[c.s]&&X.canEn(c.x.d)).map(c=>en[c.s]),...free,...extra].filter(l=>l.length),b=plusV([...base],m.v);tries.push({t,m,b,slots,score,...settle(b,slots,score)})}}
   tries.sort((a,b)=>b.now-a.now);for(const r of tries.slice(0,6)){const z=settle(r.b,r.slots,r.score,1);if(!top||z.now>top.now)top={...r,...z}}
   if(!top)return null;top={...top,...settle(top.b,top.slots,top.score,40)};
   const put=(s,x,star)=>{const i=bare.gear[s]={star,o:[]};wear(i,x);return i};
@@ -860,13 +860,15 @@ const bestBox=()=>`<section class="box"><h3>Best Gear</h3><button class="b" data
 function bestAsk(){const h=H(),g=game(h),q=BG(),mx=wearT(h),N=[6,5,4,3,2,1],own=s=>pool(g,s).filter(x=>x.lv<=h.level),same=[['','Same as All Gear']],keep=['keep','Keep equipped'],SL=X.SLOTS.filter(([s])=>q.s[s]),
     stars=[5,4,3,2,1,0].map(n=>[n,'★'+n]),rolls=[[1,'Highest'],[.5,'Average'],[0,'Lowest']],row=(l,k,v,list,grp='')=>`<div class="f"><label>${l}</label>${sel('bg:'+k,l,v,list).replace('</select>',grp+'</select>')}</div>`,was=[...$('bgO').querySelectorAll('details[open]')].map(d=>d.dataset.n),
     box=(n,name,now,b)=>`<details class="bgs" data-n="${n}"${was.includes(n+'')?' open':''}><summary><span>${name}</span><em>${now}</em></summary>${b}</details>`,opt=(x,v)=>`<option value="${x.k}"${x.k===v?' selected':''}>${esc(x.n)}${x.d>90000&&noGet(x.k)?' (Not obtainable)':''}</option>`;
-  q.tier=Math.min(q.tier,mx);for(const [s] of SL){const c=q.s[s],i=c.item;if(i&&i!=='keep'&&!(i[0]==='t'?i.slice(1)<=mx:own(s).some(x=>x.k===i)))c.item=''}
+  // Whether a slot's choice can have option lines and an enchant; unique weapons have neither.
+  const takes=(s,i)=>{const d=IT[i]?.d||(i===''&&own(s).some(x=>x.d>90000&&!noGet(x.k))?90001:6001);return [X.LINES[d]||X.canEn(d),X.canEn(d)]};
+  q.tier=Math.min(q.tier,mx);for(const [s] of SL){const c=q.s[s],i=c.item;if(i&&i!=='keep'&&!(i[0]==='t'?i.slice(1)<=mx:own(s).some(x=>x.k===i)))c.item='';const [o,e]=takes(s,c.item);if(!o)c.roll='';if(!e)c.en=''}
   const uts=own(7).filter(x=>x.d===90004).slice(0,4),arts=own(5);if(q.main!=='keep'&&!uts.some(x=>x.k===q.main))q.main='';if(q.art!=='keep'&&!arts.some(x=>x.k===q.art))q.art='';
   const name=i=>esc(IT[i].n),now=(v,w)=>v==='keep'?'Keep equipped':!v?w||'Best':v[0]==='t'?'Best Tier '+v.slice(1):name(v);
   $('bgO').innerHTML=`<h3>All Gear</h3>`+row('Gear Tier','tier',q.tier,N.filter(n=>n<=mx).map(n=>[n,'Tier '+n]))+row('Gear Stars','st',q.st,stars)+row('Unique Item and Artifact Stars','uws',q.uws,stars)+row('Option and Enchant amounts','roll',q.roll,rolls)+'<h3>Each Slot</h3>'
     +SL.map(([s,l])=>{const c=q.s[s],p=own(s),u=p.filter(x=>x.d>90000);return box(s,l,now(c.item),row('Item',s+':item',c.item,[['','Best'],keep,...N.filter(n=>p.some(x=>x.t===n)).map(n=>['t'+n,'Best Tier '+n])],
         (u.length?`<optgroup label="Unique">${u.map(x=>opt(x,c.item)).join('')}</optgroup>`:'')+N.filter(n=>p.some(x=>x.t===n)).map(n=>`<optgroup label="Tier ${n}">${p.filter(x=>x.t===n&&x.d<90000&&!noGet(x.k)).map(x=>opt(x,c.item)).join('')}</optgroup>`).join('')+(p.some(x=>noGet(x.k))?`<optgroup label="Not obtainable">${p.filter(x=>noGet(x.k)).map(x=>opt(x,c.item)).join('')}</optgroup>`:''))
-      +(c.item==='keep'?'':row('Stars',s+':st',c.st,[...same,...stars])+row('Option and Enchant amounts',s+':roll',c.roll,[...same,...rolls])+row('Enchant',s+':en',c.en,[['','Best'],keep,['none','None'],...Object.keys(GD.en).filter(o=>X.OP[o]).map(o=>[o,X.OP[o][0]])])))}).join('')
+      +(c.item==='keep'?'':row('Stars',s+':st',c.st,[...same,...stars])+(!takes(s,c.item)[0]?'':row('Option and Enchant amounts',s+':roll',c.roll,[...same,...rolls]))+(!takes(s,c.item)[1]?'':row('Enchant',s+':en',c.en,[['','Best'],keep,['none','None'],...Object.keys(GD.en).filter(o=>X.OP[o]).map(o=>[o,X.OP[o][0]])]))))}).join('')
     +(uts.length?box('ut','Unique Treasures',now(q.main),row('Main Treasure','main',q.main,[['','Best'],keep],uts.map(x=>opt(x,q.main)).join(''))+(q.main==='keep'?'':uts.map((x,i)=>row(esc(x.n)+' Stars','ts:'+i,q.ts[i],[...same,...stars])).join('')+row('Option amounts','tr',q.tr,[...same,...rolls]))):'')
     +box('art','Artifact',now(q.art),row('Item','art',q.art,[['','Best'],keep],arts.map(x=>opt(x,q.art)).join(''))+(q.art==='keep'?'':row('Stars','ars',q.ars,[...same,...stars])))
     +box('rn','Normal Runes',{'':'Best',keep:'Keep equipped',v:'Velkazar',6:'Legendary',5:'Ancient',4:'Heroic',3:'Rare',2:'Uncommon',1:'Common'}[q.rn],row('Runes','rn',q.rn,[['','Best'],keep,[6,'Legendary'],[5,'Ancient'],[4,'Heroic'],[3,'Rare'],[2,'Uncommon'],[1,'Common'],['v','Velkazar (Not obtainable)']]))
@@ -881,7 +883,7 @@ function rankHero(g,r,a,src){
   const h={...newHero(g.name),code:g.code,type:g.atk==='p'?'Physical':'Magic',manual:0,star:r.star,tr:r.star<5?0:r.tr,enemy:a.enemy};for(const k of ['classLv','guildLv','atkBuff','dmgBonus','skillBonus'])h[k]=a[k];
   h.level=Math.min(r.level,X.cap(h));h.skills=fromGame(g,h.level).map((s,i)=>({...s,up:Math.min(r.up,g.sk[i].up?.length||0)}));h.runes=r.rune?structuredClone(a.runes):[];
   const t={};for(const [s] of X.SLOTS){const i=src[s];if(!i||(s===5?!r.art:s===1?i.d>90000:s>6))continue;t[s]=structuredClone(i)}port(h,g,{g:t});
-  const own=(s,d)=>pool(g,s).filter(x=>x.d===d&&x.lv<=h.level),w=r.uw&&own(1,90001)[0];if(w)wear(h.gear[1]={star:r.uws,o:[],e:src[1]?.e&&[...src[1].e]},w);
+  const own=(s,d)=>pool(g,s).filter(x=>x.d===d&&x.lv<=h.level),w=r.uw&&own(1,90001)[0];if(w)wear(h.gear[1]={star:r.uws,o:[]},w);
   if(w&&r.soul)h.soul={on:1,a:r.a,lv:r.lv};
   const uts=r.ut?own(7,90004).filter(x=>!noGet(x.k)).slice(0,4):[],lines=[7,8,9,10].map(s=>src[s]?.d===90004?src[s].o||[]:[]);uts.forEach((x,i)=>{wear(h.gear[7+i]={star:r.uts,o:structuredClone(lines[i])},x);refit(h.gear[7+i],7+i)});
   for(const i of Object.values(h.gear)){if(!r.opt)i.o=[];if(!r.en||!i.e)delete i.e}
