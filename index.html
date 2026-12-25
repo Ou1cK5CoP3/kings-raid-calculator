@@ -80,7 +80,7 @@ a.n{padding:calc(8*var(--u)) calc(14*var(--u));color:var(--gold);font-size:calc(
 .moves button[aria-pressed=true]{background-image:url(art/u_profon.webp)}
 .sl{display:block;width:calc(105*var(--u));height:calc(105*var(--u));padding:calc(8*var(--u));background:url(art/u_slot.webp) center/100% 100%}
 .sl u,.ro u{display:block;width:100%;height:100%;background:url(art/_skills.webp) no-repeat;background-size:2000% 2100%}
-.secs{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(25*var(--u));white-space:nowrap}.secs input{width:calc(110*var(--u));text-align:center}#bsL .sl img{display:block;width:70%;margin:15% auto}#bsL small{color:#b9bcc8}#bsL [data-na]{cursor:default}
+.secs{display:flex;align-items:center;gap:calc(10*var(--u));font-size:calc(25*var(--u));white-space:nowrap}.secs input{width:calc(110*var(--u));text-align:center}#bsL .sl img{display:block;width:70%;margin:15% auto}#bsL small{color:#b9bcc8}#bsL [data-na],#bsL [data-uw]{cursor:default}#bsL .tile{width:100%;height:100%}#bsL .tile b{font-size:calc(20*var(--u))}
 .sl u.none{background:url(art/_star.webp) center/70% no-repeat}
 .load{top:46%;color:var(--gold)}
 .side{position:absolute;z-index:2;right:calc(24*var(--u));top:calc(118*var(--u));bottom:calc(18*var(--u));width:calc(760*var(--u));display:flex;flex-direction:column}
@@ -361,7 +361,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <div class="two"><div class="frame"><div class="bar1"><h2>Skills</h2><label class="secs">Battle time <input type="number" inputmode="numeric" id="secs" min="1" max="300"> sec</label></div><div class="scroll" id="bsL"></div></div>
 <div class="frame"><div class="bar1"><h2 id="dmgN"></h2></div>
 <div class="scroll" id="bpane">
-<details class="bgs" data-n="fDmg"><summary><span>Damage</span><em></em></summary><div id="dmgT"></div><div id="fUse"></div><div class="box soft" id="foot"><p>From the game's files, not yet checked against a real fight. Passive buffs, and gear effects that are timed, stack or need a trigger, are not counted. The battle starts with no Mana and skills take turns as Cooldown and Mana allow. Normal attacks fill the gaps on one target.</p></div></details>
+<details class="bgs" data-n="fDmg"><summary><span>Damage</span><em></em></summary><div id="dmgT"></div><div id="fUse"></div><div class="box soft" id="foot"><p>From the game's files, not yet checked against a real fight. Unique Weapon effects that are timed, stack or need a trigger count in the battle only. The same effects on treasures, and passive skill buffs, are not counted. The battle starts with no Mana and skills take turns as Cooldown and Mana allow. Normal attacks fill the gaps on one target.</p></div></details>
 <details class="bgs" data-n="fEnemy"><summary><span>Enemy</span><em></em></summary><div id="fEnemy"></div></details>
 <details class="bgs" data-n="fBuff"><summary><span>Buff</span><em></em></summary><div id="fBuff"></div></details>
 </div></div>
@@ -431,7 +431,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=31" id="ver"></script>
+<script src="stats.js?v=32" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><div id="opL"></div></dialog>
@@ -444,13 +444,14 @@ const AWK=[1,2,3.5,5.5,8],T=Math.trunc,$=i=>document.getElementById(i);
 // Soft caps and step order mirror the game's integer math, where 1000 = 100%.
 const soft=x=>x<=450?x:x<=1000?T(x*409/1000)+266:900-T(9e8/(2*x*x+1000*x+1e6));
 const shred=s=>s>=-500?s:-1000+T(1e9/(2*s*s-1000*s+1e6));
+const softSpd=x=>x<=1600?Math.max(x,250):x<=2500?T(x/2)+800:2500-T(2.5e9/(x*x-733*x+1e6));
 const softBlock=x=>x<=225?x:x<=450?T(x*204/1000)+179:450-T(4.5e8/(3*x*x+2000*x+1e6));
 const softCrit=x=>x<=1000?x:x<=1500?T(x/2)+500:1500-T(1.5e9/(x*x+1833*x+1e6));
 const softResist=x=>x<=750?x:x<=1000?T(x/2)+375:1000-T(1e9/(3*x*x+4000*x+1e6));
 // Class and guild attack buffs by level, from the game's skill data.
 const CLASS=[0,8,16,28,40,52,64,80,96,112,128,144,160,...Array.from({length:18},(_,i)=>180+20*i)],LVS=(n,f)=>Array.from({length:n+1},(_,i)=>[i,i?`Lv. ${i}, +${f(i)/10}%`:'None']);
 // Damage flags from the game: 4 always crits, 8 never crits, 256 ignores defense, 16384 ignores block, 32768 ignores toughness.
-const flags=(h,s)=>s.na?0:gsk(h,s)?.dmg.find(d=>d.base===s.base&&d.atk===s.atk)?.f||0;
+const flags=(h,s)=>s.na?s.f||0:gsk(h,s)?.dmg.find(d=>d.base===s.base&&d.atk===s.atk)?.f||0;
 const raw=(h,s,d)=>T(d.base)+T(T(d.base*300*(s.level-1)/1000)*AWK[h.star-1])+T(T(h.atk*Math.max(0,1000+Math.round(h.atkBuff*10))/1000)*Math.round(d.atk*10)/1000);
 function calc(h,s,e,crit){
   const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),out=[],f=flags(h,s);
@@ -537,29 +538,50 @@ function hits(h,s,e){
   return l}
 const total=(h,s,e)=>{const l=hits(h,s,e).filter(r=>r.on);return {v:l.reduce((a,r)=>a+r.sum,0),more:l.some(r=>r.q),any:l.length>0}};
 // One fight: skills take turns as cooldown and mana allow, normal attacks fill the gaps. Times are in ms, records in heroes.json.
-function fight(h0,e,sec){
-  const g=game(h0),o=g&&GD&&!h0.manual?X.sheet(GD,h0,g).out:{},f=g&&GD?GD.fix[GD.base[g.code][5]]:{},DT=10,end=sec*1e3,asp=(o.aspd||1000)/1000,gain=(f[65]||0)*(1+(o.mpa||0)/1000),regen=(f[68]||0)*(1+(o.mpt||0)/1000);
-  const hit=(h,s,b,a)=>avg(h,{...s,base:b,atk:a},e),nh={...live(h0,{},e),skillBonus:0},na=(g?.na||[]).map(([d,act,l])=>({d,act,l:l.map(([t,a])=>[t,hit(nh,{...newSkill(''),pen:0,na:1},0,a)])}));
-  const L=h0.skills.map((s,i)=>{const x=gsk(h0,s),h=live(h0,s,e),v=total(h,s,e);return {i,v:v.v,more:v.more,n:0,sum:0,cd:(x?.init||0)*1e3,last:-1e9+i,left:x?.uses||1,x,s,ok:!x?.passive&&(s.cd>0||!!x?.seal),cost:(x?.mana||0)*1e3,t:x?.t||[0,0,0],again:x?.uses?hits(h,s,e).filter(r=>r.k==='if').reduce((a,r)=>a+r.sum,0):0,fu:x?.fu&&{...x.fu,v:x.fu.d.reduce((a,[b,p,n,boss])=>a+(boss&&!e.boss?0:n*hit(boost(h,x,{},e),s,b,p)),0),n:0}}});
-  const N={n:0,sum:0};let mp=0,cur=null,step=0,fu=null;
-  const start=(k,t,v,n)=>{cur={k,el:0,t,v,n,done:false,cool:false}};
-  for(let t=0;t<end;t+=DT){
+// Unique weapon rules come from items.json; chances build up instead of rolling, so the same setup always gives the same result.
+function fight(h0,e0,sec){
+  const g=auto(h0)?game(h0):null,na=game(h0)?.na||[],o=g?X.sheet(GD,h0,g).out:{},pk=g?X.perks(GD,h0,0):{},f=g?GD.fix[GD.base[g.code][5]]:game(h0)&&GD?GD.fix[GD.base[game(h0).code][5]]:{},DT=10,end=sec*1e3;
+  const more=(k,v)=>(1+(o[k]||0)/1000)*(1+((pk[k]||0)+v)/1000),wi=g&&h0.gear?.[1],RS=((wi&&GD.fx[wi.k]?.[wi.star||0]?.[2])||[]).map(r=>({r,acc:.5,cnt:0,gap:0,st:0,till:0}));
+  let now=0,M={},E=e0,V={},asp=1,regen=0,mp=0,cur=null,step=0,fu=null;const memo=new Map(),m=k=>M[k]||0;
+  const sync=()=>{M={};for(const b of RS)if(b.st)for(const k in b.r.up)M[k]=m(k)+b.r.up[k]*b.st*(b.r.x2&&b.st>=b.r.m?2:1);
+    const q=JSON.stringify(M);if(!memo.has(q))memo.set(q,{});V=memo.get(q);E={...e0,taken:e0.taken+(m('taken')+(e0.boss?m('btaken'):0))/10,defDown:e0.defDown+m('defDown')/10};
+    asp=softSpd((o.aspd||1000)*(1+((pk.aspd||0)+m('aspd'))/1000))/1000;regen=(f[68]||0)*more('mpt',m('mpt'))};
+  const buff=h=>({...h,atkBuff:h.atkBuff+m('atkP')/10,critRate:h.critRate+m('crit')/10,critDmg:h.critDmg+m('critd')/10,pen:h.pen+m('pen'),dmgBonus:h.dmgBonus+(m('all')+(e0.hero?0:m('dmg'))+(e0.boss?m('boss'):0))/10});
+  const hit=(h,s,b,a)=>avg(h,{...s,base:b,atk:a},E),nh={...live(h0,{},e0),skillBonus:0},plain={...newSkill(''),na:1},gain=(f[65]||0)*(1+(o.mpa||0)/1000)*(1+(pk.mpa||0)/1000);
+  const L=h0.skills.map((s,i)=>{const x=gsk(h0,s),h=live(h0,s,e0),l=hits(h,s,e0).filter(r=>r.on),t=x?.t||[0,0,0];return {i,si:num(h0,s),h,s,x,more:l.some(r=>r.q),hn:l.reduce((a,r)=>a+r.n,0),at:x?.h||[t[0]],n:0,sum:0,cut:0,bank:0,cd:(x?.init||0)*1e3,last:-1e9+i,left:x?.uses||1,ok:!x?.passive&&(s.cd>0||!!x?.seal),cost:(x?.mana||0)*1e3,t}});
+  const val=(k,mode)=>V[k.i+mode]??=mode==='f'?k.x.fu.d.reduce((a,[b,p,n,boss])=>a+(boss&&!e0.boss?0:n*hit(boost(buff(k.h),k.x,{},E),k.s,b,p)),0):total(buff(k.h),k.s,E).v+(mode==='a'?hits(buff(k.h),k.s,E).filter(r=>r.k==='if').reduce((a,r)=>a+r.sum,0):0);
+  const N={n:0,sum:0},W=RS.some(b=>b.r.hit)?{n:0,sum:0}:null,full=k=>Math.max(0,k.s.cd*1e3-k.cut),cool=k=>k.cd>0&&k.cd<Infinity;
+  const run=(b,k)=>{const r=b.r;
+    if(r.hit){W.n++;W.sum+=V['w'+RS.indexOf(b)]??=hit(buff(nh),{...plain,pen:r.pn&&!e0.hero?r.pn:0,f:r.f||0},0,(e0.boss&&r.hb||r.hit)/10)}
+    if(r.mp)mp+=r.mp;if(r.bank&&k)k.bank=r.bank;
+    for(const k of L){if(r.cut)k.cut=r.cut;if(cool(k)){if(r.cd)k.cd-=r.cd;if(r.cdr)k.cd-=full(k)*r.cdr/1000}}
+    if(r.up){b.till=r.d?now+r.d:Infinity;const n=Math.min(r.m||1,b.st+1);if(n!==b.st){b.st=n;sync()}}};
+  const fire=(t,k,w=1)=>{for(const b of RS){const r=b.r;if(r.t!==t||r.s&&!r.s.includes(k?k.si:-1)||b.gap>now||r.need&&RS[r.need[0]].st<r.need[1]||r.hold&&b.st)continue;
+    b.acc+=w*(r.p??1000)/1000;if(b.acc<1)continue;b.acc--;if(r.n&&++b.cnt<r.n)continue;b.cnt=0;if(r.g)b.gap=now+r.g;run(b,k)}};
+  const land=k=>{fire('hit',k);if(!k)fire('atk');if(RS.some(b=>b.r.t==='crit'))fire('crit',k,V.c??=chance(buff(k?k.h:nh),E))};
+  const start=(k,t,mode)=>{const n=mode==='f'?k.x.fu.d.reduce((a,d)=>a+(d[3]&&!e0.boss?0:d[2]),0):k.hn,at=mode==='f'?[t[0]]:k.at;cur={k,el:0,t,mode,n,at,j:0,done:false,cool:false};fire('use',k)};
+  sync();for(const b of RS)if(b.r.t==='start')run(b);
+  for(;now<end;now+=DT){
+    for(const b of RS){const r=b.r;if(b.st&&b.till<=now){b.st=0;sync()}if(r.t==='tick'&&now&&now%r.ms===0)run(b);
+      if(r.t==='cool'){const n=L.filter(k=>k.ok&&cool(k)).length;b.till=Infinity;if(n!==b.st){b.st=n;sync()}}}
     if(cur){cur.el+=DT*asp;
-      if(cur.k===N){const a=na[step];while(cur.j<a.l.length&&a.l[cur.j][0]<=cur.el)N.sum+=a.l[cur.j++][1];if(!cur.done&&cur.el>=a.act){cur.done=true;N.n++;mp+=gain}
-        if(cur.el>=a.d){cur=null;step=(step+1)%na.length}}
-      else{const k=cur.k;if(!cur.done&&cur.el>=cur.t[0]){cur.done=true;k.n++;k.sum+=cur.v}
-        if(!cur.cool&&cur.el>=cur.t[1]){cur.cool=true;if(!cur.n&&--k.left<1){k.cd=k.x?.seal?Infinity:k.s.cd*1e3;k.left=k.x?.uses||1}}
-        if(cur.done&&cur.cool&&cur.el>=(cur.t[2]??cur.t[1])){cur=null;const l=L.filter(k=>k.x?.seal);if(l.length&&l.every(k=>k.cd===Infinity)){for(const k of l)k.cd=0;cur={k:0,el:0,t:[0,0,l[0].x.seal],done:true,cool:true}}}}}
+      if(cur.k===N){const a=na[step];while(cur.j<a[2].length&&a[2][cur.j][0]<=cur.el){const p=a[2][cur.j++][1];N.sum+=(V['n'+p]??=hit(buff(nh),plain,0,p))*(1+m('na')/1000);land()}
+        if(!cur.done&&cur.el>=a[1]){cur.done=true;N.n++;mp+=gain}
+        if(cur.el>=a[0]){cur=null;step=(step+1)%na.length}}
+      else{const c=cur,k=c.k,out=c.el>=(c.t[2]??c.t[1])&&c.el>=c.t[1]&&c.el>=c.t[0];if(k&&!c.done&&c.el>=c.t[0]){c.done=true;k.n++}
+        while(k&&c.j<c.n&&(out||c.at[Math.floor(c.j*c.at.length/c.n)]<=c.el)){c.j++;k.sum+=val(k,c.mode)/c.n;land(k)}
+        if(!c.cool&&c.el>=c.t[1]){c.cool=true;if(c.mode!=='f'&&--k.left<1){k.cd=k.x?.seal?Infinity:Math.max(0,full(k)-k.bank);k.bank=0;k.left=k.x?.uses||1}fire('end',k)}
+        if(out){cur=null;const l=L.filter(k=>k.x?.seal);if(l.length&&l.every(k=>k.cd===Infinity)){for(const k of l)k.cd=0;cur={k:0,el:0,t:[0,0,l[0].x.seal],done:true,cool:true}}}}}
     for(const k of L)if(k.cd>0)k.cd-=DT;mp=Math.min(6000,mp+regen*DT/1000);
     if(!cur||cur.k===N){
-      if(fu&&t>fu.by)fu=null;
-      if(fu){if(mp>=fu.k.fu.mp*1e3){const k=fu.k;mp-=k.fu.mp*1e3;fu=null;step=0;start(k,k.fu.t,k.fu.v,1);continue}}
+      if(fu&&now>fu.by)fu=null;
+      if(fu){if(mp>=fu.k.x.fu.mp*1e3){const k=fu.k;mp-=k.x.fu.mp*1e3;fu=null;step=0;start(k,k.x.fu.t,'f');continue}}
       const k=L.filter(k=>k.ok&&k.cd<=0).sort((a,b)=>a.last-b.last)[0];
-      if(k&&mp>=k.cost){mp-=k.cost;const v=k.v+(k.x?.uses&&t-k.last<=7e3?k.again:0);k.last=t;step=0;start(k,k.t,v);
-        if(k.fu)fu={k,by:t+k.fu.w*1e3};if(k.x?.rs){const r=L[k.x.rs[0]];r.cd=0;r.left=k.x.rs[1]}}
-      else if(!cur&&na.length){start(N);cur.j=0}}
+      if(k&&mp>=k.cost){mp-=k.cost;const mode=k.x?.uses&&now-k.last<=7e3?'a':'';k.last=now;step=0;start(k,k.t,mode);
+        if(k.x?.fu)fu={k,by:now+k.x.fu.w*1e3};if(k.x?.rs){const r=L[k.x.rs[0]];r.cd=0;r.left=k.x.rs[1]}}
+      else if(!cur&&na.length)cur={k:N,el:0,j:0,done:false}}
   }
-  const v=N.sum+L.reduce((a,k)=>a+k.sum,0);return {v,dps:v/sec,N,L,more:L.some(k=>k.more&&k.n)}}
+  const v=N.sum+(W?.sum||0)+L.reduce((a,k)=>a+k.sum,0);return {v,dps:v/sec,N,W,L,more:L.some(k=>k.more&&k.n)}}
 const fromGame=(g,level=100)=>g.sk.map(s=>({...newSkill(s.name),sid:s.id,base:parts(s)[0]?.base||0,atk:parts(s)[0]?.atk||0,level,hits:parts(s)[0]?.n||1,hn:1,hl:1,cd:s.cd||0}));
 const go=p=>{if(location.hash===p)route();else location.hash=p};
 // One save runs at a time; anything changed meanwhile goes in the next pass.
@@ -747,8 +769,8 @@ const worth=(h,r=live(h,{up:0},h.enemy))=>{const me=ME.replace('NAME',(game(h)?.
   re=new RegExp(`([\\d.]+)% of ${me}${ATK}|\\b(?:increas(?:es?|ing) (?:(?:ATK Spd|Attack Speed) by [\\d.]+% and )?${me}${ATK}${BOTH}|(?<!['’]s? |their |on )${me}${ATK}(?: is(?: additionally)? increased| increases)) by (?:an additional )?([\\d.]+)%`,'gi');
   return t=>t.replace(re,(m,a,b)=>`${m} <span class="av">(${fmt(a?tot*a/100:r.atk*b/100)})</span>`)};
 const DEALT={all:'DMG dealt',dmg:'DMG to non-heroes',vsHero:'DMG to heroes',boss:'DMG to bosses'};
-function effect(s,i){const [t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],nu=[...new Set((e?.n||[]).map(([v,n])=>`S${n} ${v>0?'+':'−'}${Math.abs(v)/10}%`))],l=Object.entries(e||{}).filter(([k])=>k!=='n').flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
-  return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length?'.':''):'Not counted in the damage.'}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
+function effect(s,i){const bt=s===1&&GD.fx[i.k]?.[i.star||0]?.[2]&&GD.fx[i.k][i.star||0],[t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],nu=[...new Set((e?.n||[]).map(([v,n])=>`S${n} ${v>0?'+':'−'}${Math.abs(v)/10}%`))],l=Object.entries(e||{}).filter(([k])=>k!=='n').flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
+  return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length||bt?'.':''):bt?'':'Not counted in the damage.'}${bt?` ${bt[3]?'Partly counted':'Counted'} in Battle.`:''}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
 let back;
 function openPW(w,n){back=document.activeElement;PW={w,n};$('pwL').innerHTML=$('pwR').innerHTML='';$('pw').scrollTop=0;pop2();$('pwX').focus()}
 const shutPW=()=>{const q=PW.w==='rune'?'#henge':`#gear [data-slot="${PW.n}"]`;PW=null;pop2();(back?.isConnected?back:document.querySelector(q))?.focus()};
@@ -986,7 +1008,7 @@ function show(){
   const M=H().skills.map(x=>[x,total(live(H(),x,e),x,e)]),lab=t=>t.any?fmt(t.v)+(t.more?'+':''):'No damage';
   [...$('skills').children].forEach((b,i)=>{const t=M[i]?.[1],d=b.querySelector('.dm');if(t&&d)d.textContent=t.any?'DMG '+lab(t):''});
   const me=M[S.sk][1];
-  if(where==='bat'){const F=fight(H(),e,H().time),q=F.more?'+':'',n=$('secs'),R=[...F.L.map(k=>[slot(k.s,k.i),k,`<i class="sl">${icon(H(),k.s)}</i>`,`data-i="${k.i}" aria-pressed="${k.i===S.sk}"`]),['Normal Attack',F.N,`<i class="sl"><img src="art/u_${game(H())?.atk==='m'?'mag':'phys'}.webp" alt=""></i>`,'data-na aria-disabled="true"']],top=Math.max(1,...R.map(x=>x[1].sum));if(document.activeElement!==n)n.value=H().time;
+  if(where==='bat'){const F=fight(H(),e,H().time),q=F.more?'+':'',n=$('secs'),R=[...F.L.map(k=>[slot(k.s,k.i),k,`<i class="sl">${icon(H(),k.s)}</i>`,`data-i="${k.i}" aria-pressed="${k.i===S.sk}"`]),['Normal Attack',F.N,`<i class="sl"><img src="art/u_${game(H())?.atk==='m'?'mag':'phys'}.webp" alt=""></i>`,'data-na aria-disabled="true"'],...(F.W?[['Unique Weapon',F.W,`<i class="sl">${tile(1,H().gear[1])}</i>`,'data-uw aria-disabled="true"']]:[])],top=Math.max(1,...R.map(x=>x[1].sum));if(document.activeElement!==n)n.value=H().time;
   $('meter').innerHTML=`${face(H())}<span><small>Dps</small> ${fmt(F.dps)}${q}</span><span class="gz">${fmt(F.v)}${q}</span>`;
   $('bsL').innerHTML=R.map(([l,k,ic,at])=>`<button ${at}>${ic}<b>${esc(l)}${k.x?.passive?'':` <small>×&nbsp;${k.n}</small>`}</b><span class="gz" style="--w:${k.sum/top*100}%">${(k.sum/(F.v||1)*100).toFixed(1)}%</span><em>${k.x?.passive?'Passive':fmt(k.sum)+(k.more&&k.n?'+':'')}</em></button>`).join('')}
   $('fEnemy-defDown-h').textContent='Total defense change is '+shred(Math.round(e.defBuff*10)-Math.round(e.defDown*10))/10+'%';
