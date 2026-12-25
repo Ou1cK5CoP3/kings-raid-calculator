@@ -412,7 +412,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=14" id="ver"></script>
+<script src="stats.js?v=15" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -676,8 +676,8 @@ const worth=(h,r=live(h,{up:0},h.enemy))=>{const me=ME.replace('NAME',(game(h)?.
   re=new RegExp(`([\\d.]+)% of ${me}${ATK}|\\b(?:increas(?:es?|ing) (?:(?:ATK Spd|Attack Speed) by [\\d.]+% and )?${me}${ATK}${BOTH}|(?<!['’]s? |their |on )${me}${ATK}(?: is(?: additionally)? increased| increases)) by (?:an additional )?([\\d.]+)%`,'gi');
   return t=>t.replace(re,(m,a,b)=>`${m} <span class="av">(${fmt(a?tot*a/100:r.atk*b/100)})</span>`)};
 const DEALT={all:'DMG dealt',dmg:'DMG to non-heroes',vsHero:'DMG to heroes',boss:'DMG to bosses'};
-function effect(s,i){const [t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],l=Object.entries(e||{}).flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
-  return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', '):'Not counted in the damage.'}</p>`}`}
+function effect(s,i){const [t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],nu=[...new Set((e?.n||[]).map(([v,n])=>`S${n} ${v>0?'+':'−'}${Math.abs(v)/10}%`))],l=Object.entries(e||{}).filter(([k])=>k!=='n').flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
+  return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length?'.':''):'Not counted in the damage.'}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
 let back;
 function openPW(w,n){back=document.activeElement;PW={w,n};$('pwL').innerHTML=$('pwR').innerHTML='';$('pw').scrollTop=0;pop2();$('pwX').focus()}
 const shutPW=()=>{const q=PW.w==='rune'?`#gear [data-rune="${PW.n}"]`:`#gear [data-slot="${PW.n}"]`;PW=null;pop2();(back?.isConnected?back:document.querySelector(q))?.focus()};
@@ -742,7 +742,7 @@ SETS.forEach(([bar],n)=>{$(bar).onclick=e=>e.target.dataset.t&&tab(e.target.data
 $(bar).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const l=[...$(bar).children],b=l[(l.indexOf(e.target)+d+l.length)%l.length];tab(b.dataset.t,n);b.focus()}});
 function tip(){
   const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s),wt=worth(H(),h),cx=T=>wt(T).split(/(<span.*?<\/span>)/).map((t,i)=>i%2?t:t.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>')).join('');
-  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d),b=r?0:plus(h,x,d);return `${b?` (<em>${b>0?'+':'−'}${Math.abs(b)/10}%</em> from upgrades) `:''}<strong>${!r?fmt(T(raw(h,s,d)*(1000+b)/1000)):r.c===1?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&`${d.base}*(0.7+(0.3*Skill Level <em>(${s.level})</em>*Awakening Coefficient <em>(${AWK[h.star-1]})</em>))`,d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
+  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d),b=r?0:plus(h,x,d);return `${b?` (<em>${b>0?'+':'−'}${Math.abs(b)/10}%</em> bonus) `:''}<strong>${!r?fmt(T(raw(h,s,d)*(1000+b)/1000)):r.c===1?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&`${d.base}*(0.7+(0.3*Skill Level <em>(${s.level})</em>*Awakening Coefficient <em>(${AWK[h.star-1]})</em>))`,d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
   const row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`,sl=$('skL');if(document.activeElement!==sl)sl.value=s.level;sl.max=H().level;
   $('skN').textContent=slot(s,S.sk);
   $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d).trimStart():'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]${h.star>1?'<br>The game counts levels from 1, so the result is slightly lower than this formula.':''}`:''}</p>`:''}`;
