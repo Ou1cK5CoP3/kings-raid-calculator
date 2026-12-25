@@ -412,7 +412,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=15" id="ver"></script>
+<script src="stats.js?v=16" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -745,7 +745,7 @@ function tip(){
   const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d),b=r?0:plus(h,x,d);return `${b?` (<em>${b>0?'+':'−'}${Math.abs(b)/10}%</em> bonus) `:''}<strong>${!r?fmt(T(raw(h,s,d)*(1000+b)/1000)):r.c===1?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&`${d.base}*(0.7+(0.3*Skill Level <em>(${s.level})</em>*Awakening Coefficient <em>(${AWK[h.star-1]})</em>))`,d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
   const row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`,sl=$('skL');if(document.activeElement!==sl)sl.value=s.level;sl.max=H().level;
   $('skN').textContent=slot(s,S.sk);
-  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d).trimStart():'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]${h.star>1?'<br>The game counts levels from 1, so the result is slightly lower than this formula.':''}`:''}</p>`:''}`;
+  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d).trimStart():'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.note?'<br>'+x.note.map(n=>`<br>(${esc(n)})`).join(''):''}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]${h.star>1?'<br>The game counts levels from 1, so the result is slightly lower than this formula.':''}`:''}</p>`:''}`;
   $('skR').parentElement.parentElement.hidden=!x?.up;
   $('ats').innerHTML=(x?.up||[]).map(([t],i)=>`<div class="at">${ro(H(),s,i)}<p class="desc"><span>${cx(esc(t))}</span></p><button class="b" data-up="${i+1}" aria-pressed="${i<s.up}"${i>s.up?' disabled':''}>${i<s.up?'Enhance complete':i>s.up?'Requirement missing':'Enhance'}</button></div>`).join('')}
 $('ats').onclick=ev=>{const n=+ev.target.dataset.up;if(!n)return;const s=K();s.up=s.up>=n?n-1:n;redo(`[data-up="${n}"]`)};
