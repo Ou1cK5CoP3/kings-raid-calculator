@@ -28,11 +28,11 @@ const range=(r,star)=>r.length>2?r.slice(star*2,star*2+2):r;
 function main(D,s,cls,g,level){
   if(s===5||s>7&&s<11)return 0;const b=D.base1?.[g.k]?.base??at(D,s,cls,g);if(b==null)return 0;
   const u=D.up[g.d][g.star];return T(b*(g.d>90000?u[level-1]:u[{atk:0,hp:1}[stat(s,g.sub)]??2])/1000)}
-// Soul Weapon ATK and Max HP: the roll runs from 30% to 70%, plus up to 20% on top. A typed value is kept as its share of 100%.
+// Soul Weapon ATK and Max HP share one roll of 100%: r goes to ATK (30% to 70%), the rest to HP, and each adds its 20% bonus.
 function soul(D,h,g){
   const W=D.soul,s=h.soul||{};if(!W?.h[g.code]||!s.on||D.base1?.[h.gear?.[1]?.k]?.d!==90001)return null;
-  const one=(p,q)=>{const m=p*(1000+W.rate[s.lv])*(1000+W.up[s.a])/1e9,at=(r,b)=>{const v=T(r*m);return v+T(v*b/1000)},max=at(700,200);return {m,min:at(300,0),max,v:q==null?max:T(q*m+1e-6)}};
-  return {atk:one(W.atk[g.cls],s.qa),hp:one(W.hp,s.qh)}}
+  const one=(p,hp)=>{const m=p*(1000+W.rate[s.lv])*(1000+W.up[s.a])/1e9,at=(r,b)=>{const v=T(r*m);return v+T(v*b/1000)},x=s.r??700;return {m,min:at(300,0),max:at(700,200),v:at(hp?1000-x:x,200)}};
+  return {atk:one(W.atk[g.cls]),hp:one(W.hp,1)}}
 function sheet(D,h,g){
   const B=D.base[g.code],lv=h.level-1,base={},pct={},flat={},gear={};
   const add=(o,k,v)=>{if(v)o[k]=(o[k]||0)+v},put=(k,v)=>k.endsWith('P')?add(pct,k,v):add(flat,k,v),grow=(b,f)=>T(T(b*D.F[f][lv]/1e6)*STAR[h.star-1]/1000);

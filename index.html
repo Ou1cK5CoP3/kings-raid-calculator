@@ -129,6 +129,11 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .tile b{position:absolute;z-index:1;left:0;top:0;min-width:calc(34*var(--u));padding:0 calc(5*var(--u));background:url(art/u_tier.webp) center/100% 100%;color:#fff;font-style:normal;font-weight:400;text-shadow:1px 0 #2a1a08,-1px 0 #2a1a08,0 1px #2a1a08,0 -1px #2a1a08,1px 1px #2a1a08,-1px -1px #2a1a08,1px -1px #2a1a08,-1px 1px #2a1a08;font-size:calc(19*var(--u));line-height:calc(29*var(--u));text-align:center}
 .tile s{position:absolute;z-index:1;left:0;right:0;bottom:calc(2*var(--u));height:calc(26*var(--u));background:center/contain no-repeat}
 .worn{position:absolute;z-index:1;bottom:calc(19*var(--u));display:grid;gap:calc(12*var(--u))}.worn.l{left:calc(258*var(--u))}.worn.r{right:calc(792*var(--u))}.worn.r button:first-child{margin-bottom:calc(16*var(--u))}
+.tile.sw{container-type:inline-size}.tile.sw::after{background:var(--f) center/100% 100%}.tile u{position:absolute;z-index:1;left:63%;top:-2.1%;width:37.1%;height:41%;display:grid;place-items:center;background:center/100% 100%;color:#fff;font-size:16px;font-size:17cqw;line-height:1;text-decoration:none;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000}
+#addH{display:none}#calc.empty>*{display:none!important}#calc.empty>#addH{display:block!important;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(340*var(--u));height:calc(90*var(--u));font-size:calc(34*var(--u))}
+.eq{position:relative;display:grid}.pk2 .eq [data-put]{align-items:start;min-height:calc(188*var(--u))}.pk2 .eq [data-off]{position:absolute;left:calc(12*var(--u));bottom:calc(12*var(--u));display:block;width:calc(104*var(--u));min-height:calc(48*var(--u));padding:0;border:solid transparent;border-width:0 calc(8*var(--u));border-image:url(art/u_btn.webp) 20 fill/round(16*var(--u),1px);background:none;text-align:center;font-size:calc(21*var(--u))}
+.ph{display:grid;grid-template-columns:calc(92*var(--u)) minmax(0,1fr);gap:calc(16*var(--u));align-items:start;padding:calc(10*var(--u)) 0;border-top:1px solid #6b5a3e55}.ph .b{min-height:calc(48*var(--u));padding:0}.ph .b[aria-pressed=true]{border-image-source:url(art/u_btnon.webp)}.ph .b:disabled{opacity:.55}
+.rt{margin-top:calc(8*var(--u))}.rt p{display:flex;justify-content:space-between}.rt p+p{font-size:calc(30*var(--u))}.rt input[type=range]{appearance:none;height:calc(48*var(--u));padding:0;border:0;background:none;cursor:pointer}.rt input::-webkit-slider-runnable-track{height:calc(16*var(--u));border:1px solid #6b5a3e;border-radius:calc(8*var(--u));background:linear-gradient(90deg,#d8553c var(--p),#58a94c var(--p))}.rt input::-moz-range-track{height:calc(16*var(--u));border-radius:calc(8*var(--u));background:linear-gradient(90deg,#d8553c var(--p),#58a94c var(--p))}.rt input::-webkit-slider-thumb{appearance:none;width:calc(30*var(--u));height:calc(30*var(--u));margin-top:calc(-8*var(--u));border:2px solid #3a2c18;border-radius:50%;background:#ffe2a6}.rt input::-moz-range-thumb{width:calc(28*var(--u));height:calc(28*var(--u));border:2px solid #3a2c18;border-radius:50%;background:#ffe2a6}
 .worn .tile{width:calc(128*var(--u));height:calc(128*var(--u))}
 .item{display:grid;grid-template-columns:calc(140*var(--u)) minmax(0,1fr);gap:0 calc(22*var(--u));align-items:center;margin:calc(12*var(--u)) 0}
 .item .tile{width:calc(140*var(--u));height:calc(140*var(--u))}.item p{font-size:calc(27*var(--u))}.item p+p{font-size:calc(58*var(--u));line-height:1.1;font-variant-numeric:tabular-nums}
@@ -290,7 +295,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 .lv button{width:44px;height:44px}.lv input:not([type=checkbox]){font-size:24px;height:30px}.moves{top:108px}#henge{width:62px;height:62px;right:10px;top:104px;bottom:auto}.worn{top:254px;bottom:auto;gap:10px}.worn.r{top:176px}.worn.r button:first-child{margin-bottom:10px}.trs i{width:44px;height:44px}.tks button{font-size:16px}.tks img.tk{width:44px}.worn.l{left:12px}.worn.r{right:12px}.worn .tile{width:58px;height:58px}.win{overflow:auto;padding:0 8px 12px}.win>header{position:sticky;top:0;z-index:3;height:54px;margin:0 -8px 8px}.two{display:block;flex:none}.two>.frame{margin-bottom:8px}.cmr .card{width:84px}.cmr p{font-size:13px}.cms{font-size:15px;grid-template-columns:36px minmax(0,1fr) auto}.cms .sl{width:36px;height:36px}.cmg.cmg{grid-template-columns:repeat(5,minmax(0,1fr))}.dt,#ptip{font-size:14px}.dt p,.note{font-size:14px}.dt div{min-height:36px;gap:0 6px;padding:3px 8px}.mana{height:24px;width:calc(var(--m)*23px);background-size:23px 24px}#bsL button{grid-template-columns:54px minmax(0,1fr) auto}#bsL .sl{width:54px;height:54px}#bsL b,#bsL em{font-size:16px}#bsL .gz{font-size:14px;height:22px;line-height:20px}.bsr{display:block}.at{grid-template-columns:58px minmax(0,1fr) 84px;gap:8px}.at .ro{width:58px;height:58px}.sh>div{grid-template-columns:104px minmax(0,1fr)}.sh dt,.sh dd{padding:3px 8px}.pk2,.rg{gap:8px}.pk2{grid-template-columns:1fr}.pk2 .tile{width:56px;height:56px}.pk2 button{font-size:15px}.pk2 small{font-size:14px}.rg{grid-template-columns:repeat(4,minmax(0,1fr))}.rg .tile{width:58px;height:58px}.rg button{font-size:12.5px}.bar1 select{max-width:150px}.pw .two>.frame>.scroll{overflow:visible}.set{font-size:15px}.card img{left:8px;top:8px;width:18px}.card img+img{left:9px;top:27px;width:16px}.card em{font-size:12px;right:10px;top:9px}.card span{font-size:12px;inset:auto 7px 6px}
 .pills button{font-size:15px;border-width:0 3px;padding:0}.line{grid-template-columns:minmax(0,1fr) 84px 76px}.line small,.f small{font-size:12.5px}.y{font-size:16px}.sh>div{font-size:16px}
 .side{position:static;width:auto;padding:0 8px 12px}.pills{order:-1;margin:0;position:sticky;top:0;z-index:4;background:#1f2430}.side .frame{overflow:visible}.side .scroll{overflow:visible}
-.f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
+#calc.empty{min-height:calc(100dvh - 72px);background:url(art/u_room.webp?2) center bottom/auto 100%}#calc.empty::before{inset:0;height:auto}.f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
 .tap{justify-content:start}.find,.grid{padding-inline:10px}#fx>.scroll:not(.tap),#mis>.scroll{padding-inline:8px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.hc span{font-size:14px}.hc small{font-size:12px}
 .e{grid-template-columns:46px minmax(0,1fr)}.e p,.e details{grid-column:2}.eh{display:none}.scroll{overflow:visible}
 .tap.scroll{overflow-x:auto}
@@ -306,6 +311,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </div></header>
 <main>
 <div id="calc">
+<button class="blue" id="addH">Add New Hero</button>
 <div class="stage" id="stage">
 <img id="art" alt=""><canvas id="view" tabindex="0" aria-label="3D hero model. Drag or use the arrow keys to turn it, tap or press Enter to see its moves." hidden></canvas>
 <div class="lv"><button id="lvUp" aria-label="Change level"></button><div><div>Lv <input type="number" inputmode="numeric" id="lvN" data-b="fHero" data-k="level" min="1" aria-label="Hero level"> / Max <span id="lvM"></span></div><span class="xp" id="lvB"></span></div></div>
@@ -421,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=22" id="ver"></script>
+<script src="stats.js?v=23" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -474,6 +480,7 @@ function sample(){const h=newHero('Lorraine');h.sample=true;h.code='Lorraine';h.
  const o=[[45,113],[45,113],[67,90],[64,180]];for(const [s,sub] of [[1],[2],[3,11],[4],[6]])h.gear[s]={t:8,d:6001,star:5,...(sub&&{sub}),o:o.map(x=>[...x])};
  h.enemy.defDown=14;h.enemy.taken=25;return h}
 let GD=null,IT={},RN=null,PW=null;
+const oneRoll=z=>{if(z.qa==null&&z.qh==null)return;z.r=Math.round(z.qa!=null?Math.min(700,Math.max(300,z.qa/1.2*1000)):1000-Math.min(700,Math.max(300,z.qh/1.2*1000)))};
 const X=globalThis.Stats,auto=h=>!!(GD&&game(h)&&!h.manual);
 // Older saves typed the Soul Weapon's ATK and HP. Finds the lowest phase and level that allows them and keeps the numbers.
 function oldSoul(h,g){const z=h.soul,W=GD.soul;if(z.on!=null||!(z.atk||z.hp)||!W?.h[g.code]||IT[h.gear?.[1]?.k]?.d!==90001)return;let t,o;
@@ -482,7 +489,7 @@ function oldSoul(h,g){const z=h.soul,W=GD.soul;if(z.on!=null||!(z.atk||z.hp)||!W
 // Keeps a hero inside the game's limits.
 function norm(h){for(const x of h.skills){const d=gsk(h,x)?.dmg.find(d=>d.base===x.base&&d.atk===x.atk);if(d&&!x.hn){x.hn=1;if(x.hits===1)x.hits=d.n||1}if(!x.hl&&gsk(h,x)){x.hl=1;if(x.level===1)x.level=h.level}}
   h.classLv??=0;h.guildLv??=0;h.enemy.critRes??=0;h.enemy.boss??=!h.enemy.hero;
-  h.soul??={};if(RN&&GD&&game(h))oldSoul(h,game(h));
+  h.soul??={};if(RN&&GD&&game(h))oldSoul(h,game(h));oneRoll(h.soul);delete h.soul.qa;delete h.soul.qh;
   if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills){s.level=Math.min(h.level,s.level);s.up??=0}
   const g=game(h);if(RN&&g)for(const [n,i] of Object.entries(h.gear||{}))adopt(g,+n,i);if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
     h.xp=Math.min(15,Math.ceil((h.xp||0)/5)*5);while(h.perks.length&&X.points(GD,h,g)>X.PTS[h.tr]+h.xp)h.perks.pop()}
@@ -604,7 +611,9 @@ function build(){
     if(a==='pick')return row(' t',`<select ${at}>${z.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`);
     if(a==='check')return row('',`<input type="checkbox" ${at}>`);
     return row('',`<input type="number" inputmode="decimal" ${at} min="${a}" max="${z}" step="any">`)}).join('')+'</section>'}}
-function fill(){
+// The untouched placeholder left after the last hero is removed.
+const blankOnly=()=>{const h=H();return S.heroes.length===1&&!h.code&&h.name==='New hero'&&h.atk===50000&&h.skills.length===1};
+function fill(){$('calc').classList.toggle('empty',blankOnly());
   for(const b in F)for(const [k,,a] of F[b]){const v=obj(b)[k],e=$(b+'-'+k);if(!e)continue;if(a==='check')e.checked=v;else e.value=v}
   const h=H(),g=game(h),hide=(k,v,b='fHero')=>$(b+'-'+k+'-row').hidden=v,s=K(),x=gsk(h,s);
   hide('name',g&&g.name===h.name);$('fSkill').hidden=!!x;hide('hits',!!x,'fUse');hide('pen',!!x&&!s.pen&&!/penetrat/i.test(x.desc),'fUse');$('fUse').hidden=!!x&&$('fUse-pen-row').hidden;
@@ -641,17 +650,19 @@ const twin=(h,s,k)=>IT[k].d===90004&&[7,8,9,10].find(n=>n!==s&&h.gear[n]?.k===k)
 const GI={1:0,2:1,4:2,3:3,6:4,5:6,7:5,8:5,9:5,10:5,11:1,12:3,13:2,14:4},tone=d=>({5:6,6:4,7:5,9:7}[Math.floor(d/1000)]??Math.min(5,Math.floor(d/1000)-1));
 const runeText=e=>{const o={...e},t=[];for(const [p,m,l] of [['pdodge','mdodge','All Dodge'],['pblock','mblock','All Block'],['ptough','mtough','All Tough'],['pcres','mcres','All Crit Resist'],['pdefP','mdefP','All DEF']])if(o[p]&&o[p]===o[m]){t.push(l+' '+val(p,o[p]));delete o[p];delete o[m]}
   return [...Object.entries(o).map(([k,v])=>X.NAME[k]+' '+val(k,v)),...t].join(', ')};
-const tile=(n,i)=>`<i class="tile${i?'':' no'}" style="--i:${GI[n]};--g:${i?tone(i.d):0}${IT[i?.k]?.cell>=0?';'+art(IT[i.k].sh,IT[i.k].cell):''}">${i?(i.d<9000||i.d>90000?`<b>T${i.t}</b>`:'')+(i.star?`<s style="background-image:url(art/u_es${i.star}.webp)"></s>`:''):''}</i>`,iname=(l,i)=>i?(IT[i.k]?.n||grade(i)+' '+l)+(i.star?', '+i.star+' stars':''):l+', empty';
-function worn(){const h=H(),on=RN&&game(h);for(const [id,l] of [['wl',[1,2,4]],['wr',[7,5,3,6]]])$(id).innerHTML=on?l.map(n=>{const i=h.gear[n],t=iname(X.SLOTS.find(x=>x[0]===n)[1],i);return `<button data-w="${n}" title="${t}" aria-label="${t}">${tile(n,i)}</button>`}).join(''):'';
+const swOf=(h,i)=>h?.soul?.on&&IT[i?.k]?.d===90001?h.soul:null,tile=(n,i,z)=>`<i class="tile${i?'':' no'}${z?' sw':''}" style="${z?`--f:url(art/u_sf${z.a||0}.webp);`:''}--i:${GI[n]};--g:${i?tone(i.d):0}${IT[i?.k]?.cell>=0?';'+art(IT[i.k].sh,IT[i.k].cell):''}">${i?(i.d<9000||i.d>90000?`<b>T${i.t}</b>`:'')+(i.star?`<s style="background-image:url(art/u_es${i.star}.webp)"></s>`:''):''}${z?`<u style="background-image:url(art/u_sg${z.a||0}.webp)">${z.lv||''}</u>`:''}</i>`,iname=(l,i)=>i?(IT[i.k]?.n||grade(i)+' '+l)+(i.star?', '+i.star+' stars':''):l+', empty';
+function worn(){const h=H(),on=RN&&game(h);for(const [id,l] of [['wl',[1,2,4]],['wr',[7,5,3,6]]])$(id).innerHTML=on?l.map(n=>{const i=h.gear[n],t=iname(X.SLOTS.find(x=>x[0]===n)[1],i);return `<button data-w="${n}" title="${t}" aria-label="${t}">${tile(n,i,swOf(h,i))}</button>`}).join(''):'';
   $('henge').hidden=!on;$('henge').innerHTML=[0,1,2,3,4].map(n=>`<i${h.runes[n]!=null?' class="on"':''}></i>`).join('')}
 const need=t=>`<p class="box soft">${t}</p>`;
 const CHARGE={t:n=>`Charges up over ${n} sec.`,s:n=>`Charges up upon using Skills ${n} times.`,d:n=>`Charges up upon dealing DMG ${n} times.`,h:n=>`Charges up over ${n} sec. Each time DMG is taken also counts as 1 sec.`,j:n=>`Charges up over ${n} sec. Each time DMG is dealt also counts as 1 sec.`};
-function soulBox(h,g){
-  const x=GD.soul?.h[g.code];if(!x)return '';const s=h.soul,w=Object.values(IT).find(i=>i.s===1&&i.d===90001&&i.who===g.code),has=IT[h.gear[1]?.k]===w,v=X.soul(GD,h,g),a=s.a||0,wt=worth(h),num=(k,l,o)=>`<div class="f"><label>${l}<small>${o.min.toLocaleString()} to ${o.max.toLocaleString()}</small></label><input type="number" inputmode="numeric" data-g="soul:${k}" aria-label="${l}" min="${o.min}" max="${o.max}" value="${o.v}"></div>`;
-  return `<section class="box"><h3>Soul Weapon</h3><div class="item"><i class="tile" style="--g:5;${art('Soul',x.i)}"></i><p>${s.on&&has?'Unleashed ':'Soulstone: '}${esc(w.n)}</p></div>`
-    +(!has?`<p class="soft">Equip ${esc(w.n)} to unleash it.</p>${!s.on&&(s.atk||s.hp)?`<p class="soft">Typed earlier and still counted: ATK ${fmt(s.atk||0)}, Max HP ${fmt(s.hp||0)}.</p><button class="b" data-a="soff">Remove</button>`:''}`
-    :`<div class="f"><label>Unleash</label><input type="checkbox" data-g="soul:on" aria-label="Unleash Soul Weapon"${s.on?' checked':''}></div>`
-    +(v?`<div class="f"><label>Advancement Phase</label></div><div class="seg s3">${[0,1,2].map(n=>`<button class="b" data-sa="${n}" aria-pressed="${n===a}">A${n}</button>`).join('')}</div><div class="f"><label>Ether Level<small>0 to 20</small></label><input type="number" inputmode="numeric" data-g="soul:lv" aria-label="Ether Level" min="0" max="20" value="${s.lv}"></div>${num('atk','Soul Weapon ATK',v.atk)}${num('hp','Soul Weapon HP',v.hp)}<p class="soft">Both amounts are random in the game. The best ones are filled in. Type yours if they differ.</p><p class="y">Soul Weapon Skill</p>${dl([['Cooldown',x.cd[a]+' sec'],['Available Uses',x.use]])}<p>${CHARGE[x.k](x.n[a])}</p>${x.d.map((d,n)=>`<p class="y">${n?'Advancement Phase '+n:'Effect'}</p><p${n>a?' class="soft"':''}>${wt(esc(d)).replace(/\n/g,'<br>')}</p>`).join('')}<p class="soft">ATK and HP are counted. The skill’s effects are not counted in the damage.</p>`:''))+'</section>'}
+const hasSoul=(h,g)=>GD.soul?.h[g.code]&&IT[h.gear[1]?.k]?.d===90001;
+const soulOld=h=>{const s=h.soul;return !s.on&&(s.atk||s.hp)?`<p class="soft">Soul Weapon amounts typed earlier and still counted: ATK ${fmt(s.atk||0)}, Max HP ${fmt(s.hp||0)}.</p><button class="b" data-a="soff">Remove</button>`:''};
+const rollText=(v,r)=>`<p><span>ATK ${r/10}%</span><span>HP ${(1000-r)/10}%</span></p><p><span>${v.atk.v.toLocaleString()}</span><span>${v.hp.v.toLocaleString()}</span></p>`;
+function soulMenu(h,g){
+  const x=GD.soul.h[g.code],s=h.soul,i=h.gear[1],v=X.soul(GD,h,g),a=s.a||0,wt=worth(h),r=s.r??700;$('pwT').textContent='Soul Weapon';
+  return [pane(hue(90001,IT[i.k].n),'<button class="b" data-a="item" title="Back to Weapon">Back</button>',`<div class="item">${tile(1,i,swOf(h,i))}<p>${s.on?'Unleashed':'Not unleashed'}</p></div><div class="f"><label>Unleash</label><input type="checkbox" data-g="soul:on" aria-label="Unleash Soul Weapon"${s.on?' checked':''}></div>`
+    +(v?`<div class="f"><label>Ether Level<small>0 to 20</small></label><input type="number" inputmode="numeric" data-g="soul:lv" aria-label="Ether Level" min="0" max="20" value="${s.lv}"></div><p class="y">Soul Weapon ATK and HP</p><div class="rt"><div id="rtT">${rollText(v,r)}</div><input type="range" data-g="soul:r" aria-label="Share of ATK against HP" aria-valuetext="ATK ${r/10}%, HP ${(1000-r)/10}%" min="300" max="700" step="1" value="${r}" style="--p:${(r-300)/4}%"></div><p class="soft">More ATK means less HP. Both amounts include the highest bonus of 20%.</p>`:'')),
+    pane('Soul Weapon Skill','',dl([['Cooldown',x.cd[a]+' sec'],['Available Uses',x.use]])+`<p>${CHARGE[x.k](x.n[a])}</p><p class="y">Advancement Phase</p>`+x.d.map((d,n)=>`<div class="ph"><button class="b" data-sa="${n}" aria-label="Advancement Phase ${n}" aria-pressed="${!!s.on&&n===a}"${s.on?'':' disabled'}>A${n}</button><p${n>a?' class="soft"':''}>${wt(esc(d)).replace(/\n/g,'<br>')}</p></div>`).join('')+'<p class="soft">ATK and HP are counted. The skill’s effects are not counted in the damage.</p>')]}
 // Equips a template. Another class gets its own version of the same set; unique items of other heroes are left out.
 function port(h,g,t){const out=[];let on=0;for(const [s,l] of X.SLOTS){const a=t.g[s],o=IT[a?.k];if(!a)continue;
   const x=o&&(fits(g,o)?o:o.d<90000&&pool(g,s).find(x=>x.t===o.t&&x.d===o.d&&x.set===o.set&&x.sub===o.sub));if(!x||x.lv>h.level){out.push(l);continue}
@@ -661,7 +672,7 @@ function gear(){
   worn();
   const h=H(),g=game(h),el=$('gear');if(!RN||!g){el.innerHTML=need(RN?'Tap All Heroes to choose a hero first. A custom hero uses typed stats.':'Loading gear…');return}
   el.innerHTML=(h.manual?'<div class="box soft"><p>This hero uses typed stats, so gear is not counted.</p><button class="b" data-a="auto">Use Level and Gear</button></div>':'')
-    +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=iname(l,i),v=i&&X.main(GD,n,g.cls,i,h.level);return `<button data-slot="${n}" title="${t}" aria-label="${t}">${tile(n,i)}${l}${v?`<small>${X.NAME[X.stat(n,i.sub)+'P'].replace('Max ','')} ${v.toLocaleString()}</small>`:''}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Equip All</button><button class="b" data-a="clear">Unequip all</button></div></section>`
+    +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=iname(l,i),v=i&&X.main(GD,n,g.cls,i,h.level);return `<button data-slot="${n}" title="${t}" aria-label="${t}">${tile(n,i,swOf(h,i))}${l}${v?`<small>${X.NAME[X.stat(n,i.sub)+'P'].replace('Max ','')} ${v.toLocaleString()}</small>`:''}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Equip All</button><button class="b" data-a="clear">Unequip all</button></div></section>`
     +`<section class="box"><h3>Runehenge</h3><div class="mini">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button data-rune="${n}" title="${rname(h,n)}" aria-label="${rname(h,n)}">${rtile(h,n)}</button>`).join('')}</div></section>`
     +`${bestBox()}<section class="box"><h3>Gear Templates</h3><div class="row"><input data-tn maxlength="40" placeholder="Template name" aria-label="Template name"><button class="b" data-a="tsave"${Object.keys(h.gear).length?'':' disabled'}>Save Gear</button></div>${S.tpl?.length?S.tpl.map(t=>`<div class="tpl"><span>${esc(t.name)}<small>${X.SLOTS.filter(([n])=>t.g[n]).map(x=>x[1]).join(', ')}</small></span><button class="b" data-tv="${esc(t.id)}">View</button></div>`).join(''):'<p class="soft">Saves this hero’s equipment, with stars, options and enchants, to equip on any hero.</p>'}</section>`;
   pop2()}
@@ -674,7 +685,7 @@ const pane=(t,x,b)=>`<div class="bar1"><h2>${t}</h2>${x||''}</div><div class="sc
 const stats=(o,k)=>Object.entries(o).map(([a,v])=>[X.NAME[a]||X.NAME[a+'P'],`<b>${val(a,v)}</b>`]);
 // Draws the open item or rune window. PW holds which one, the slot and the list filters.
 function pop2(){const w=$('pw');w.hidden=!PW||where!=='calc'||!RN;if(w.hidden)return;
-  const tops=[...w.querySelectorAll('.scroll')].map(e=>e.scrollTop),y=w.scrollTop,h=H(),g=game(h);let a,b,s=PW.n;
+  const tops=[...w.querySelectorAll('.scroll')].map(e=>e.scrollTop),y=w.scrollTop,h=H(),g=game(h);let a,b,s=PW.n;if(PW.w==='soul'&&!hasSoul(h,g))PW.w='item';
   if(PW.w==='rune'){const pun=s>4,x=runeAt(h,s),sum={};for(let n=pun?5:0;n<(pun?10:5);n++)for(const [k,v] of Object.entries(runeAt(h,n)?.st||{}))sum[k]=(sum[k]||0)+v;
     $('pwT').textContent='Runehenge of '+h.name;
     a=pane(x?.name||HENGE[s%5]+' slot','',`<div class="seg"><button class="b" data-page="0" aria-pressed="${!pun}">Normal Rune</button><button class="b" data-page="5" aria-pressed="${pun}">Rune of Blasphemy</button></div>
@@ -685,20 +696,21 @@ function pop2(){const w=$('pw');w.hidden=!PW||where!=='calc'||!RN;if(w.hidden)re
     const f=PW.f||'6',off=pun||f==='v',l=pun?RN.pun.filter(p=>p[0]===s+1&&X.PUN[GD.pun[GD.punIds.indexOf(p[1])][0][0]]).map(p=>{const o=GD.pun[GD.punIds.indexOf(p[1])],k=X.PUN[o[0][0]];return {v:p[1],n:p[2],c:p[3],g:7,on:h.runes[s]?.[0]===p[1],t:`${X.NAME[k]||X.NAME[k+'P']} ${val(k,o[1])} to ${val(k,o[2])}`}})
       :GD.runes.map((r,q)=>({v:q,n:RN.runes[q][0],c:RN.runes[q][2],g:RN.runes[q][1],on:h.runes[s]===q,t:runeText(r[1]),at:r[0],k:Object.keys(r[1])})).filter(x=>x.at.includes(s+1)&&runeIs(x.v,f)).sort((a,b)=>b.g-a.g||a.k.length-b.k.length||a.v-b.v);
     b=pane('Rune List',pun?'':sel('f','Rune grade',f,[[6,'Legendary'],[5,'Ancient'],[4,'Heroic'],[3,'Rare'],[2,'Uncommon'],[1,'Common'],['v','Velkazar']]),`${off?`<p>${NOT}</p>`:''}<div class="rg">${l.map(x=>`<button data-put="${x.v}" title="${x.n}" aria-label="${x.n}, ${x.t}" aria-pressed="${x.on}"><i class="tile ic" style="--g:${pun?7:tone(x.g*1000)};${art('Rune',x.c)}"></i><span>${x.t}</span></button>`).join('')}</div>`)}
+  else if(PW.w==='soul')[a,b]=soulMenu(h,g);
   else{const i=h.gear[s],x=IT[i?.k],name=X.SLOTS.find(z=>z[0]===s)[1],main=i?X.main(GD,s,g.cls,i,h.level):0,cls=x=>x.who?x.who===g.code?g.name:x.who===g.cls?g.cls:Object.keys(RN.arm).filter(c=>RN.arm[c]===x.who).join(', '):'ALL';
     $('pwT').textContent=name;let t='<p class="soft">Choose an item from the list.</p>';
-    if(i){t=`<div class="item">${tile(s,i)}<div>${main?`<p>${X.NAME[X.stat(s,i.sub)+'P']}</p><p>${main}</p>`:`<p>${X.GRADE[i.d]}</p>`}</div></div>`+dl([['Grade',hue(i.d,X.GRADE[i.d])],...(x?[['Level Limit',x.lv>h.level?`<span style="color:#ff6464">${x.lv}</span>`:x.lv],['Class Limit',cls(x)]]:[])])+(noGet(i.k)?`<p>${NOT}</p>`:'')+`<div class="f t"><label>Stars</label>${sel('star','Stars',i.star,(s===5?GD.art[i.k]:[0,1,2,3,4,5]).map((_,n)=>[n,'★'+n]))}</div>`+(s===5||i.d>90000?effect(s,i):'');
+    if(i){t=`<div class="item">${tile(s,i,swOf(h,i))}<div>${main?`<p>${X.NAME[X.stat(s,i.sub)+'P']}</p><p>${main}</p>`:`<p>${X.GRADE[i.d]}</p>`}</div></div>`+dl([['Grade',hue(i.d,X.GRADE[i.d])],...(x?[['Level Limit',x.lv>h.level?`<span style="color:#ff6464">${x.lv}</span>`:x.lv],['Class Limit',cls(x)]]:[])])+(noGet(i.k)?`<p>${NOT}</p>`:'')+`<div class="f t"><label>Stars</label>${sel('star','Stars',i.star,(s===5?GD.art[i.k]:[0,1,2,3,4,5]).map((_,n)=>[n,'★'+n]))}</div>`+(s===1&&hasSoul(h,g)?`<div class="f t"><label>Soul Weapon</label><button class="b" data-a="sw">${h.soul.on?`Unleashed, A${h.soul.a||0}, Ether ${h.soul.lv||0}`:'Not unleashed'}</button></div>`:'')+(s===5||i.d>90000?effect(s,i):'');
       const ol=X.opts(GD,s,i),n=X.LINES[i.d]||0;if(n)t+='<p class="y">Additional Options</p>';for(let q=0;q<n;q++)t+=line('o'+q,'Option '+(q+1),i.o?.[q]||null,ol,i.star);
       if([1,2,3,4,6].includes(s))t+='<p class="y">Enchant</p>'+line('e','Enchant',i.e,GD.en,0);
       if(i.set){const c=X.sheet(GD,h,g).count[i.set]||0;t+=`<p class="y">Set Option</p>`+GD.sets[i.set].map(([o,v],q)=>`<p class="set${c>=2+q*2?' on':''}">${2+q*2} Set Effect: ${X.OP[o][0]} +${X.OP[o][2]?v/10+'%':v}</p>`).join('')+`<p class="soft">${c} equipped</p>`}
       else if(RN.sfx[x?.set]){const c=X.worn(GD,h,x.set);t+='<p class="y">Set Option</p>'+RN.sfx[x.set].map(([d],q)=>`<p class="set${c>=2+q*2?' on':''}">${2+q*2} Set Effect: ${esc(d)}</p>`).join('')+`<p class="soft">${c} equipped. ${RN.sfx[x.set][0][1]?'Counted in the damage against bosses.':'Not counted in the damage.'}</p>`}
       if(sub(s))t+='<p class="soft">A Secondary Treasure only gives its Additional Options, so this effect works only in the Main Treasure slot.</p>';
-      t+='<button class="b" data-off>Unequip</button>'}
-    if(s===1)t+=soulBox(h,g);
+      if(!pool(g,s).some(x=>x.k===i.k))t+='<button class="b" data-off>Unequip</button>'}
+    if(s===1)t+=soulOld(h);
     a=pane(i?hue(i.d,x?.n||grade(i)+' '+name):'Empty','',t);
-    const all=pool(g,s),wt=worth(h),tiers=[...new Set(all.map(x=>x.d>90000?'u':x.t))],f=tiers.includes(PW.f)?PW.f:'',k=PW.k||'',st=i?.star??(s>6&&s<11?0:5);
+    const all=pool(g,s),wt=worth(h),tiers=[...new Set(all.map(x=>x.d>90000?'u':x.t))],f=tiers.includes(PW.f)?PW.f:'',k=PW.k||'',on=x=>x.k===i?.k;
     b=pane('Item List',(all[0]?.sub?sel('fk','Type',k,[['','All types'],...Object.entries(X.KIND).map(([a,b])=>[a,b[0]])]):'')+(tiers.length>1?sel('f','Tier',f,[['','All tiers'],...tiers.map(t=>[t,t==='u'?'Unique':'Tier '+t])]):''),
-      all.length?`<div class="pk2">${all.filter(x=>(!f||(x.d>90000?'u':x.t)===f)&&(!k||x.sub===+k)).map(x=>{const m=X.main(GD,s,g.cls,{...x,star:st},h.level),low=x.lv>h.level;return `<button data-put="${x.k}" aria-pressed="${x.k===i?.k}"${low?' disabled':''}>${tile(s,x)}<span>${hue(x.d,x.n)}${m?`<small>${X.NAME[X.stat(s,x.sub)+'P']} ${m.toLocaleString()}</small>`:''}${GD.sets[x.set]?`<small class="soft">Set: ${setText(x.set)}</small>`:''}${s===5?`<small class="soft">${wt(esc(X.artifact(GD,{k:x.k,star:st})[0]))}</small>`:GD.fx[x.k]?`<small class="soft">${wt(esc(GD.fx[x.k][st][0]))}</small>`:RN.sfx[x.set]?RN.sfx[x.set].map(([d],q)=>`<small class="soft">${2+q*2} Set: ${esc(d)}</small>`).join(''):''}${twin(h,s,x.k)?`<small class="soft">Equipped: ${X.SLOTS.find(z=>z[0]===twin(h,s,x.k))[1]}</small>`:''}${noGet(x.k)?NOT:''}${low?`<small class="no">Level Limit ${x.lv}</small>`:''}</span></button>`}).join('')}</div>`:'<p class="soft">This hero has no item for this slot.</p>')}
+      all.length?`<div class="pk2">${[...all.filter(on),...all.filter(x=>!on(x)&&(!f||(x.d>90000?'u':x.t)===f)&&(!k||x.sub===+k))].map(x=>{const st=on(x)?i.star:0,m=X.main(GD,s,g.cls,{...x,star:st},h.level),low=x.lv>h.level;return `${on(x)?'<div class="eq">':''}<button data-put="${x.k}" aria-pressed="${on(x)}"${low?' disabled':''}>${on(x)?tile(s,i,swOf(h,i)):tile(s,x)}<span>${hue(x.d,x.n)}${m?`<small>${X.NAME[X.stat(s,x.sub)+'P']} ${m.toLocaleString()}</small>`:''}${GD.sets[x.set]?`<small class="soft">Set: ${setText(x.set)}</small>`:''}${s===5?`<small class="soft">${wt(esc(X.artifact(GD,{k:x.k,star:st})[0]))}</small>`:GD.fx[x.k]?`<small class="soft">${wt(esc(GD.fx[x.k][st][0]))}</small>`:RN.sfx[x.set]?RN.sfx[x.set].map(([d],q)=>`<small class="soft">${2+q*2} Set: ${esc(d)}</small>`).join(''):''}${twin(h,s,x.k)?`<small class="soft">Equipped: ${X.SLOTS.find(z=>z[0]===twin(h,s,x.k))[1]}</small>`:''}${noGet(x.k)?NOT:''}${low?`<small class="no">Level Limit ${x.lv}</small>`:''}</span></button>${on(x)?'<button data-off>Unequip</button></div>':''}`}).join('')}</div>`:'<p class="soft">This hero has no item for this slot.</p>')}
   $('pwL').innerHTML=a;$('pwR').innerHTML=b;w.querySelectorAll('.scroll').forEach((e,n)=>e.scrollTop=tops[n]||0);w.scrollTop=y}
 // Puts the hero's own number beside "X% of ATK" (total ATK) and "increases ATK by X%" (ATK gained); escaped text only.
 const ME="(?:own |your |the caster['’]s |NAME['’]s )?",ATK='(?:ATK|Attack Power|attack|Attack)(?! ?sp(?:ee)?d)',BOTH='(?:(?:,| and|, and) (?:Max HP|HP|(?:All |P\\.|M\\.)?DEF|ATK Spd|Crit DMG))*';
@@ -736,7 +748,7 @@ function redo(q){norm(H());touch();fill();drawChips();show();if(q)document.query
 $('gear').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const h=H(),g=game(h),a=b.dataset.a;
   if(b.dataset.slot)return openPW('item',+b.dataset.slot);if(b.dataset.rune)return openPW('rune',+b.dataset.rune);
   if(a==='auto')h.manual=0;
-  if(a==='fill')for(const [s] of X.SLOTS)if(!h.gear[s]){const l=pool(g,s).filter(x=>x.lv<=h.level&&(!x.sub||x.sub===11)&&!twin(h,s,x.k)&&!noGet(x.k)),x=l.find(x=>x.d===6001&&x.set===1)||l.find(x=>x.d===9001||x.d===90004)||l[0];if(x)wear(h.gear[s]={star:s>6&&s<11?0:5,o:[]},x)}
+  if(a==='fill')for(const [s] of X.SLOTS)if(!h.gear[s]){const l=pool(g,s).filter(x=>x.lv<=h.level&&(!x.sub||x.sub===11)&&!twin(h,s,x.k)&&!noGet(x.k)),x=l.find(x=>x.d===6001&&x.set===1)||l.find(x=>x.d===9001||x.d===90004)||l[0];if(x)wear(h.gear[s]={star:0,o:[]},x)}
   if(a==='clear'){const old=h.gear;h.gear={};toast('Removed all gear',()=>{h.gear=old;touch(h);draw()})}
   if(a==='best'){bestAsk();return $('bgw').showModal()}
   if(a==='tsave'){const n=$('gear').querySelector('[data-tn]').value.trim()||(h.name||'Hero')+' gear',old=(S.tpl??=[]).find(t=>t.name===n),t={id:old?.id||uid(),name:n,g:structuredClone(h.gear)};S.tpl=old?S.tpl.map(x=>x===old?t:x):[...S.tpl,t];keepT(t);toast((old?'Replaced ':'Saved ')+n,()=>{S.tpl=old?S.tpl.map(x=>x===t?old:x):S.tpl.filter(x=>x!==t);keepT(old||t,!old);gear()})}
@@ -745,9 +757,10 @@ $('gear').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
 $('pw').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='pwX')return shutPW();const h=H(),d=b.dataset,s=PW.n;
   if(d.page||d.rune){PW.n=d.page?+d.page+s%5:+d.rune;$('pwR').innerHTML='';pop2();return $('pwL').querySelector(d.page?`[data-page="${d.page}"]`:`[data-rune="${d.rune}"]`).focus()}
   if(d.sa){h.soul.a=+d.sa;return redo(`[data-sa="${d.sa}"]`)}
+  if(d.a==='sw'||d.a==='item'){PW.w=d.a==='sw'?'soul':'item';$('pwL').innerHTML=$('pwR').innerHTML='';$('pw').scrollTop=0;pop2();return $('pwL').querySelector(`[data-a="${d.a==='sw'?'item':'sw'}"]`)?.focus()}
   if(d.a==='soff'){const o=h.soul;h.soul={};toast('Removed the typed amounts.',()=>{h.soul=o;touch(h);draw()});return redo('#pwX')}
   if(PW.w==='rune')h.runes[s]='off' in d?null:s<5?+d.put:[+d.put,GD.pun[GD.punIds.indexOf(+d.put)][2]];
-  else if('off' in d)delete h.gear[s];else{const w=twin(h,s,d.put);if(w)delete h.gear[w];const i=h.gear[s]??={star:s>6&&s<11?0:5,o:[]};wear(i,IT[d.put]);refit(i,s)}
+  else if('off' in d)delete h.gear[s];else{const w=twin(h,s,d.put);if(w)delete h.gear[w];const i=h.gear[s]??={star:0,o:[]};if(i.k!==d.put)i.star=0;wear(i,IT[d.put]);refit(i,s)}
   redo('off' in d?'#pwX':`#pwR [data-put="${d.put}"]`)});
 $('perk').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.perk)return b.ariaDisabled==='true'||ask(+b.dataset.perk);const h=H(),old=h.perks,n=+b.dataset.tk;if(n){h.xp=h.xp===n?n-5:n;return redo(`[data-tk="${n}"]`)}h.perks=[];toast('Perks reset',()=>{h.perks=old;touch(h);draw()});redo('#tPerk')});
 $('pkY').onclick=()=>{const h=H(),p=asked;h.perks=h.perks.includes(p)?h.perks.filter(x=>x!==p):[...h.perks,p];$('pk').close();redo(`[data-perk="${p}"]`)};
@@ -755,11 +768,12 @@ $('pkC').onclick=$('pkX').onclick=()=>$('pk').close();
 const clamp=(a,b,x)=>Math.min(b,Math.max(a,Math.round(x)||a));
 // Keeps option and enchant amounts inside what the item allows.
 function refit(n,s){if(s===5)n.star=Math.min(n.star,GD.art[n.k].length-1);const ol=X.opts(GD,s,n),fit=(o,l)=>{const r=o&&l[o[0]]&&X.range(l[o[0]],n.star);return r?[o[0],clamp(r[0],r[1],o[1])]:null};n.o=Array.from((n.o||[]).slice(0,X.LINES[n.d]||0),o=>fit(o,ol));if(n.e)n.e=fit(n.e,GD.en)}
+$('pw').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.g!=='soul:r')return;const h=H(),r=+t.value;t.style.setProperty('--p',(r-300)/4+'%');$('rtT').innerHTML=rollText(X.soul(GD,{...h,soul:{...h.soul,r}},game(h)),r)});
 addEventListener('change',ev=>{const t=ev.target,id=t.dataset.g;if(!id)return;const h=H(),s=PW?.n,i=PW?.w==='item'&&h.gear[s],v=t.value,[a,b]=id.split(':');
   if(a==='f'||a==='fk'){PW[a==='f'?'f':'k']=a==='f'&&v>0&&PW.w==='item'?+v:v;$('pwR').querySelector('.scroll').scrollTop=0;pop2();return $('pwR').querySelector(`[data-g="${id}"]`).focus()}
   if(a==='bg'){const q=BG(),k=id.split(':').at(-1),o=id.split(':').length<3?q:b==='ts'?q.ts:q.s[b];o[k]=['item','en','main','art','rn','rp'].includes(k)||v===''?v:+v;bestAsk();return document.querySelector(`[data-g="${id}"]`).focus()}
   if(a==='star')i.star=+v;
-  else if(a==='soul'){const z=h.soul,o=X.soul(GD,h,game(h))?.[b];if(b==='on')h.soul={...z,on:+t.checked,a:z.a||0,lv:z.lv||0};else if(b==='lv')z.lv=clamp(0,20,+v);else z[b==='atk'?'qa':'qh']=v===''||+v>=o.max?null:clamp(o.min,o.max,+v)/o.m}
+  else if(a==='soul'){const z=h.soul;if(b==='on')h.soul={...z,on:+t.checked,a:z.a||0,lv:z.lv||0};else if(b==='lv')z.lv=clamp(0,20,+v);else z.r=clamp(300,700,+v)}
   else if(a[0]==='p'){const c=h.runes[+a[1]],x=GD.pun[GD.punIds.indexOf(c[0])];c[1]=clamp(x[1],x[2],v*(X.PCT.has(X.PUN[x[0][0]])?10:1))}
   else{const e=a==='e',n=+a[1],ol=e?GD.en:X.opts(GD,s,i);i.o=i.o||[];const c=e?i.e:i.o[n];let w;
     if(b==='k')w=v?[+v,X.range(ol[v],i.star)[1]]:null;else w=[c[0],Math.round(v*(X.OP[c[0]][2]?10:1))];
@@ -951,6 +965,7 @@ $('plus').onclick=()=>go('#heroes-list');
 $('lvUp').onclick=()=>{$('lvN').focus();$('lvN').select()};
 $('stars').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;const h=H();h.star=n;redo(`#stars [data-n="${n}"]`)};
 $('trs').onclick=e=>{const n=+e.target.closest('[data-tr]')?.dataset.tr;if(!n)return;const h=H();h.star=5;h.tr=h.tr===n?n-1:n;redo(`[data-tr="${n}"]`)};
+$('addH').onclick=()=>$('plus').click();
 $('henge').onclick=()=>openPW('rune',0);
 const shut=()=>{S.open=false;tab();$('skills').children[S.sk]?.focus()};$('skX').onclick=shut;
 addEventListener('keydown',e=>{const w=VS?$('cmp'):PW?$('pw'):S.bst?$('bst'):$('skw');if(w.hidden)return;if(e.key==='Escape')VS?shutVS():PW?shutPW():S.bst?report():shut();
@@ -1149,9 +1164,9 @@ function compare(){
   else $('cmP').replaceChildren(...own.length?[lab('Your heroes'),...own.map(h=>pick(h,h===o,['id',h.id]))]:[],...can.length?[lab('Same setup on'),...can.map(g=>pick({code:g.code,name:g.name,level:a.level},!o&&g.code===VS.code,['code',g.code]))]:[]);$('cmP').scrollLeft=left;
   const E=a.enemy,nums=h=>{const m=!h.manual&&GD&&game(h)?X.sheet(GD,h,game(h)).out:{atk:h.atk,pen:h.pen,crit:h.critRate*10,critd:h.critDmg*10},sk=h.skills.map(s=>total(live(h,s,E),s,E));return {st:[['MAX HP',m.hp],['ATK',m.atk],['Crit',m.crit,1],['Crit DMG',m.critd,1],['Penetration',m.pen]],sk,sum:sk.reduce((n,t)=>n+t.v,0)}},A=nums(a),B=b&&nums(b);
   const f=(v,p)=>v==null?'–':p?v/10+'%':fmt(v),up=(v,w,p)=>f(v,p)+(v>w?` <i>+${f(v-w,p)}</i>`:'');
-  const opt=([o,v])=>`${X.OP[o][0]} ${X.OP[o][2]?v/10+'%':v}`,worn=h=>`<div class="tpi">${X.SLOTS.map(([n,l])=>{const i=h.gear[n];return `${tile(n,i)}<div><p>${i?hue(i.d,esc(IT[i.k]?.n||grade(i)+' '+l)):l+', empty'}</p><small class="soft">${i?[...(i.o||[]).filter(Boolean).map(opt),...i.e?['Enchant '+opt(i.e)]:[]].join(', '):''}</small></div>`}).join('')}</div>`;
+  const opt=([o,v])=>`${X.OP[o][0]} ${X.OP[o][2]?v/10+'%':v}`,worn=h=>`<div class="tpi">${X.SLOTS.map(([n,l])=>{const i=h.gear[n];return `${tile(n,i,swOf(h,i))}<div><p>${i?hue(i.d,esc(IT[i.k]?.n||grade(i)+' '+l)):l+', empty'}</p><small class="soft">${i?[...(i.o||[]).filter(Boolean).map(opt),...i.e?['Enchant '+opt(i.e)]:[]].join(', '):''}</small></div>`}).join('')}</div>`;
   const col=(h,me,he,bar)=>{const P=game(h)&&GD?GD.base[game(h).code][6].flat():[];return `<div class="bar1"><h2>${T&&h===b?'Saved Gear':esc(h.name||'Unnamed')+' Lv '+h.level}</h2>${T&&h===b?'':`<i class="stars${h.tr?' tr':''}" style="background-image:url(art/${h.tr?'u_tr'+h.tr:'u_stars'+h.star}.webp)"></i>`}${bar}</div><div class="scroll"><section class="box"><h3>Damage</h3>${h.skills.map((s,i)=>`<div class="cms"><i class="sl">${icon(h,s)}</i><span>${esc(slot(s,i))}</span><b>${me.sk[i].any?fmt(me.sk[i].v)+(me.sk[i].more?'+':''):'No damage'}</b></div>`).join('')}<div class="cms t"><span>Total</span><b>${up(me.sum,he?.sum??Infinity)}</b></div></section>
-<section class="box"><h3>Equipment</h3>${T?worn(h)+(h===b&&lost.length?`<p class="no">${esc(a.name)} cannot equip: ${lost.join(', ')}.</p>`:''):`<div class="cmg">${X.SLOTS.map(([n,l])=>`<span title="${iname(l,h.gear[n])}">${tile(n,h.gear[n])}</span>`).join('')}</div>`}</section>
+<section class="box"><h3>Equipment</h3>${T?worn(h)+(h===b&&lost.length?`<p class="no">${esc(a.name)} cannot equip: ${lost.join(', ')}.</p>`:''):`<div class="cmg">${X.SLOTS.map(([n,l])=>`<span title="${iname(l,h.gear[n])}">${tile(n,h.gear[n],swOf(h,h.gear[n]))}</span>`).join('')}</div>`}</section>
 ${T?'':`<section class="box"><h3>Runehenge</h3><div class="cmg mini">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<span title="${rname(h,n)}">${rtile(h,n)}</span>`).join('')}</div></section>
 <section class="box"><h3>Transcend</h3><div class="cmg tg">${P.filter(p=>h.perks.includes(p)).map(p=>`<i class="pkI" title="${esc(GD.perks[p][0]||'Unnamed')}">${pic(p)}</i>`).join('')||'<p class="soft">No perks learned</p>'}</div></section>`}
 <dl class="sh m">${me.st.map(([l,v,p],i)=>`<div><dt>${l}</dt><dd>${up(v,he?.st[i][1]??Infinity,p)}</dd></div>`).join('')}</dl></div>`};
