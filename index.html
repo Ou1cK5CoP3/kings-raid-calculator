@@ -361,7 +361,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <div class="two"><div class="frame"><div class="bar1"><h2>Skills</h2><label class="secs">Battle time <input type="number" inputmode="numeric" id="secs" min="1" max="300"> sec</label></div><div class="scroll" id="bsL"></div></div>
 <div class="frame"><div class="bar1"><h2 id="dmgN"></h2></div>
 <div class="scroll" id="bpane">
-<details class="bgs" data-n="fDmg"><summary><span>Damage</span><em></em></summary><div id="dmgT"></div><div id="fUse"></div><div class="box soft" id="foot"><p>From the game's files, not yet checked against a real fight. Unique Weapon effects that are timed, stack or need a trigger count in the battle only. The same effects on treasures, and passive skill buffs, are not counted. The battle starts with no Mana and skills take turns as Cooldown and Mana allow. Normal attacks fill the gaps on one target.</p></div></details>
+<details class="bgs" data-n="fDmg"><summary><span>Damage</span><em></em></summary><div id="dmgT"></div><div id="fUse"></div><div class="box soft" id="foot"><p>From the game's files, not yet checked against a real fight. Effects that are timed, stack or need a trigger (passive skills, Unique Weapons, the Main Treasure and perks) count in the battle only. The battle starts with no Mana and skills take turns as Cooldown and Mana allow. Normal attacks fill the gaps. The hero fights alone at full HP against one enemy that never attacks or dies, so effects that need a kill, a block, a dodge or a hit taken do nothing. Chances are averaged.</p></div></details>
 <details class="bgs" data-n="fEnemy"><summary><span>Enemy</span><em></em></summary><div id="fEnemy"></div></details>
 <details class="bgs" data-n="fBuff"><summary><span>Buff</span><em></em></summary><div id="fBuff"></div></details>
 </div></div>
@@ -431,7 +431,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=32" id="ver"></script>
+<script src="stats.js?v=33" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><div id="opL"></div></dialog>
@@ -537,51 +537,124 @@ function hits(h,s,e){
     else r.l=(r.k==='hit'?'Against heroes':r.k==='dot'||r.k==='if'?r.d.s||KIND[r.k]:KIND[r.k])+(r.k==='dot'?r.q?', each tick':`, ${r.n} ticks`:r.n>1?` × ${r.n}`:'')}
   return l}
 const total=(h,s,e)=>{const l=hits(h,s,e).filter(r=>r.on);return {v:l.reduce((a,r)=>a+r.sum,0),more:l.some(r=>r.q),any:l.length>0}};
-// One fight: skills take turns as cooldown and mana allow, normal attacks fill the gaps. Times are in ms, records in heroes.json.
-// Unique weapon rules come from items.json; chances build up instead of rolling, so the same setup always gives the same result.
+// One fight: skills take turns as cooldown and mana allow, normal attacks fill the gaps. Times are in ms.
+// It runs the game's own skill records from battle.json (see README). Chances build up instead of rolling, so the same setup always gives the same result.
 function fight(h0,e0,sec){
-  const g=auto(h0)?game(h0):null,na=game(h0)?.na||[],o=g?X.sheet(GD,h0,g).out:{},pk=g?X.perks(GD,h0,0):{},f=g?GD.fix[GD.base[g.code][5]]:game(h0)&&GD?GD.fix[GD.base[game(h0).code][5]]:{},DT=10,end=sec*1e3;
-  const more=(k,v)=>(1+(o[k]||0)/1000)*(1+((pk[k]||0)+v)/1000),wi=g&&h0.gear?.[1],RS=((wi&&GD.fx[wi.k]?.[wi.star||0]?.[2])||[]).map(r=>({r,acc:.5,cnt:0,gap:0,st:0,till:0}));
-  let now=0,M={},E=e0,V={},asp=1,regen=0,mp=0,cur=null,step=0,fu=null;const memo=new Map(),m=k=>M[k]||0;
-  const sync=()=>{M={};for(const b of RS)if(b.st)for(const k in b.r.up)M[k]=m(k)+b.r.up[k]*b.st*(b.r.x2&&b.st>=b.r.m?2:1);
-    const q=JSON.stringify(M);if(!memo.has(q))memo.set(q,{});V=memo.get(q);E={...e0,taken:e0.taken+(m('taken')+(e0.boss?m('btaken'):0))/10,defDown:e0.defDown+m('defDown')/10};
-    asp=softSpd((o.aspd||1000)*(1+((pk.aspd||0)+m('aspd'))/1000))/1000;regen=(f[68]||0)*more('mpt',m('mpt'))};
-  const buff=h=>({...h,atkBuff:h.atkBuff+m('atkP')/10,critRate:h.critRate+m('crit')/10,critDmg:h.critDmg+m('critd')/10,pen:h.pen+m('pen'),dmgBonus:h.dmgBonus+(m('all')+(e0.hero?0:m('dmg'))+(e0.boss?m('boss'):0))/10});
-  const hit=(h,s,b,a)=>avg(h,{...s,base:b,atk:a},E),nh={...live(h0,{},e0),skillBonus:0},plain={...newSkill(''),na:1},gain=(f[65]||0)*(1+(o.mpa||0)/1000)*(1+(pk.mpa||0)/1000);
-  const L=h0.skills.map((s,i)=>{const x=gsk(h0,s),h=live(h0,s,e0),l=hits(h,s,e0).filter(r=>r.on),t=x?.t||[0,0,0];return {i,si:num(h0,s),h,s,x,more:l.some(r=>r.q),hn:l.reduce((a,r)=>a+r.n,0),at:x?.h||[t[0]],n:0,sum:0,cut:0,bank:0,cd:(x?.init||0)*1e3,last:-1e9+i,left:x?.uses||1,ok:!x?.passive&&(s.cd>0||!!x?.seal),cost:(x?.mana||0)*1e3,t}});
-  const val=(k,mode)=>V[k.i+mode]??=mode==='f'?k.x.fu.d.reduce((a,[b,p,n,boss])=>a+(boss&&!e0.boss?0:n*hit(boost(buff(k.h),k.x,{},E),k.s,b,p)),0):total(buff(k.h),k.s,E).v+(mode==='a'?hits(buff(k.h),k.s,E).filter(r=>r.k==='if').reduce((a,r)=>a+r.sum,0):0);
-  const N={n:0,sum:0},W=RS.some(b=>b.r.hit)?{n:0,sum:0}:null,full=k=>Math.max(0,k.s.cd*1e3-k.cut),cool=k=>k.cd>0&&k.cd<Infinity;
-  const run=(b,k)=>{const r=b.r;
-    if(r.hit){W.n++;W.sum+=V['w'+RS.indexOf(b)]??=hit(buff(nh),{...plain,pen:r.pn&&!e0.hero?r.pn:0,f:r.f||0},0,(e0.boss&&r.hb||r.hit)/10)}
-    if(r.mp)mp+=r.mp;if(r.bank&&k)k.bank=r.bank;
-    for(const k of L){if(r.cut)k.cut=r.cut;if(cool(k)){if(r.cd)k.cd-=r.cd;if(r.cdr)k.cd-=full(k)*r.cdr/1000}}
-    if(r.up){b.till=r.d?now+r.d:Infinity;const n=Math.min(r.m||1,b.st+1);if(n!==b.st){b.st=n;sync()}}};
-  const fire=(t,k,w=1)=>{for(const b of RS){const r=b.r;if(r.t!==t||r.s&&!r.s.includes(k?k.si:-1)||b.gap>now||r.need&&RS[r.need[0]].st<r.need[1]||r.hold&&b.st)continue;
-    b.acc+=w*(r.p??1000)/1000;if(b.acc<1)continue;b.acc--;if(r.n&&++b.cnt<r.n)continue;b.cnt=0;if(r.g)b.gap=now+r.g;run(b,k)}};
-  const land=k=>{fire('hit',k);if(!k)fire('atk');if(RS.some(b=>b.r.t==='crit'))fire('crit',k,V.c??=chance(buff(k?k.h:nh),E))};
-  const start=(k,t,mode)=>{const n=mode==='f'?k.x.fu.d.reduce((a,d)=>a+(d[3]&&!e0.boss?0:d[2]),0):k.hn,at=mode==='f'?[t[0]]:k.at;cur={k,el:0,t,mode,n,at,j:0,done:false,cool:false};fire('use',k)};
-  sync();for(const b of RS)if(b.r.t==='start')run(b);
+  const g=game(h0),B=GD?.bat,HB=B?.h[g?.code],own=auto(h0),o=own?X.sheet(GD,h0,g).out:{},pk=own?X.perks(GD,h0,0):{},f=g&&GD?GD.fix[GD.base[g.code][5]]:{},DT=10,end=sec*1e3;
+  const src=new Map(),have=new Set((HB?h0.perks||[]:[]).map(String)),row={W:{n:0,sum:0},T:{n:0,sum:0},P:{n:0,sum:0}},N={n:0,sum:0},miss=new Set();
+  for(const p of have)src.set(p,'P');
+  if(own&&HB)for(const [s,i] of Object.entries(h0.gear||{})){const q=(s==='1'||s==='7')&&i&&B.i[i.k]?.[i.star||0];if(q){have.add(String(q));src.set(String(q),+s===1?'W':'T')}}
+  const P=[],inst=new Map(),ref=new Map(),mx={},Q=[],memo=new Map(),nh={...live(h0,{},e0),skillBonus:0,part:[]};let now=0,mp=0,cur=null,dM=1,dP=1,M={},T1={},E=e0,V={},asp=1,regen=0,dep=0,bq=HB?String(HB.b):'',uid=0;
+  const OFF='DisableSkillSlotToTarget',off=HB?HB.p.flatMap(q=>(B.r[q]?.ops||[]).filter(p=>p.t===OFF).map(p=>p.v[0]-1)):[];
+  const L=h0.skills.map((s,i)=>{const x=gsk(h0,s),id=x?String(x.id):'',r=HB&&B.r[id],h=live(h0,s,e0);return {i,id,si:num(h0,s),s,x,r,h:{...h,skillBonus:h0.skillBonus,part:[]},n:0,sum:0,bank:0,cd:(x?.init||0)*1e3,last:-1e9+i,left:x?.uses||1,ok:!x?.passive&&(s.cd>0||!!x?.seal||off.includes(num(h0,s))),t:x?.t||[0,0,0],one:r?0:total(h,s,e0).v}});
+  const base=q=>q.slice(0,-1)+'0',lane=q=>L.find(k=>k.id&&k.id===base(q)),chain=(q,z)=>{for(q=String(q);B.r[q]&&!z.has(q);q=String(B.r[q].n))z.add(q);return z},NAS=HB?chain(HB.b,new Set()):new Set(),isNa=q=>NAS.has(q),m=k=>M[k]||0,t1=k=>T1[k]||0;
+  const cnt=s=>{let n=0;for(const b of inst.values())if(b.op.s===s&&b.n>n)n=b.n;return n};
+  for(const v of B?(B.sw??=Object.values(B.r).flatMap(r=>r.ops.filter(p=>p.t==='ChangeSkillByState').map(p=>p.v))):[])if(NAS.has(v[0]))chain(v[1],NAS);
+  // Shots a skill stores first and other records release one by one.
+  const HELD=B&&(B.held??=new Set(Object.values(B.r).flatMap(r=>r.ops.filter(p=>p.t==='FlyOperation'&&!p.o).map(p=>p.v[0]+':'+p.v[1])))),stock={};
+  const PAT=new Set('UsePassiveSkill ModSkillEnabled ModSkillDisabled SetSkill ModSkill SetSkillValue ModSkillValue ModSkillPowerR EnablePassiveSkill ChangeSkillByState DisableSkillUntilStateCount'.split(' '));
+  const drop=k=>{const b=inst.get(k);if(b){inst.delete(k);PAT.has(b.op.t)?dP=1:dM=1}};
+  // Records with every active treasure, weapon, perk and buff change applied.
+  let PT={},PW={},EN={},UP={},ES={},SW={},LK=[],eff={};
+  const patch=()=>{dP=0;PT={};PW={};EN={};UP={};ES={};SW={};LK=[];eff={};for(const b of inst.values()){const {t,v}=b.op;if(!PAT.has(t))continue;
+    if(t==='ModSkillPowerR'){const k=v[0]+':'+v[1];PW[k]=(PW[k]||0)+val(v[2])*b.n}else if(t==='EnablePassiveSkill'){EN[v[0]]=/true/i.test(v[1]??'true');ES[v[0]]=b.sr}else if(t==='UsePassiveSkill'){UP[v[0]]=1;ES[v[0]]=b.sr}else if(t==='ChangeSkillByState')SW[v[0]]=v;else if(t==='DisableSkillUntilStateCount')LK.push(v);else(PT[v[0]]??=[]).push(b)}};
+  const rec=q=>{if(dP)patch();if(eff[q]!==undefined)return eff[q];let r=B.r[q]||null;if(r&&PT[q]){r=JSON.parse(JSON.stringify(r));for(const b of PT[q]){const {t,v}=b.op;for(const p of v[1]==='0'&&!/^Skill/.test(v[2]||'')?r.ops:[r.ops.find(x=>x.i===+v[1])]){
+      if(t==='ModSkillEnabled'||t==='ModSkillDisabled'){if(p)p.o=t==='ModSkillDisabled';continue}
+      const val1=/Value$/.test(t),[F,x,i]=val1?['Value',v[3],+v[2]]:[v[2],v[3],+(v[4]||0)],add=t[0]==='M',to=(a,k)=>{a[k]=add?String(val(a[k]||0)+val(x)*b.n):x};
+      if(F==='SkillMp')r.m=add?(r.m||0)+val(x)*b.n:val(x);else if(F==='SkillCoolTimeMs')r.cd=add?(r.cd||0)+val(x)*b.n:val(x);else if(F==='SkillTriggerRatio')r.p=add?(r.p??1000)+val(x)*b.n:val(x);else if(F==='SkillTriggerValue')to(r.v??=[],i);
+      else if(p){if(F==='Value'&&i===2&&p.t[0]==='d')for(const z of x.split('|'))p.f|={NoCritical:8,Critical:4,IgnoreDefence:256,IgnoreBlock:16384}[z]||0;else if(F==='Value')to(p.v??=[],i);else if(F==='DurationMs')p.d=add?(p.d||0)+val(x)*b.n:val(x);else if(F==='AddStateCount')p.a=add?(p.a??1)+val(x)*b.n:val(x);else if(/^conditionvalue$/i.test(F)){if(p.c)to(p.c[1],i)}
+        else if(F==='GroupConditionValue')p.r=val(x);else if(F==='PiercePower')p.pn=(add?p.pn||0:0)+val(x);else if(F==='CriticalPower')p.cp=(add?p.cp||0:0)+val(x);else if(F==='CriticalChance')p.cc=(add?p.cc||0:0)+val(x)}}}}return eff[q]=r};
+  const is=q=>{const r=rec(q);return !!r&&(EN[q]??!r.o)},on=p=>is(p.q)&&(!p.up||!!UP[p.q])&&(!p.en||!!EN[p.q]),who=p=>p.sr||ES[p.q];
+  const FNS={ByPhysicalAttack:()=>o.atk/1000||0,ByMagicalAttack:()=>o.atk/1000||0,ByPhysicalDefense:()=>(o.pdef||0)/1000,ByMagicalDefense:()=>(o.mdef||0)/1000,ByMaxHp2:()=>(o.hp||0)/1e4,ByHpRatioM:()=>0,ByTargetPhysicalDefense2:()=>0,ByTargetDistanceMm:()=>1,ByTargetMpRatio2:()=>1,ByRequinaPoison:()=>cnt('5040'),ByViskaSoul:()=>cnt('ViskaSoul'),ByShakmehStack:()=>cnt('ShakmehStack'),ByErzeSkill1:()=>cnt('ErzeSkill1'),By8440:()=>cnt('8440'),ByNicxPower:()=>cnt('NicxPower'),ByPiercePower:()=>(nh.pen+m('pen'))/1000,ByMagicalCriticalPower:()=>(nh.critDmg*10+m('critd'))/1000,ByTargetMpOnTime:()=>regen/1000,ByDefense:()=>((o.pdef||0)+(o.mdef||0))/1000,ByMaxHp:()=>(o.hp||0)/1000,AddTargetHpRatioM:()=>1,AddByEnemyCount:()=>1,ByRodinaTarget:()=>1+cnt('RodinaTarget')};
+  const val=v=>{if(typeof v==='number')return v;if(!v||v[0]!=='$')return +v||0;const [,n,x]=/^\$(\w+)\((-?\d+)/.exec(v)||[],F=FNS[n];if(!F){miss.add(n);return 0}return x*F()};
+  const cmp=(a,b,c)=>c==='MoreOrEqual'?a>=b:c==='More'?a>b:c==='Less'?a<b:c==='LessOrEqual'?a<=b:a===b,acc={},roll=(k,p)=>{acc[k]=(acc[k]??.5)+p/1000;if(acc[k]<1)return false;acc[k]--;return true};
+  const cond=(c,key)=>{if(!c)return true;const [t,v]=c,r=t==='State'?cnt(v[0])>0:t==='NotState'?!cnt(v[0]):t==='StateCount'?cmp(cnt(v[0]),+v[1],v[2]):t==='SkillLevel'?have.has(v[0])||P.some(z=>z.q===v[0]&&!z.up&&!z.en)||L.some(k=>k.id===v[0]):t==='Race'?v[0]==='Hero'&&!!e0.hero:t==='Boss'?!!e0.boss:t==='BattleDefineCode'?!!e0.hero:t==='Random'?roll(key,+v[0]):t==='IsCoolTime'?L.some(k=>k.id===v[0]&&k.cd>0):t==='MpRatio'?cmp(mp/6,+v[0],v[1]):t==='HpRatio'?cmp(1000,+v[0],v[1]):t==='HpRatioMore'?1000>+v[0]:t==='HpRatioMoreOrEqual'?1000>=+v[0]:t==='And'&&v.every(z=>cond(z,key));return c[2]?!r:r};
+  const may=r=>!r.c||r.c.every(c=>{const z=/(\w+)(<=|>=|==|=|<|>)(\d+)$/.exec(c);if(!z)return true;const a=/Hp/.test(z[1])?1000:/MpR/.test(z[1])?mp/6:/Pierce/.test(z[1])?nh.pen+m('pen'):1,b=+z[3];return z[2]==='<='?a<=b:z[2]==='>='?a>=b:z[2]==='<'?a<b:z[2]==='>'?a>b:a===b});
+  const pw=(q,i)=>{if(dP)patch();return (PW[q+':'+i]||0)+(PW[q+':0']||0)};
+  const flat=(q,i,v)=>{const k=lane(q);if(!k)return v;return T((T(v)+T(T(v*300*(k.s.level-1)/1000)*AWK[h0.star-1]))*(1+pw(q,i)/1000))};
+  const race=v=>v[0]!=='Hero'?0:/true/i.test(v[3]||'')?e0.hero?0:val(v[1]):e0.hero?val(v[1]):0;
+  const sync=()=>{if(dP)patch();dM=0;M={};T1={};let over=0;const sf=g?.atk==='m'?'M':'P';for(const b of inst.values()){const {t,v,g:sd,i}=b.op,z=sd===1?T1:M;if(PAT.has(t)||t==='St'||t==='dot'||t==='dmg')continue;
+      if(/^OverrideStat/.test(t)){if(v[0]==='AttackSpeed')over=+v[2];continue}
+      const x=(t==='race'?race(v):t==='boss'?e0.boss&&/true/i.test(v[0])?val(v[1]):0:t==='atk'&&!sd&&!b.fx?flat(b.q,i,val(v[0])):val(v[0])*(1+(PW[b.q+':'+i]||0)/1000))*b.n,k=t==='race'||t==='boss'?'all':/^(taken|def|defF|cres)[PM]$/.test(t)?t.endsWith(sf)?t.slice(0,-1):0:t;if(k)z[k]=(z[k]||0)+x}
+    const q=JSON.stringify([M,T1]);if(!memo.has(q))memo.set(q,{});V=memo.get(q);E={...e0,taken:e0.taken+t1('taken')/10,defDown:e0.defDown-t1('def')/10,def:Math.max(0,e0.def+t1('defF')),critRes:(e0.critRes||0)+t1('cres'),critTaken:e0.critTaken+t1('cw')/10};
+    asp=softSpd(over||((o.aspd||1000)+m('aspdF'))*(1+((pk.aspd||0)+m('aspd'))/1000))/1000;regen=(f[68]||0)*(1+(o.mpt||0)/1000)*(1+((pk.mpt||0)+m('mpt'))/1000)+m('mptF')};
+  const buff=h=>({...h,atkBuff:h.atkBuff+m('atkP')/10,atk:h.atk+m('atk'),critRate:h.critRate+m('crit')/10,critDmg:h.critDmg+m('critd')/10,pen:h.pen+m('pen'),dmgBonus:h.dmgBonus+m('all')/10});
+  const gain=()=>(f[65]||0)*(1+(o.mpa||0)/1000)*(1+((pk.mpa||0)+m('mpa'))/1000);
+  // Average damage of one operation right now, and its crit chance.
+  const dmg=(q,p,n)=>{if(dM)sync();const s2=p.s2?cnt(p.s2):0,a=val(p.v[0])+(p.per||0)*s2,b=val(p.v[1]),w=pw(q,p.i)+(isNa(q)?m('na'):0),key=[q,p.i,a,b,w,p.f,p.pn,p.cp,p.cc].join();return V[key]??=(()=>{const k=lane(q),h=buff(k?k.h:nh);h.skillBonus+=w/10;h.critDmg+=(p.cp||0)/10;h.critRate+=(p.cc||0)/10;
+    const s={...newSkill(''),na:1,f:p.f||0,base:b,atk:a/10,level:k&&!p.x?k.s.level:1,pen:p.pn||0};return a||b?[avg(h,s,E),p.f&8?0:p.f&4?1:chance(h,E)]:[0,0]})()};
+  const put=(q,v,sr)=>{const k=lane(q),r=sr?row[sr]:k||(HB&&base(q)===base(String(HB.b))?N:row.P);r.sum+=v;if(Object.values(row).includes(r))r.n++;return r};
+
+  const fire=(t,q,w=1)=>{if(dep>5)return;for(const p of P){const r=rec(p.q);if(!r||r.t!==t||p.gap>now||!on(p)||!may(r))continue;const v=r.v||[];
+      if(t==='OnState'?v[1]!==q:v[0]&&v[0]!=='None'&&v[0]!=='0'&&!v[0].split(';').includes(q))continue;if(t==='OnActiveSkill'&&v[1]==='Enemy')continue;
+      const x=w*(r.p??1000);if(x<1000?!roll(p.q,x):0)continue;if(r.cd)p.gap=now+r.cd;exec(p.q,who(p))}};
+  // Every moment of a skill and the skills chained to it.
+  // A skill that keeps recasting itself replaces normal attacks until the next skill.
+  const selfRun=q=>rec(q)?.ops.some(p=>p.t==='UseSkill'&&p.v[0]===q);let chan='';
+  const plan=(q,off=0,l=[],see=new Set())=>{const r=rec(q);if(!r||see.has(q))return l;see.add(q);l.push([off+(r.a||0),q,0]);if(r.k)for(const [t,ops] of r.k)l.push([off+t,q,ops||1]);else l.push([off+(r.a||0),q,1]);
+    const n=r.n&&String(r.n),x=n&&rec(n);if(x&&/^Next/.test(x.t)&&is(n)&&may(x)&&!(x.cd&&(gapQ[n]||0)>now)&&((x.p??1000)>=1000||roll(n,x.p))){if(x.cd)gapQ[n]=now+x.cd;if(selfRun(n))l.push([off+(r.d||0),n,-1]);else plan(n,off+(r.d||0),l,see)}return l};
+  const step=(q,ops,sr)=>ops<0?chan=q:ops?run(q,ops===1?null:ops,sr):fire('OnFireSkill',q);
+  const exec=(q,sr)=>{if(dep>5)return;dep++;for(const [t,a,ops] of plan(q).sort((a,b)=>a[0]-b[0]))t?Q.push({at:now+t,q:a,ops,sr}):step(a,ops,sr);dep--};
+  const run=(q,only,sr)=>{const r=rec(q);if(!r)return;const did=new Set(),ok=new Map(r.ops.filter(p=>p.c&&!p.b&&p.c[0]!=='Random').map(p=>[p,cond(p.c)]));for(const p of r.ops){if(p.o||only&&!only.includes(p.i))continue;if(p.p&&!did.has(p.p)&&(!only||only.includes(p.p)))continue;if(p.q&&!have.has(String(p.q)))continue;
+      if(p.r&&!roll(q+'r'+p.i,p.r)||p.h&&!roll(q+'h'+p.i,p.h))continue;if(ok.get(p)===false)continue;if(p.w){Q.push({at:now+p.w,q,op:p,ok:ok.has(p),sr});did.add(p.i);continue}if(!ok.has(p)&&!cond(p.c,q+'c'+p.i))continue;did.add(p.i);begin(q,p,sr)}};
+  const hold=(q,p,sr)=>{if(/PassiveSkill$/.test(p.t)&&/^On/.test(B.r[p.v[0]]?.t)&&!P.some(z=>z.q===p.v[0]))P.push({q:p.v[0],[p.t[0]==='U'?'up':'en']:1,gap:0,next:null});
+    const fx=p.v?.[0]?.[0]==='$'&&!PAT.has(p.t),v=fx&&rec(q)?.t!=='OnStart'?p.v.map(z=>z?.[0]==='$'?String(val(z)):z):p.v||[],k=(p.s?p.s:q)+'|'+(p.s?'':p.i)+p.t+(PAT.has(p.t)?v.slice(0,2)+(p.t.endsWith('Skill')?v[2]+(v[4]||0):p.t.endsWith('Value')?v[2]:''):''),b=inst.get(k),max=(mx[p.s]??B.x[p.s])||1,was=p.s&&!cnt(p.s),cd=p.c?.[0]==='IsCoolTime'&&L.find(z=>z.id===p.c[1][0])?.cd,till=cd?now+cd:p.d&&p.d<9e5?now+p.d:Infinity,n=Math.min(max,(b?.n||0)+(p.a??1));
+    p=fx?{...p,v}:p;if(b){const same=b.n===n&&String(b.op.v)===String(p.v);b.fx=fx;b.n=n;b.till=till;b.op=p;b.q=q;b.sr=sr;if(!same)PAT.has(p.t)?dP=1:dM=1}else{inst.set(k,{op:p,fx,q,sr,n,till,next:now+(p.k||1000)});PAT.has(p.t)?dP=1:dM=1}
+    if(was)fire('OnState',p.s)};
+  const begin=(q,p,sr,go)=>{const v=p.v||[];if(p.g===2)return;
+    if(p.t==='dmg'){if(!go&&HELD.has(q+':'+p.i)){stock[q+':'+p.i]=(stock[q+':'+p.i]||0)+1;return}const [d,c]=dmg(q,p);if(!d)return;put(q,d,sr);if(dep<5){dep++;fire('OnAttack',q);if(isNa(q))fire('OnBaseAttack',q);if(c)fire('OnCriticalSkill',q,c);dep--}return}
+    const sl=k=>v[0]==='3'||k.si===+v[v.length>3?3:0]-1,cut=(k,x)=>{if(v[2]==='UsingSkill'?cur?.k===k:v[2]==='InCoolTime'?k.cd>0&&k.cd<Infinity:0)v[2]==='UsingSkill'&&!(k.cd>0)?k.bank-=x:k.cd+=x};
+    switch(p.t){
+      case 'mhp':miss.add('MaxHp');break;
+      case 'GetMana':if(!p.g)mp=Math.max(0,mp+val(v[0]));break;case 'GetManaR':if(!p.g)mp=Math.max(0,mp+val(v[0])*6);break;
+      case 'ModActiveCooltime':if(!p.g)for(const k of L)if(sl(k))cut(k,val(v[1]));break;case 'ModActiveCooltimeR':if(!p.g)for(const k of L)if(sl(k))cut(k,full(k)*val(v[1])/1000);break;
+      case 'ModNextCooltime':case 'ModNextCooltimeR':{const k=L.find(k=>k.id===v[0]),z=P.find(z=>z.q===v[0]),x=val(v[1]),d=p.t.endsWith('R')?(k?full(k):rec(v[0])?.cd||0)*x/1000:x;if(k&&k.ok)k.cd>0&&cur?.k!==k?k.cd+=d:k.bank-=d;else{const t=P.filter(z=>rec(z.q)?.n==v[0]||z.q===v[0]);for(const y of t)y.gap=Math.max(0,y.gap+d);if(gapQ[v[0]])gapQ[v[0]]+=d}break}
+      case 'StartCooltime':{const k=L.find(k=>k.id===v[0]);if(k)k.cd=+v[1];else CD[v[0]]=now+ +v[1];break}
+      case 'SetTriggerTimer':{const z=P.find(z=>z.q===v[0]);if(z)z.next=now+ +v[1];break}
+      case 'ClearState':for(const [k,b] of [...inst])if(b.op.s===v[0])drop(k);break;
+      case 'ClearSkillOperation':for(const [k,b] of [...inst])if(b.q===v[0]&&(v[1]==='0'||b.op.i===+v[1]))drop(k);break;
+      case 'ModStateCount':for(const [k,b] of [...inst])if(b.op.s===v[0]){b.n=Math.min((mx[v[0]]??B.x[v[0]])||1,b.n+val(v[1]));PAT.has(b.op.t)?dP=1:dM=1;if(b.n<1)drop(k)}break;
+      case 'ChangeStateValue':if(v[1]==='MaxStack')mx[v[0]]=+v[2];break;
+      case 'UsePassiveSkill':if(/^On(?!Start)/.test(rec(v[0])?.t)){hold(q,p,sr);break}
+      case 'UseSkill':if(v[0]===q){chan=q;break}go1(v[0],sr);break;
+      case 'FlyOperation':{const z=v[0]+':'+v[1],o1=rec(v[0])?.ops.find(x=>x.i===+v[1]);for(let n=+v[2]||1;o1&&n>0&&stock[z]>0;n--){stock[z]--;begin(v[0],o1,sr,1)}break}
+      case 'CreateProjectile':{const [s,d,i]=B.j[v[0]]||[];if(s)for(let t=i||d;i?t<=d:t<=d&&t===d;t+=i||1)Q.push({at:now+t,q:String(s),ops:1,sr});break}
+      default:hold(q,p,sr)}};
+  // A chained skill with its own cooldown waits for it.
+  const gapQ={},CD={},go1=(q,sr)=>{const r=rec(q);if(!r||!is(q)||!may(r)||(gapQ[q]||0)>now)return;if((r.p??1000)<1000&&!roll(q,r.p))return;if(r.cd)gapQ[q]=now+r.cd;if(r.t==='NextActiveSkill'&&cur?.k&&cur.k!==N){Object.assign(cur,{ev:plan(q).sort((a,b)=>a[0]-b[0]),j:0,el:0,t:[0,r.d||0,r.d||0]});return}exec(q,sr)};
+  // A swapped-in skill that only switches the mode off again is left alone.
+  const stop=(q,z=0)=>z<4&&!!B.r[q]&&!B.r[q].n&&B.r[q].ops.every(p=>/^(Clear|StartCool)/.test(p.t)||p.t==='EnablePassiveSkill'&&/false/i.test(p.v[1])||p.t==='UseSkill'&&stop(p.v[0],z+1));
+  const full=k=>{const q=now1(k),r=k.r&&rec(q);if(q!==k.id)return r.cd||0;return Math.max(0,k.s.cd*1e3+(r?(r.cd||0)-(k.r.cd||0):0))},cost=k=>{const q=now1(k),r=k.r&&rec(q);if(q!==k.id)return r.m||0;return Math.max(0,(k.x?.mana||0)*1e3+(r?(r.m||0)-(k.r.m||0):0))};
+  // The skill a slot holds right now; some swapped-in skills have their own cooldown.
+  const now1=k=>{if(!k.r)return k.id;if(dP)patch();const z=SW[k.id];return z&&B.r[z[1]]?z[1]:k.id},solo=k=>now1(k)!==k.id&&/true/i.test(SW[k.id][2]||'');
+  const lock=k=>LK.some(([ids,s,n])=>ids.split('|').includes(k.id)&&cnt(s)<+n);
+  const start=k=>{const q=now1(k),own1=solo(k);let t=k.t;if(q!==k.id){const r=rec(q);t=[r.a||0,r.d||r.a||0,r.d||r.a||0]}
+    cur={k,el:0,t,own1,q,ev:k.r?plan(q).sort((a,b)=>a[0]-b[0]):null,j:0,done:false,cool:false};if(k.r)fire('OnActiveSkill',q)};
+  if(HB)for(const q of [...HB.p.map(String),...L.flatMap(k=>(HB.e[HB.s.findIndex(s=>String(s)===k.id)]||[]).slice(0,k.s.up||0).map(String)),...have])if(!P.some(p=>p.q===q))P.push({q,sr:src.get(q),gap:0,next:null});
+  // Passives that a weapon, treasure or perk switches on or off, starting ones included.
+  const wake=f=>{for(const p of P){const r=rec(p.q);if(!/^On(Wave)?Start$/.test(r?.t)||f&&!f(r))continue;if(!on(p)||!may(r)){if(p.did){p.did=0;for(const [k,b] of [...inst])if(b.q===p.q&&!b.op.d)drop(k)}}else if(!p.did){p.did=1;exec(p.q,who(p))}}};let woke='';
+  sync();wake(r=>r.ops.every(p=>PAT.has(p.t)||p.t==='ChangeStateValue'));wake();
   for(;now<end;now+=DT){
-    for(const b of RS){const r=b.r;if(b.st&&b.till<=now){b.st=0;sync()}if(r.t==='tick'&&now&&now%r.ms===0)run(b);
-      if(r.t==='cool'){const n=L.filter(k=>k.ok&&cool(k)).length;b.till=Infinity;if(n!==b.st){b.st=n;sync()}}}
-    if(cur){cur.el+=DT*asp;
-      if(cur.k===N){const a=na[step];while(cur.j<a[2].length&&a[2][cur.j][0]<=cur.el){const p=a[2][cur.j++][1];N.sum+=(V['n'+p]??=hit(buff(nh),plain,0,p))*(1+m('na')/1000);land()}
-        if(!cur.done&&cur.el>=a[1]){cur.done=true;N.n++;mp+=gain}
-        if(cur.el>=a[0]){cur=null;step=(step+1)%na.length}}
-      else{const c=cur,k=c.k,out=c.el>=(c.t[2]??c.t[1])&&c.el>=c.t[1]&&c.el>=c.t[0];if(k&&!c.done&&c.el>=c.t[0]){c.done=true;k.n++}
-        while(k&&c.j<c.n&&(out||c.at[Math.floor(c.j*c.at.length/c.n)]<=c.el)){c.j++;k.sum+=val(k,c.mode)/c.n;land(k)}
-        if(!c.cool&&c.el>=c.t[1]){c.cool=true;if(c.mode!=='f'&&--k.left<1){k.cd=k.x?.seal?Infinity:Math.max(0,full(k)-k.bank);k.bank=0;k.left=k.x?.uses||1}fire('end',k)}
-        if(out){cur=null;const l=L.filter(k=>k.x?.seal);if(l.length&&l.every(k=>k.cd===Infinity)){for(const k of l)k.cd=0;cur={k:0,el:0,t:[0,0,l[0].x.seal],done:true,cool:true}}}}}
+    for(const [k,b] of inst){if(b.op.t==='dot')while(b.next<=now&&b.next<=b.till){b.next+=b.op.k||1000;put(b.q,dmg(b.q,b.op)[0]*b.n,b.sr)}if(b.till<=now)drop(k)}
+    for(let i=0;i<Q.length;i++)if(Q[i].at<=now){const z=Q.splice(i--,1)[0];if(z.op){if(z.ok||cond(z.op.c,z.q+'c'+z.op.i))begin(z.q,z.op,z.sr)}else step(z.q,z.ops,z.sr)}
+    for(const p of P){const r=rec(p.q);if(!r||r.t!=='OnTimer'&&r.t!=='OnAuto'||!on(p)){if(r&&(r.o||p.up))p.next=null;if(r?.t==='OnMpRatio'){const z=on(p)&&mp/6>=+r.v[1]&&mp/6<=+r.v[2];if(z&&!p.in)exec(p.q,who(p));p.in=z}continue}const T0=r.t==='OnTimer'?+r.v[0]:r.cd||1000;p.next??=now+(r.t==='OnTimer'?+(r.v[1]??T0):r.ini||0);if(p.next<=now&&may(r)){p.next=now+T0;if((r.p??1000)>=1000||roll(p.q,r.p))exec(p.q,who(p))}}
+    if(dM)sync();{if(dP)patch();const z=JSON.stringify(EN);if(z!==woke){woke=z;wake()}}
+    if(cur){cur.el+=DT*asp;const c=cur,k=c.k;
+      if(k===N){while(c.j<c.ev.length&&c.ev[c.j][0]<=c.el){const z=c.ev[c.j++];step(z[1],z[2])}
+        if(!c.done&&c.el>=c.a){c.done=true;if(!c.ch){N.n++;mp+=gain()}}
+        if(cur===c&&c.el>=c.d){const n=c.r.n&&String(c.r.n);bq=n&&isNa(n)?n:String(HB.b);cur=null}}
+      else{const out=c.el>=(c.t[2]??c.t[1])&&c.el>=c.t[1]&&c.el>=c.t[0];if(k&&!c.done&&c.el>=c.t[0]){c.done=true;k.n++;if(!k.r)k.sum+=k.one}
+        if(k&&c.ev){while(c.j<c.ev.length&&c.ev[c.j][0]<=c.el){const z=c.ev[c.j++];step(z[1],z[2])}if(out)for(;c.j<c.ev.length;c.j++){const z=c.ev[c.j];Q.push({at:now+z[0]-c.el,q:z[1],ops:z[2]})}}
+        if(!c.cool&&c.el>=c.t[1]){c.cool=true;if(c.own1)CD[c.q]=now+(rec(c.q).cd||0);else if(--k.left<1){k.cd=k.x?.seal?Infinity:Math.max(0,full(k)-k.bank);k.bank=0;k.left=k.x?.uses||1;if(k.cd>0&&k.r)fire('OnCoolTime',k.id)}}
+        if(out){cur=null;for(const [z,b] of [...inst])if(b.op.u)drop(z);const l=L.filter(k=>k.x?.seal);if(l.length&&l.every(k=>k.cd===Infinity)){for(const k of l)k.cd=0;cur={k:0,el:0,t:[0,0,l[0].x.seal],done:true,cool:true}}}}}
     for(const k of L)if(k.cd>0)k.cd-=DT;mp=Math.min(6000,mp+regen*DT/1000);
     if(!cur||cur.k===N){
-      if(fu&&now>fu.by)fu=null;
-      if(fu){if(mp>=fu.k.x.fu.mp*1e3){const k=fu.k;mp-=k.x.fu.mp*1e3;fu=null;step=0;start(k,k.x.fu.t,'f');continue}}
-      const k=L.filter(k=>k.ok&&k.cd<=0).sort((a,b)=>a.last-b.last)[0];
-      if(k&&mp>=k.cost){mp-=k.cost;const mode=k.x?.uses&&now-k.last<=7e3?'a':'';k.last=now;step=0;start(k,k.t,mode);
-        if(k.x?.fu)fu={k,by:now+k.x.fu.w*1e3};if(k.x?.rs){const r=L[k.x.rs[0]];r.cd=0;r.left=k.x.rs[1]}}
-      else if(!cur&&na.length)cur={k:N,el:0,j:0,done:false}}
+      const k=L.filter(k=>k.ok&&!(off.includes(k.si)&&[...inst.values()].some(b=>b.op.t===OFF&&b.op.v[0]-1===k.si))&&(solo(k)?(CD[now1(k)]||0)<=now:k.cd<=0)&&!(now1(k)!==k.id&&stop(now1(k)))).sort((a,b)=>a.last-b.last)[0];
+      if(k&&!lock(k)&&mp>=cost(k)){mp-=cost(k);k.last=now;bq=HB?String(HB.b):'';start(k);
+        if(k.x?.rs){const r=L[k.x.rs[0]];r.cd=0;r.left=k.x.rs[1]}}
+      else if(!cur&&HB){if(dP)patch();const q=chan||(SW[bq]&&rec(SW[bq][1])?SW[bq][1]:bq),r=rec(q);if(r&&r.d)cur={k:N,ch:chan,el:0,j:0,q,r,a:r.a||0,d:r.d,ev:(r.k?r.k.map(([t,ops])=>[t,q,ops||1]):[[r.a||0,q,1]]).concat([[r.a||0,q,0]]).sort((a,b)=>a[0]-b[0]),done:false}}}
   }
-  const v=N.sum+(W?.sum||0)+L.reduce((a,k)=>a+k.sum,0);return {v,dps:v/sec,N,W,L,more:L.some(k=>k.more&&k.n)}}
+  const v=N.sum+row.W.sum+row.T.sum+row.P.sum+L.reduce((a,k)=>a+k.sum,0);return {v,dps:v/sec,N,W:row.W.n?row.W:null,T:row.T.n?row.T:null,P:row.P.n?row.P:null,L,miss,more:miss.size>0}}
 const fromGame=(g,level=100)=>g.sk.map(s=>({...newSkill(s.name),sid:s.id,base:parts(s)[0]?.base||0,atk:parts(s)[0]?.atk||0,level,hits:parts(s)[0]?.n||1,hn:1,hl:1,cd:s.cd||0}));
 const go=p=>{if(location.hash===p)route();else location.hash=p};
 // One save runs at a time; anything changed meanwhile goes in the next pass.
@@ -769,8 +842,8 @@ const worth=(h,r=live(h,{up:0},h.enemy))=>{const me=ME.replace('NAME',(game(h)?.
   re=new RegExp(`([\\d.]+)% of ${me}${ATK}|\\b(?:increas(?:es?|ing) (?:(?:ATK Spd|Attack Speed) by [\\d.]+% and )?${me}${ATK}${BOTH}|(?<!['’]s? |their |on )${me}${ATK}(?: is(?: additionally)? increased| increases)) by (?:an additional )?([\\d.]+)%`,'gi');
   return t=>t.replace(re,(m,a,b)=>`${m} <span class="av">(${fmt(a?tot*a/100:r.atk*b/100)})</span>`)};
 const DEALT={all:'DMG dealt',dmg:'DMG to non-heroes',vsHero:'DMG to heroes',boss:'DMG to bosses'};
-function effect(s,i){const bt=s===1&&GD.fx[i.k]?.[i.star||0]?.[2]&&GD.fx[i.k][i.star||0],[t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],nu=[...new Set((e?.n||[]).map(([v,n])=>`S${n} ${v>0?'+':'−'}${Math.abs(v)/10}%`))],l=Object.entries(e||{}).filter(([k])=>k!=='n').flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
-  return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length||bt?'.':''):bt?'':'Not counted in the damage.'}${bt?` ${bt[3]?'Partly counted':'Counted'} in Battle.`:''}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
+function effect(s,i){const bt=(s===1||s===7)&&!!GD.bat.r[GD.bat.i[i.k]?.[i.star||0]],[t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],nu=[...new Set((e?.n||[]).map(([v,n])=>`S${n} ${v>0?'+':'−'}${Math.abs(v)/10}%`))],l=Object.entries(e||{}).filter(([k])=>k!=='n').flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
+  return `<p class="y">Effect</p><p>${worth(H())(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length||bt?'.':''):bt?'':'Not counted in the damage.'}${bt?' Timed and triggered parts run in Battle.':''}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
 let back;
 function openPW(w,n){back=document.activeElement;PW={w,n};$('pwL').innerHTML=$('pwR').innerHTML='';$('pw').scrollTop=0;pop2();$('pwX').focus()}
 const shutPW=()=>{const q=PW.w==='rune'?'#henge':`#gear [data-slot="${PW.n}"]`;PW=null;pop2();(back?.isConnected?back:document.querySelector(q))?.focus()};
@@ -782,7 +855,7 @@ function perk(){
    +`<div class="tp"><div class="tks" role="group" aria-label="Extra Transcend Points">${h.tr?[5,10,15].map(n=>`<button data-tk="${n}" aria-pressed="${n<=h.xp}" title="${n} extra Transcend Points" aria-label="${n} extra Transcend Points"><img class="tk" src="art/u_tp.webp" alt="">+${n}</button>`).join(''):''}</div><div class="tpr"><span><img src="art/u_tp.webp" alt="Transcend Points">${used}/${max+(h.tr?h.xp:0)}</span><button class="b" data-a="reset"${h.perks.length?'':' disabled'}>Reset Perks</button></div></div>`}
 const pic=p=>{const l=Object.keys(GD.perks);return `<u style="background-position:${cell(l.indexOf(String(p)),33,Math.ceil(l.length/33))}"></u>`};
 let asked,wait;
-const about=p=>{const [,d,e]=GD.perks[p];return worth(H())(esc(d||'No text in the game files.')).replace(/\{=(\d+)\}/g,(_,b)=>`<strong>${fmt(raw(H(),H().skills[String(p)[6]-1],{base:+b,atk:0}))}</strong>`)+(!e?'<br><span class="soft">Not counted in the damage.</span>':Object.keys(e).join()==='n'?'<br><span class="soft">Counted in the skill text, not in the damage.</span>':'')};
+const about=p=>{const [,d,e]=GD.perks[p];return worth(H())(esc(d||'No text in the game files.')).replace(/\{=(\d+)\}/g,(_,b)=>`<strong>${fmt(raw(H(),H().skills[String(p)[6]-1],{base:+b,atk:0}))}</strong>`)+(!e?`<br><span class="soft">${GD.bat.r[p]?'Counted in Battle only.':'Not counted in the damage.'}</span>`:Object.keys(e).join()==='n'?'<br><span class="soft">Counted in the skill text, not in the damage.</span>':'')};
 // Hovering a perk for one second shows what it does.
 const unhover=()=>{clearTimeout(wait);$('ptip').hidden=true};
 $('perk').addEventListener('pointerover',ev=>{const b=ev.target.closest('[data-perk]');if(!b||ev.pointerType!=='mouse'||b.contains(ev.relatedTarget))return;unhover();
@@ -1008,9 +1081,9 @@ function show(){
   const M=H().skills.map(x=>[x,total(live(H(),x,e),x,e)]),lab=t=>t.any?fmt(t.v)+(t.more?'+':''):'No damage';
   [...$('skills').children].forEach((b,i)=>{const t=M[i]?.[1],d=b.querySelector('.dm');if(t&&d)d.textContent=t.any?'DMG '+lab(t):''});
   const me=M[S.sk][1];
-  if(where==='bat'){const F=fight(H(),e,H().time),q=F.more?'+':'',n=$('secs'),R=[...F.L.map(k=>[slot(k.s,k.i),k,`<i class="sl">${icon(H(),k.s)}</i>`,`data-i="${k.i}" aria-pressed="${k.i===S.sk}"`]),['Normal Attack',F.N,`<i class="sl"><img src="art/u_${game(H())?.atk==='m'?'mag':'phys'}.webp" alt=""></i>`,'data-na aria-disabled="true"'],...(F.W?[['Unique Weapon',F.W,`<i class="sl">${tile(1,H().gear[1])}</i>`,'data-uw aria-disabled="true"']]:[])],top=Math.max(1,...R.map(x=>x[1].sum));if(document.activeElement!==n)n.value=H().time;
+  if(where==='bat'){const F=fight(H(),e,H().time),bare=auto(H())&&Object.values(H().gear).some(i=>i?.o?.some(Boolean)),F0=bare?fight({...H(),gear:Object.fromEntries(Object.entries(H().gear).map(([s,i])=>[s,i&&{...i,o:[]}]))},e,H().time).v:Infinity,q=F.more?'+':'',n=$('secs'),R=[...F.L.map(k=>[slot(k.s,k.i),k,`<i class="sl">${icon(H(),k.s)}</i>`,`data-i="${k.i}" aria-pressed="${k.i===S.sk}"`]),['Normal Attack',F.N,`<i class="sl"><img src="art/u_${game(H())?.atk==='m'?'mag':'phys'}.webp" alt=""></i>`,'data-na aria-disabled="true"'],...[['Unique Weapon',F.W,1],['Unique Treasure',F.T,7],['Transcend Perks',F.P]].filter(x=>x[1]).map(([l,k,s])=>[l,k,`<i class="sl">${s?tile(s,H().gear[s]):'<img src="art/u_tp.webp" alt="">'}</i>`,'data-uw aria-disabled="true"'])],top=Math.max(1,...R.map(x=>x[1].sum));if(document.activeElement!==n)n.value=H().time;
   $('meter').innerHTML=`${face(H())}<span><small>Dps</small> ${fmt(F.dps)}${q}</span><span class="gz">${fmt(F.v)}${q}</span>`;
-  $('bsL').innerHTML=R.map(([l,k,ic,at])=>`<button ${at}>${ic}<b>${esc(l)}${k.x?.passive?'':` <small>×&nbsp;${k.n}</small>`}</b><span class="gz" style="--w:${k.sum/top*100}%">${(k.sum/(F.v||1)*100).toFixed(1)}%</span><em>${k.x?.passive?'Passive':fmt(k.sum)+(k.more&&k.n?'+':'')}</em></button>`).join('')}
+  $('bsL').innerHTML=R.map(([l,k,ic,at])=>`<button ${at}>${ic}<b>${esc(l)}${k.x?.passive&&!k.n?'':` <small>×&nbsp;${k.n}</small>`}</b><span class="gz" style="--w:${k.sum/top*100}%">${(k.sum/(F.v||1)*100).toFixed(1)}%</span><em>${k.x?.passive&&!k.sum?'Passive':fmt(k.sum)+(k.more&&k.n?'+':'')}</em></button>`).join('')+(F.v>F0?`<p class="soft">Additional Options add ${fmt(F.v-F0)} damage (+${((F.v/F0-1)*100).toFixed(1)}%).</p>`:'')}
   $('fEnemy-defDown-h').textContent='Total defense change is '+shred(Math.round(e.defBuff*10)-Math.round(e.defDown*10))/10+'%';
   const b=H(),now={fDmg:lab(me),fEnemy:foe+(e.defDown?` −${e.defDown}%`:''),fBuff:[b.classLv&&'Class Lv '+b.classLv,b.guildLv&&'Guild Lv '+b.guildLv,b.atkBuff&&`ATK +${b.atkBuff}%`,b.dmgBonus&&`DMG +${b.dmgBonus}%`,b.skillBonus&&`Skill DMG +${b.skillBonus}%`].filter(Boolean).join(', ')||'None'};for(const d of $('bpane').children)d.querySelector('em').textContent=now[d.dataset.n];
   tip();if(where==='bat')pop();
@@ -1290,7 +1363,7 @@ async function gameData(){
   const j=u=>fetch(u+VER).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
   j('mechanics.json').then(x=>{MC=x;const g=[...new Set(x.cats.map(c=>c[0]))];$('fxm').innerHTML=g.map(n=>`<optgroup label="${n}">${x.cats.map((c,i)=>c[0]===n?`<option value="${i}">${c[1]}</option>`:'').join('')}</optgroup>`).join('');if(S.fx?.[3])$('fxm').value=S.fx[3];effects()},()=>{});
-  try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO')&&(d>=9000||t<=TOP))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT;GD.art=c.art;GD.fx=c.fx;GD.sfx=c.sfx}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
+  try{const [a,b,c,bt]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json'),j('battle.json')]);GD=b;GD.bat=bt;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO')&&(d>=9000||t<=TOP))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT;GD.art=c.art;GD.fx=c.fx;GD.sfx=c.sfx}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
   draw();effects();if(!$('ros').hidden)roster();ranking()}
 function start(d){
