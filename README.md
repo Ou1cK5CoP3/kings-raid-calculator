@@ -30,6 +30,10 @@ Soul Weapons (`soul` in `stats.json`): ATK and Max HP are `roll*per*(1000+rate[l
 
 Gear templates are saved beside the heroes (`templates/`). On another class they switch to that class's version of the same set; items the hero cannot wear are skipped and named.
 
+Best Gear (Gear tab) finds the items, options, enchants and runes that make one hero's strongest single skill hit as big as possible, averaged over crits, against the enemy on the Battle page. It tries every mix of sets, then improves options with repeatable restarts. On cases small enough to try every combination it gave the same answer. No limit on repeated options was found in the game files, so the limit is a setting.
+
+Ranking (`#ranking`) puts one gear set on every hero and sorts them by the same single hit. Each hero gets the class version of the set, its own unique items and the perks that help that hit most. Cooldowns, damage over time, timed and stacking effects are not counted.
+
 Perk texts: missing numbers come from the perk's own records, with stack limits from `StateTable` and formulas from `ExpressionTable`. Where the game's text and its records disagree (about 20 perks, such as Precision Shot: text 16.8%, record 14%), the page prints the record, because that is what the calculator counts. `{=41}` in a perk text is a flat amount worked out from Skill Level and stars. Maya's skill perks and T5 perks have no text in the game files.
 
 Misconceptions (header link, right of Status Effects) pairs common claims with what the code and skill records say, plus exceptions by hero, skill, perk or item. The list is plain HTML in `index.html` (`#mis`). A damage-over-time tick runs the same crit roll as a hit; only the record's "cannot crit" flag stops it, and Maya's unique weapon is the one hero DoT without that flag.

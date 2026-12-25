@@ -135,6 +135,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .h{margin:calc(-6*var(--u)) 0 calc(10*var(--u));padding:calc(12*var(--u));text-align:center;background:url(art/u_title2.webp) center/100% 100%;color:var(--orange)}
 .y{margin-top:calc(16*var(--u));color:var(--lv);font-size:calc(27*var(--u))}.line select,.line input{color:var(--orange)!important}
 .seg.s3{grid-template-columns:repeat(3,1fr);margin-top:calc(8*var(--u))}.tpl{display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u)) calc(56*var(--u));gap:calc(10*var(--u));align-items:center;margin-top:calc(8*var(--u))}.tpl span{overflow-wrap:anywhere;font-size:calc(26*var(--u));line-height:1.2}.tpl small{display:block;color:var(--soft);font-size:calc(19*var(--u))}.tpl .rm{position:static;display:block;height:calc(56*var(--u))}.row input[data-tn]{flex:2;min-width:0;text-align:left}
+.rkw{flex:1;min-height:0;display:grid;grid-template-columns:calc(560*var(--u)) minmax(0,1fr);gap:calc(24*var(--u));padding:0 calc(40*var(--u)) calc(30*var(--u))}.rkx{display:flex;gap:calc(12*var(--u));align-items:center;justify-content:end}.rkr{display:grid;grid-template-columns:calc(56*var(--u)) calc(96*var(--u)) minmax(0,1fr) calc(330*var(--u)) calc(180*var(--u));gap:calc(16*var(--u));align-items:center;padding:calc(10*var(--u));margin-top:calc(8*var(--u));background:#0b0d16b0}.rkp{text-align:center;color:var(--orange);font-weight:400}.rkd{text-align:right;font-variant-numeric:tabular-nums}.rkd b{font-weight:400;font-size:calc(34*var(--u));color:var(--orange)}.rkd small{display:block}.rkf i{display:block;aspect-ratio:1;border:1px solid #8a7650}.rkf u{display:block;height:100%;background:url(art/_portraits.webp) no-repeat;background-size:1200% 900%}.rks{display:flex;gap:calc(10*var(--u));align-items:center}.rks .sl{flex:none;width:calc(46*var(--u));height:calc(46*var(--u));padding:calc(3*var(--u))}.rkk{display:flex;flex-wrap:wrap;gap:calc(4*var(--u));margin-top:calc(4*var(--u))}.rkk .pkI{width:calc(50*var(--u));padding:calc(3*var(--u))}#rkO .slots{margin:calc(8*var(--u)) 0}#rkO .tile{width:100%;height:auto;aspect-ratio:1}.rkd i{display:block;height:calc(6*var(--u));margin:calc(6*var(--u)) 0 0 auto;background:var(--orange)}
 .slots small{color:var(--ink);font-size:calc(19*var(--u))}
 .line{display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u)) calc(130*var(--u));gap:calc(10*var(--u));align-items:center;margin-top:calc(8*var(--u))}
 .line select:only-child{grid-column:1/-1}.line.r{grid-template-columns:minmax(0,1fr)}.line small{color:var(--soft);font-size:calc(20*var(--u))}
@@ -250,6 +251,8 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .e h3{font-size:calc(29*var(--u))}.e small{color:var(--soft);font-size:calc(21*var(--u));display:block}.e p.y{color:var(--lv)}
 #toast{position:fixed;left:68%;top:calc(8*var(--u));transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;gap:calc(20*var(--u));align-items:center;padding:calc(6*var(--u)) calc(24*var(--u));background:#0b0d16f2;border:solid #a98a5a;border-width:1px 0;max-width:94vw}
 .name #toast{position:absolute;left:50%;top:auto;bottom:calc(100% + 8*var(--u));pointer-events:auto;white-space:normal;width:max-content;max-width:min(860*var(--u),90vw)}#toast button{flex:none}
+@media(max-width:480px){header nav{flex-wrap:wrap;justify-content:flex-end;max-width:200px}header a.n{padding:7px 5px}}
+@media(max-width:900px){.rkw{display:block;overflow:auto;padding:0 8px 12px}.rkr{grid-template-columns:22px 54px minmax(0,1fr) auto;gap:4px 8px;padding:8px}.rkd{grid-column:3/-1;grid-row:2;text-align:left}.rkd b{font-size:20px}.rkd i{margin-left:0}.rkr .b{grid-column:4;grid-row:1}.rks .sl{width:28px;height:28px;padding:2px}.rkk .pkI{width:32px;padding:2px}#rkO .slots{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:900px){#toast{left:50%;top:auto;bottom:12px;width:max-content;white-space:normal}}
 
 .lv button{flex:none;width:calc(84*var(--u));height:calc(84*var(--u));background:url(art/u_plus.webp) center/100% 100%}
@@ -296,7 +299,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <body>
 <header><div>
 <button id="back" aria-label="Back to the hero"></button><h1 id="where">Hero Info</h1>
-<nav aria-label="Pages"><a class="n" href="#battle" id="fight">Battle</a><a class="n" href="#effects" id="nFx">Status Effects</a><a class="n" href="#misconceptions" id="nMis">Misconceptions</a></nav>
+<nav aria-label="Pages"><a class="n" href="#ranking" id="nRank">Ranking</a><a class="n" href="#battle" id="fight">Battle</a><a class="n" href="#effects" id="nFx">Status Effects</a><a class="n" href="#misconceptions" id="nMis">Misconceptions</a></nav>
 </div></header>
 <main>
 <div id="calc">
@@ -380,6 +383,10 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <p class="soft" id="fxf">Limit in tooltip: varies by skill. Not stated: the skill text gives no stacking rule.</p>
 </div>
 </section>
+<section id="rank" class="page" aria-labelledby="where" hidden>
+<div class="tap scroll" id="rkC" role="group" aria-label="Class"></div>
+<div class="rkw"><div class="scroll" id="rkO"></div><div class="scroll"><p class="soft">Ranked by the strongest single skill hit, averaged over crits. Cooldowns, damage over time, timed and stacking effects are not counted. <span id="rkN" role="status"></span></p><div id="rkL"></div></div></div>
+</section>
 <section id="mis" class="page" aria-labelledby="where" hidden>
 <div class="scroll">
 <p class="soft">Common claims checked against the code and skill records of game version 1.7.8. Not yet measured in a real fight. S1 to S4 are the skill slots.</p>
@@ -413,7 +420,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=19" id="ver"></script>
+<script src="stats.js?v=20" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -652,7 +659,7 @@ function gear(){
   el.innerHTML=(h.manual?'<div class="box soft"><p>This hero uses typed stats, so gear is not counted.</p><button class="b" data-a="auto">Use Level and Gear</button></div>':'')
     +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=iname(l,i),v=i&&X.main(GD,n,g.cls,i,h.level);return `<button data-slot="${n}" title="${t}" aria-label="${t}">${tile(n,i)}${l}${v?`<small>${X.NAME[X.stat(n,i.sub)+'P'].replace('Max ','')} ${v.toLocaleString()}</small>`:''}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Equip All</button><button class="b" data-a="clear">Unequip all</button></div></section>`
     +`<section class="box"><h3>Runehenge</h3><div class="mini">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button data-rune="${n}" title="${rname(h,n)}" aria-label="${rname(h,n)}">${rtile(h,n)}</button>`).join('')}</div></section>`
-    +`${soulBox(h,g)}<section class="box"><h3>Gear Templates</h3><div class="row"><input data-tn maxlength="40" placeholder="Template name" aria-label="Template name"><button class="b" data-a="tsave"${Object.keys(h.gear).length?'':' disabled'}>Save Gear</button></div>${S.tpl?.length?S.tpl.map(t=>`<div class="tpl"><span>${esc(t.name)}<small>${X.SLOTS.filter(([n])=>t.g[n]).map(x=>x[1]).join(', ')}</small></span><button class="b" data-tp="${esc(t.id)}">Equip</button><button class="rm" data-td="${esc(t.id)}" title="Delete" aria-label="Delete ${esc(t.name)}"></button></div>`).join(''):'<p class="soft">Saves this hero’s equipment, with stars, options and enchants, to equip on any hero.</p>'}</section>`;
+    +`${soulBox(h,g)}${bestBox(h)}<section class="box"><h3>Gear Templates</h3><div class="row"><input data-tn maxlength="40" placeholder="Template name" aria-label="Template name"><button class="b" data-a="tsave"${Object.keys(h.gear).length?'':' disabled'}>Save Gear</button></div>${S.tpl?.length?S.tpl.map(t=>`<div class="tpl"><span>${esc(t.name)}<small>${X.SLOTS.filter(([n])=>t.g[n]).map(x=>x[1]).join(', ')}</small></span><button class="b" data-tp="${esc(t.id)}">Equip</button><button class="rm" data-td="${esc(t.id)}" title="Delete" aria-label="Delete ${esc(t.name)}"></button></div>`).join(''):'<p class="soft">Saves this hero’s equipment, with stars, options and enchants, to equip on any hero.</p>'}</section>`;
   pop2()}
 const HENGE=['Doh','Laz','Geb','Orh','Ans'],AT=[[42.8,23],[16.1,47.6],[69.5,47.6],[22.2,74.5],[63.1,74.5]];
 // Slots 0 to 4 hold normal runes, 5 to 9 Runes of Blasphemy.
@@ -726,6 +733,7 @@ $('gear').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   if(a==='auto')h.manual=0;
   if(a==='fill')for(const [s] of X.SLOTS)if(!h.gear[s]){const l=pool(g,s).filter(x=>x.lv<=h.level&&(!x.sub||x.sub===11)&&!twin(h,s,x.k)),x=l.find(x=>x.d===6001&&x.set===1)||l.find(x=>x.d===9001||x.d===90004)||l[0];if(x)wear(h.gear[s]={star:s>6&&s<11?0:5,o:[]},x)}
   if(a==='clear'){const old=h.gear;h.gear={};toast('Removed all gear',()=>{h.gear=old;touch(h);draw()})}
+  if(a==='best'){const q=BG(),old={gear:h.gear,runes:h.runes,manual:h.manual},was=topShot({...h,manual:0},h.enemy),r=bestGear(h,{...q,tier:Math.min(q.tier,wearT(h))});if(!r)return toast('No skill of this hero deals damage.',()=>{});Object.assign(h,{gear:r.gear,runes:r.runes,manual:0});norm(h);const n=topShot(h,h.enemy);q.id=h.id;q.t=`${slot(n.s,n.i)}, ${n.l}: ${fmt(was?.av||0)} → ${fmt(n.av)}`;toast('Best gear equipped. '+q.t,()=>{Object.assign(h,old);q.t='';touch(h);draw()})}
   if(a==='soff'){const o=h.soul;h.soul={};toast('Removed the typed amounts.',()=>{h.soul=o;touch(h);draw()})}
   if(b.dataset.sa){h.soul.a=+b.dataset.sa;return redo(`[data-sa="${h.soul.a}"]`)}
   if(a==='tsave'){const n=$('gear').querySelector('[data-tn]').value.trim()||(h.name||'Hero')+' gear',old=(S.tpl??=[]).find(t=>t.name===n),t={id:old?.id||uid(),name:n,g:structuredClone(h.gear)};S.tpl=old?S.tpl.map(x=>x===old?t:x):[...S.tpl,t];keepT(t);toast((old?'Replaced ':'Saved ')+n,()=>{S.tpl=old?S.tpl.map(x=>x===t?old:x):S.tpl.filter(x=>x!==t);keepT(old||t,!old);gear()})}
@@ -746,6 +754,7 @@ const clamp=(a,b,x)=>Math.min(b,Math.max(a,Math.round(x)||a));
 function refit(n,s){if(s===5)n.star=Math.min(n.star,GD.art[n.k].length-1);const ol=X.opts(GD,s,n),fit=(o,l)=>{const r=o&&l[o[0]]&&X.range(l[o[0]],n.star);return r?[o[0],clamp(r[0],r[1],o[1])]:null};n.o=Array.from((n.o||[]).slice(0,X.LINES[n.d]||0),o=>fit(o,ol));if(n.e)n.e=fit(n.e,GD.en)}
 addEventListener('change',ev=>{const t=ev.target,id=t.dataset.g;if(!id)return;const h=H(),s=PW?.n,i=PW?.w==='item'&&h.gear[s],v=t.value,[a,b]=id.split(':');
   if(a==='f'||a==='fk'){PW[a==='f'?'f':'k']=a==='f'&&v>0&&PW.w==='item'?+v:v;$('pwR').querySelector('.scroll').scrollTop=0;pop2();return $('pwR').querySelector(`[data-g="${id}"]`).focus()}
+  if(a==='bg'){const q=BG();q[b]=t.type==='checkbox'?+t.checked:+v;q.t='';return}
   if(a==='star')i.star=+v;
   else if(a==='soul'){const z=h.soul,o=X.soul(GD,h,game(h))?.[b];if(b==='on')h.soul={...z,on:+t.checked,a:z.a||0,lv:z.lv||0};else if(b==='lv')z.lv=clamp(0,20,+v);else z[b==='atk'?'qa':'qh']=v===''||+v>=o.max?null:clamp(o.min,o.max,+v)/o.m}
   else if(a==='tp')h.xp=clamp(0,15,v-X.PTS[h.tr]);
@@ -755,6 +764,112 @@ addEventListener('change',ev=>{const t=ev.target,id=t.dataset.g;if(!id)return;co
     if(e)i.e=w;else i.o[n]=w}
   if(i)refit(i,s);
   redo(`[data-g="${id}"]`)});
+
+// A build is a sum of small lists: [ATK, ATK per mille, flat ATK, crit, crit DMG, penetration, battle ATK, skill DMG, DMG dealt].
+const AX={atk:2,atkP:1,crit:3,critd:4,pen:5},V0=()=>Array(9).fill(0),plusV=(a,b)=>{for(let i=0;i<9;i++)a[i]+=b[i];return a},statV=o=>{const v=V0();for(const k in o)if(AX[k])v[AX[k]]+=o[k];return v},opV=(op,n)=>statV(Object.fromEntries(X.OP[op][1].map(k=>[k,n])));
+// What always-on effects add to one damage amount: n is the skill slot, j the amount.
+function fxV(l,n,j,e){const v=V0(),at={atkP:6,crit:3,critd:4,pen:5,all:8,[e.hero?'vsHero':'dmg']:8};if(e.boss&&!e.hero)at.boss=8;
+  for(const o of l)for(const k in o||{})if(k==='sk'){for(const [w,q,b] of o.sk[n]||[])if((!q||q.includes(j))&&(!b||e.boss))v[7]+=w}else if(k==='sb'){if(o.s==null||o.s===n)v[7]+=o.sb}else if(at[k])v[at[k]]+=o[k];return v}
+// Average damage of one hit for any build, with the same steps as calc().
+function aim(h,s,d,e){
+  const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),f=flags(h,{...s,base:d.base,atk:d.atk}),own=T(d.base)+T(T(d.base*300*(s.level-1)/1000)*AWK[h.star-1]),pa=Math.round(d.atk*10),cm=2000+pc(e.critTaken),res=softResist(e.critRes||0),
+    def=f&256?0:mul(e.def,1000+shred(pc(e.defBuff)-pc(e.defDown))),lv=LV[h.level-1],blk=e.block&&!(f&16384)?500-softBlock(pc(e.blockPower)):0,taken=1000+pc(e.taken),tough=1000-(f&32768?0:soft(e.tough)),cut=1000-pc(e.reduce);
+  return v=>{const a=own+T(mul(T(v[0]*(1000+v[1])/1000)+v[2],1000+v[6])*pa/1000),low=Math.max(T(a*20/1000),1),dm=mul(a,1000+v[7]),left=1000-Math.min(T(900*mul(def,1000-soft(v[5]))/lv),900),
+      end=x=>{x=mul(Math.max(x,low),left);if(blk)x=mul(x,blk);return Math.max(mul(mul(mul(x,taken+v[8]),tough),cut),1)},c=f&8?0:f&4?1:Math.min(Math.max(softCrit(v[3])-res,0),1000)/1000;
+    return (c<1?end(dm)*(1-c):0)+(c?end(mul(dm,cm+v[4]))*c:0)}}
+// Every single hit a hero's skills land on this enemy, without damage over time.
+const shots=(h,e)=>h.skills.flatMap((s,i)=>{const x=gsk(h,s);return x?hits(live(h,s,e),s,e).filter(r=>r.on&&r.k!=='dot').map(r=>({s,i,n:num(h,s)+1,x,d:r.d,j:x.dmg.indexOf(r.d),l:r.l,av:r.av})):[]});
+const topShot=(h,e)=>shots(h,e).reduce((a,b)=>!a||b.av>a.av?b:a,null);
+function baseV(h,t,e){const g=game(h),o=X.sheet(GD,h,g),{d,x,s,n,j}=t,v=[(o.hero.atk||0)+(o.gear.atk||0),o.pct.atkP||0,o.flat.atk||0,o.out.crit,o.out.critd,o.out.pen+s.pen,Math.round(h.atkBuff*10)+CLASS[h.classLv]+h.guildLv*10,Math.round(h.skillBonus*10)+(d.u?steps(x,d,s.up)-steps(x,{},s.up):0),Math.round(h.dmgBonus*10)];
+  return plusV(v,fxV([...X.gearFx(GD,h),...h.perks.map(p=>GD.perks[p]?.[2]),...(x.up||[]).slice(0,s.up).map(u=>u[1])],n,j,e))}
+// Leaves out choices that another one beats or equals in every stat.
+const prune=l=>l.filter((a,i)=>!l.some((b,k)=>k!==i&&b.v.every((z,q)=>z>=a.v[q])&&(k<i||b.v.some((z,q)=>z>a.v[q]))));
+// Picks one choice per slot. Improves one slot, then two slots at a time, until nothing helps.
+function settle(base,slots,score,deep){let best=null,seed=7;const rnd=n=>(seed=seed*16807%2147483647)%n;
+  const w=[1,.8,.4,1.2];for(const lead of deep?[0,1,3,4,5,...Array(deep).fill(-1)]:[0]){
+    const at=lead<0?[...best.at]:slots.map(l=>lead?l.reduce((m,c,i)=>c.v[lead]>l[m].v[lead]?i:m,0):0),v=[...base];if(lead<0)for(let i=0;i<4;i++){const k=rnd(slots.length);at[k]=rnd(slots[k].length)}slots.forEach((l,i)=>plusV(v,l[at[i]].v));let now=score(v),go=true;
+    const swap=(l,i,to,o)=>{const p=l[i].v,q=l[to].v;for(let k=0;k<9;k++)o[k]+=q[k]-p[k]};
+    while(go){go=false;
+      for(let i=0;i<slots.length;i++)for(let c=0;c<slots[i].length;c++)if(c!==at[i]){swap(slots[i],at[i],c,v);const n=score(v);if(n>now){now=n;at[i]=c;go=true}else swap(slots[i],c,at[i],v)}
+      if(!go&&deep)for(let i=0;i<slots.length;i++)for(let c=0;c<slots[i].length;c++){if(c===at[i])continue;const was=at[i];swap(slots[i],was,c,v);let hit=false;
+        for(let k=i+1;k<slots.length&&!hit;k++)for(let m=0;m<slots[k].length;m++)if(m!==at[k]){swap(slots[k],at[k],m,v);const n=score(v);if(n>now){now=n;at[k]=m;hit=true;break}swap(slots[k],m,at[k],v)}
+        if(hit){at[i]=c;go=true}else swap(slots[i],c,was,v)}}
+    if(!best||now>best.now)best={now,at,pick:slots.map((l,i)=>l[at[i]])}}
+  return best}
+const AIM=['45','67','64','57'];
+// Every way to fill n option lines with damage options, at most "same" of one kind.
+function fills(ol,star,n,same){const ops=AIM.filter(o=>ol[o]),out=[];
+  const rec=(i,left,o)=>{if(i===ops.length||!left)return void out.push({o,v:o.reduce((v,[a,b])=>plusV(v,opV(a,b)),V0())});for(let c=Math.min(same,left);c>=0;c--)rec(i+1,left-c,[...o,...Array.from({length:c},()=>[+ops[i],X.range(ol[ops[i]],star)[1]])])};
+  rec(0,n,[]);return prune(out)}
+// The gear that makes one hero's strongest single skill hit as big as possible. q: tier, same, and what may change.
+function bestGear(h0,q){
+  const g=game(h0),e=h0.enemy,h=structuredClone(h0),MAIN=[1,2,3,4,6],own=s=>pool(g,s).filter(x=>x.lv<=h.level);h.manual=0;
+  const bare=structuredClone(h);for(const s of [...MAIN,...q.art?[5]:[],...q.ut?[7,8,9,10]:[]])delete bare.gear[s];if(q.rune)bare.runes=[];
+  const sw=X.soul(GD,{...h,gear:{1:{k:own(1).find(x=>x.d===90001)?.k}}},g),setFx=(n,c)=>[0,1].filter(i=>c>=2+i*2).map(i=>[GD.sets[n]?.[i],GD.sfx[n]?.[i]?.[1]]);
+  const list=MAIN.map(s=>own(s).filter(x=>x.d>90000?q.uw:x.t===q.tier).map(x=>({s,x,ol:X.opts(GD,s,x),n:X.LINES[x.d]||0,atk:X.stat(s,x.sub)==='atk'?X.main(GD,s,g.cls,{...x,star:5},h.level)+(x.d===90001&&sw?sw.atk.v:0):0})));
+  const uts=q.ut?own(7).filter(x=>x.d===90004).slice(0,4):[],arts=q.art?own(5).map(x=>({x,star:GD.art[x.k].length-1})):[];
+  const memo={},lines=c=>memo[c.x.t+'/'+c.x.d+'/'+c.s]??=fills(c.ol,5,c.n,q.same),free=[];
+  if(q.en)for(const s of MAIN)free.push(prune(AIM.filter(o=>GD.en[o]).map(o=>({e:[+o,GD.en[o][1]],s,v:opV(o,GD.en[o][1])}))));
+  else for(const s of MAIN)if(h.gear[s]?.e)free.push([{s,e:h.gear[s].e,v:opV(...h.gear[s].e)}]);
+  for(const x of uts)free.push(fills(X.opts(GD,7,x),5,X.LINES[x.d],q.same).map(c=>({...c,ut:x})));
+  if(q.rune)for(let n=0;n<10;n++)free.push(prune([{v:V0()},...(n<5?GD.runes.map((r,i)=>({n,rune:i,v:statV(r[1])})).filter(c=>GD.runes[c.rune][0].includes(n+1)):RN.pun.filter(p=>p[0]===n+1).map(p=>{const o=GD.pun[GD.punIds.indexOf(p[1])];return {n,rune:[p[1],o[2]],v:statV({[X.PUN[o[0][0]]]:o[2]})}}))]));
+  let top=null;const tries=[];
+  for(const t of shots(bare,e)){
+    const base=baseV(bare,t,e),score=aim(h,t.s,t.d,e),fx=l=>fxV(l,t.n,t.j,e),extra=[];
+    if(uts.length)extra.push(prune(uts.map(x=>({main:x,v:fx([GD.fx[x.k]?.[5]?.[1]])}))));
+    if(arts.length)extra.push(prune(arts.map(a=>({art:a,v:fx([GD.art[a.x.k][a.star][1]])}))));
+    const setV=(n,c)=>setFx(n,c).reduce((v,[a,b])=>plusV(plusV(v,a?opV(...a):V0()),fx([b])),V0());
+    // Per slot, one item for each set that matters; the rest only differ by ATK and option lines.
+    const cand=list.map(l=>{const m={};for(const c of l){const set=setV(c.x.set,4).some(Boolean)?c.x.set:0,k=c.x.d>90000?c.x.k:set,v=fx([GD.fx[c.x.k]?.[5]?.[1]]);v[0]+=c.atk;const old=m[k];if(!old||c.n>old.n||c.n===old.n&&c.atk>old.atk)m[k]={...c,set,v}}return Object.values(m)});
+    let mix=[{v:V0(),items:[],sets:{},key:''}];
+    for(const l of cand)if(l.length){const seen={};for(const m of mix)for(const c of l){const sets={...m.sets};if(c.set)sets[c.set]=(sets[c.set]||0)+1;const v=plusV([...m.v],c.v),key=[...m.items.map(i=>i.x.t+i.x.d+''),c.x.t+c.x.d+''].sort()+'|'+v+'|'+Object.keys(sets).sort().map(k=>k+':'+sets[k]);seen[key]??={v,items:[...m.items,c],sets}}mix=Object.values(seen)}
+    const done={};for(const m of mix){for(const k in m.sets)plusV(m.v,setV(k,m.sets[k]));const k=m.items.map(i=>i.x.d>90000?i.x.k:i.x.d).sort().join();(done[k]??=[]).push(m)}
+    for(const m of Object.values(done).flatMap(prune)){const slots=[...m.items.filter(c=>c.n).map(c=>lines(c).map(o=>({...o,s:c.s}))),...free,...extra].filter(l=>l.length),b=plusV([...base],m.v);tries.push({t,m,b,slots,score,...settle(b,slots,score)})}}
+  tries.sort((a,b)=>b.now-a.now);for(const r of tries.slice(0,6)){const z=settle(r.b,r.slots,r.score,1);if(!top||z.now>top.now)top={...r,...z}}
+  if(!top)return null;top={...top,...settle(top.b,top.slots,top.score,40)};
+  const put=(s,x,star)=>{const i=bare.gear[s]={star,o:[]};wear(i,x);return i};
+  for(const c of top.m.items)put(c.s,c.x,5);const main=top.pick.find(p=>p.main)?.main;[main,...uts.filter(x=>x!==main)].filter(Boolean).forEach((x,i)=>put(7+i,x,5));
+  for(const p of top.pick){if(p.o)(p.ut?bare.gear[[7,8,9,10].find(s=>bare.gear[s]?.k===p.ut.k)]:bare.gear[p.s]).o=p.o.map(o=>[...o]);if(p.e&&bare.gear[p.s])bare.gear[p.s].e=[...p.e];if(p.rune!=null)bare.runes[p.n]=p.rune;if(p.art)put(5,p.art.x,p.art.star)}
+  return {gear:bare.gear,runes:bare.runes,t:top.t,v:top.now}}
+const BG=()=>S.bg??={tier:TOP,same:2,uw:1,ut:1,art:1,en:1,rune:1};
+const wearT=h=>Math.max(...pool(game(h),2).filter(x=>x.d<90000&&x.lv<=h.level).map(x=>x.t));
+function bestBox(h){const q=BG(),mx=wearT(h),c=(k,l)=>`<div class="f"><label>${l}</label><input type="checkbox" data-g="bg:${k}" aria-label="${l}"${q[k]?' checked':''}></div>`;
+  return `<section class="box"><h3>Best Gear</h3><p class="soft">Finds the gear for this hero’s strongest single skill hit against the enemy on the Battle page. Ticked parts may change.</p><div class="f"><label>Tier</label>${sel('bg:tier','Tier',Math.min(q.tier,mx),[6,5,4,3,2,1].filter(n=>n<=mx).map(n=>[n,'Tier '+n]))}</div><div class="f"><label>Same option on one item</label>${sel('bg:same','Same option on one item',q.same,[1,2,3,4].map(n=>[n,'Up to '+n]))}</div>${c('uw','Unique Weapon')}${c('ut','Unique Treasures')}${c('art','Artifact')}${c('en','Enchants')}${c('rune','Runes')}<button class="b" data-a="best">Find Best Gear</button>${q.id===h.id&&q.t?`<p class="y">${esc(q.t)}</p>`:''}<p class="soft">Uses ★5 items with the highest rolls. The game files give no limit for repeated options, so set your own above.</p></section>`}
+
+// Hero ranking: every hero wears the same set, and the strongest single hit counts.
+const RK=()=>{const a=H();if(S.rk?.id!==a.id){const w=a.gear[1],u=a.gear[7];S.rk={id:a.id,src:'',cls:S.rk?.cls||'',level:a.level,star:a.star,tr:a.tr,opt:1,en:1,rune:1,art:1,uw:+(IT[w?.k]?.d===90001),uws:w?.d===90001?w.star:5,soul:+!!a.soul.on,a:a.soul.a??2,lv:a.soul.lv??20,ut:+!!u,uts:u?.star??5,perk:1,up:Math.max(0,...a.skills.map(s=>s.up||0))}}return S.rk};
+function rankHero(g,r,a,src){
+  const h={...newHero(g.name),code:g.code,type:g.atk==='p'?'Physical':'Magic',manual:0,star:r.star,tr:r.star<5?0:r.tr,enemy:a.enemy};for(const k of ['classLv','guildLv','atkBuff','dmgBonus','skillBonus'])h[k]=a[k];
+  h.level=Math.min(r.level,X.cap(h));h.skills=fromGame(g,h.level).map((s,i)=>({...s,up:Math.min(r.up,g.sk[i].up?.length||0)}));h.runes=r.rune?structuredClone(a.runes):[];
+  const t={};for(const [s] of X.SLOTS){const i=src[s];if(!i||(s===5?!r.art:s===1?i.d>90000:s>6))continue;t[s]=structuredClone(i)}port(h,g,{g:t});
+  const own=(s,d)=>pool(g,s).filter(x=>x.d===d&&x.lv<=h.level),w=r.uw&&own(1,90001)[0];if(w)wear(h.gear[1]={star:r.uws,o:[],e:src[1]?.e&&[...src[1].e]},w);
+  if(w&&r.soul)h.soul={on:1,a:r.a,lv:r.lv};
+  const uts=r.ut?own(7,90004).slice(0,4):[],lines=[7,8,9,10].map(s=>src[s]?.d===90004?src[s].o||[]:[]);uts.forEach((x,i)=>{wear(h.gear[7+i]={star:r.uts,o:structuredClone(lines[i])},x);refit(h.gear[7+i],7+i)});
+  for(const i of Object.values(h.gear)){if(!r.opt)i.o=[];if(!r.en||!i.e)delete i.e}
+  const e=a.enemy,bare={...h,gear:{...h.gear}};if(uts.length)delete bare.gear[7];
+  const P=r.perk&&h.tr?GD.base[g.code][6].flatMap((l,i)=>l&&h.tr>=[1,2,3,5][i]?l.map(p=>({p,c:X.cost(i)})):[]):[];let top=null;
+  for(const t of shots(h,e)){const score=aim(h,t.s,t.d,e),b0=baseV(bare,t,e);if(uts.length)for(const [o,v] of (h.gear[7].o||[]).filter(Boolean))plusV(b0,opV(o,v));
+    const ps=P.map(x=>({...x,v:fxV([GD.perks[x.p][2]],t.n,t.j,e)})).filter(x=>x.v.some(n=>n>0));
+    for(const u of uts.length?uts:[null]){const b=u?plusV([...b0],fxV([GD.fx[u.k]?.[r.uts]?.[1]],t.n,t.j,e)):b0;
+      const go=(i,v,left,on)=>{const n=score(v);if(!top||n>top.n||n===top.n&&on.length<top.on.length)top={n,on,u,t};for(let k=i;k<ps.length;k++)if(ps[k].c<=left)go(k+1,plusV([...v],ps[k].v),left-ps[k].c,[...on,ps[k].p])};go(0,b,X.PTS[h.tr],[])}}
+  if(!top)return null;h.perks=top.on;
+  if(top.u){const k=7+uts.indexOf(top.u);const [x,y]=[h.gear[7],h.gear[k]];if(k!==7){const o=x.o;x.o=y.o;y.o=o;h.gear[7]=y;h.gear[k]=x}}
+  const s=h.skills[top.t.i];return {h,g,t:top.t,v:top.n,all:total(live(h,s,e),s,e)}}
+let rkL=[],rkN=0;
+function ranking(){
+  if($('rank').hidden)return;if(!RN){$('rkL').innerHTML=need('Loading heroes…');return}
+  const a=H(),r=RK(),src=r.src?S.tpl?.find(t=>t.id===r.src)?.g||a.gear:a.gear,c=(k,l,x='')=>`<div class="f"><label>${l}</label><span class="rkx">${r[k]?x:''}<input type="checkbox" data-r="${k}" aria-label="${l}"${r[k]?' checked':''}></span></div>`,
+    pickR=(k,l,o)=>`<select data-r="${k}" aria-label="${l}">${o.map(([v,t])=>`<option value="${v}"${String(v)===String(r[k])?' selected':''}>${esc(t)}</option>`).join('')}</select>`,st=[5,4,3,2,1,0].map(n=>[n,'★'+n]),row=(l,x)=>`<div class="f"><label>${l}</label>${x}</div>`;
+  $('rkO').innerHTML=`<section class="box"><h3>Gear Set</h3>${pickR('src','Gear set',[['',(a.name||'This hero')+'’s gear'],...(S.tpl||[]).map(t=>[t.id,t.name])])}<div class="slots">${X.SLOTS.slice(0,5).map(([n,l])=>`<span title="${iname(l,src[n])}">${tile(n,src[n])}</span>`).join('')}</div>${c('opt','Additional Options')}${c('en','Enchants')}${c('art','Artifact')}${c('rune','Runes of '+esc(a.name||'this hero'))}</section>
+<section class="box"><h3>Hero</h3>${row('Level',`<input type="number" inputmode="numeric" data-r="level" aria-label="Level" min="1" max="100" value="${r.level}">`)}${row('Stars',pickR('star','Stars',st.slice(0,5)))}${r.star<5?'':row('Transcend',pickR('tr','Transcend',[5,4,3,2,1,0].map(n=>[n,'T'+n])))}${r.star<5||!+r.tr?'':c('perk','Best damage perks')}${row('Skill enhancements',pickR('up','Skill enhancements',[3,2,1,0].map(n=>[n,n])))}</section>
+<section class="box"><h3>Unique Items</h3>${c('uw','Unique Weapon',pickR('uws','Unique Weapon stars',st))}${r.uw?c('soul','Soul Weapon'):''}${r.uw&&r.soul?row('Advancement Phase',pickR('a','Advancement Phase',[2,1,0].map(n=>[n,'A'+n])))+row('Ether Level',`<input type="number" inputmode="numeric" data-r="lv" aria-label="Ether Level" min="0" max="20" value="${r.lv}">`):''}${c('ut','Unique Treasures',pickR('uts','Unique Treasure stars',st))}</section>
+<p class="soft">Each class wears its own version of the set. The enemy and buffs come from ${esc(a.name||'this hero')}’s Battle page. Soul Weapons use the best roll.</p>`;
+  const miss=X.SLOTS.slice(0,5).filter(([s])=>!src[s]||s===1&&src[1].d>90000).map(x=>x[1]).filter(l=>!(l==='Weapon'&&r.uw)&&l!=='Artifact').concat([['opt','Additional Options',i=>i.o?.some(Boolean)],['en','Enchants',i=>i.e]].filter(([k,,f])=>r[k]&&!X.SLOTS.slice(0,5).some(([s])=>src[s]&&f(src[s]))).map(x=>x[1]),r.art&&!src[5]?'Artifact':[],r.rune&&!a.runes.some(x=>x!=null)?'Runes':[]),high=X.SLOTS.slice(0,5).filter(([s])=>src[s]&&!(s===1&&r.uw)&&IT[src[s].k]?.lv>r.level).map(x=>x[1]),job=++rkN;rkL=[];tapped('rkC',r.cls);
+  $('rkN').textContent='Ranking heroes…';let i=0;
+  const step=()=>{if(job!==rkN)return;const end=performance.now()+30;while(i<G.length&&performance.now()<end){const x=rankHero(G[i++],r,a,src);if(x)rkL.push(x)}
+    if(i<G.length)return setTimeout(step);rkL.sort((x,y)=>y.v-x.v);rkRows();const out=G.filter(g=>!rkL.some(x=>x.g===g)).map(g=>g.name);$('rkN').textContent=[out.length?`Not ranked, no direct skill hit: ${out.join(', ')}.`:'',miss.length?`Not in this set: ${miss.join(', ')}.`:'',high.length?`Lv ${r.level} is too low to wear: ${high.join(', ')}.`:''].join(' ').trim()};step()}
+function rkRows(){const r=RK();tapped('rkC',r.cls);const l=rkL.filter(x=>!r.cls||x.g.cls===r.cls),max=l[0]?.v||1;
+  $('rkL').innerHTML=l.map((x,n)=>`<div class="rkr"><b class="rkp">${n+1}</b><span class="rkf">${face(x.h)}</span><div><p>${esc(x.g.name)} <span class="soft">${x.g.cls}</span></p><p class="soft rks"><i class="sl">${icon(x.h,x.t.s)}</i><span>${esc(slot(x.t.s,x.t.i))}, ${esc(x.t.l)}</span></p>${x.h.perks.length?`<p class="rkk">${x.h.perks.map(p=>`<i class="pkI" title="${esc(GD.perks[p][0]||'Unnamed')}">${pic(p)}</i>`).join('')}</p>`:''}</div><div class="rkd"><b>${fmt(x.v)}</b><small class="soft">Whole skill ${fmt(x.all.v)}${x.all.more?'+':''}</small><i style="width:${x.v/max*100}%"></i></div><button class="b" data-add="${x.g.code}" aria-label="Add ${esc(x.g.name)} with this setup">Add Hero</button></div>`).join('')}
 
 function draw(){S.heroes.forEach(norm);drawChips();fill();tab();show()}
 const TT={fHero:'Hero Info',fGear:'Gear',fPerk:'Transcend',fSkill:'Skills',fBuff:'Buff',fEnemy:'Enemy',fDmg:'Damage'},SETS=[['tabs','tab','fHero','ttl','pane'],['btabs','btab','fDmg','btl','bpane']];
@@ -833,6 +948,9 @@ function pick(g){
   else{const h=newHero(g.name);h.code=g.code;h.type=type;h.manual=0;h.skills=fromGame(g);S.heroes.push(h);S.cur=S.heroes.length-1;touch(h)}
   S.sk=Math.max(0,H().skills.findIndex(s=>s.base||s.atk));draw();go('#calculator')}
 for(const i of ['rq','rt'])$(i).addEventListener('input',roster);
+taps('rkC',['',...CL],c=>{RK().cls=c;rkRows()});
+$('rkO').addEventListener('change',ev=>{const t=ev.target,k=t.dataset.r;if(!k)return;const r=RK();r[k]=t.type==='checkbox'?+t.checked:k==='src'?t.value:k==='level'?clamp(1,100,+t.value):k==='lv'?clamp(0,20,+t.value):+t.value;ranking();$('rkO').querySelector(`[data-r="${k}"]`)?.focus()});
+$('rkL').onclick=ev=>{const b=ev.target.closest('[data-add]'),x=b&&rkL.find(x=>x.g.code===b.dataset.add);if(!x)return;const n={...structuredClone(x.h),id:uid()},cur=S.cur;S.heroes.push(n);S.sk=0;touch(n);drawChips();toast('Added '+n.name,()=>{S.heroes=S.heroes.filter(h=>h!==n);dirty.delete(n.id);dels.add(n.id);S.cur=Math.min(S.cur,S.heroes.length-1);draw();clearTimeout(timer);timer=setTimeout(flush,700)})};
 
 const C='Control',D='Damage over time',W='Weakens enemies',B='Buff',R='Stacks a hero uses',M='Hero Skills',L='Limit in tooltip',N='No',U='Not stated';
 // name, type, stacking, what it does, synergy
@@ -1022,9 +1140,9 @@ $('cmp').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 function report(t){S.bst=!!t;$('bst').hidden=!t;if(t){tab(t,1);$('bsX').focus()}else $('meter').focus()}
 $('bat').addEventListener('click',ev=>{const b=ev.target.closest('[data-bs]');if(b)report(b.dataset.bs)});$('bsX').onclick=()=>report();
 $('bsL').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;S.sk=+b.dataset.i;draw();$('bsL').children[S.sk].focus()};
-function route(){const p={'#effects':'fx','#heroes-list':'ros','#battle':'bat','#misconceptions':'mis'}[location.hash]||'calc';where=p;$('bst').hidden=$('cmp').hidden=true;seat();S.bst=false;VS=null;if(p!=='calc'){S.open=false;PW=null;$('skw').hidden=$('pw').hidden=true}
-  for(const i of ['calc','bat','ros','fx','mis'])$(i).hidden=i!==p;$('back').hidden=p==='calc';$('nFx').hidden=p==='fx';$('nMis').hidden=p==='mis';$('fight').hidden=p!=='calc';document.querySelector('header').classList.toggle('bt',p==='bat');
-  $('where').textContent={calc:'Hero Info',bat:'Battle',ros:'All Heroes',fx:'Status Effects',mis:'Misconceptions'}[p];if(p==='ros')roster();else if(p!=='fx'&&p!=='mis'){stage();if(p==='bat')pop()}}
+function route(){const p={'#effects':'fx','#heroes-list':'ros','#battle':'bat','#misconceptions':'mis','#ranking':'rank'}[location.hash]||'calc';where=p;$('bst').hidden=$('cmp').hidden=true;seat();S.bst=false;VS=null;if(p!=='calc'){S.open=false;PW=null;$('skw').hidden=$('pw').hidden=true}
+  for(const i of ['calc','bat','ros','fx','mis','rank'])$(i).hidden=i!==p;$('back').hidden=p==='calc';$('nFx').hidden=p==='fx';$('nMis').hidden=p==='mis';$('nRank').hidden=p==='rank';$('fight').hidden=p!=='calc';document.querySelector('header').classList.toggle('bt',p==='bat');
+  $('where').textContent={calc:'Hero Info',bat:'Battle',ros:'All Heroes',fx:'Status Effects',mis:'Misconceptions',rank:'Ranking'}[p];if(p==='ros')roster();else if(p==='rank')ranking();else if(p!=='fx'&&p!=='mis'){stage();if(p==='bat')pop()}}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 // Outside Claude, heroes are kept in this browser, behind the same calls the Claude database uses.
@@ -1053,7 +1171,7 @@ async function gameData(){
   j('mechanics.json').then(x=>{MC=x;const g=[...new Set(x.cats.map(c=>c[0]))];$('fxm').innerHTML=g.map(n=>`<optgroup label="${n}">${x.cats.map((c,i)=>c[0]===n?`<option value="${i}">${c[1]}</option>`:'').join('')}</optgroup>`).join('');if(S.fx?.[3])$('fxm').value=S.fx[3];effects()},()=>{});
   try{const [a,b,c]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json')]);GD=b;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO')&&(d>=9000||t<=TOP))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT;GD.art=c.art;GD.fx=c.fx;GD.sfx=c.sfx}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
-  draw();effects();if(!$('ros').hidden)roster()}
+  draw();effects();if(!$('ros').hidden)roster();ranking()}
 function start(d){
   if(d?.S?.heroes?.length){S=d.S;(d.dirty||[]).forEach(x=>dirty.add(x));(d.dels||[]).forEach(x=>dels.add(x))}
   if(S.fx)['fxq','fxc','fxs'].forEach((i,n)=>$(i).value=S.fx[n]);

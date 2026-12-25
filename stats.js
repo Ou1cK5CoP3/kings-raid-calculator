@@ -61,5 +61,5 @@ function perks(D,h,digit){const o={part:[],num:[]},own=v=>o.num.push(...v.filter
   for(const p of h.perks||[]){const e=D.perks[p]?.[2];if(!e)continue;
   for(const [k,v] of Object.entries(e))if(k==='sb'){if(e.s===digit)o.sb=(o.sb||0)+v}else if(k==='n')own(v);else if(k!=='s')o[k]=(o[k]||0)+v}return o}
 const cost=t=>t===0?10:15,points=(D,h,g)=>(h.perks||[]).reduce((n,p)=>n+(D.base[g.code][6][0].includes(p)?10:15),0);
-globalThis.Stats={soul,cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,artifact,worn,perks,cost,points};
+globalThis.Stats={soul,cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,gearFx,artifact,worn,perks,cost,points};
 })();
