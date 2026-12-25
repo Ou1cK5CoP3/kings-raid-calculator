@@ -390,6 +390,8 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <div class="box"><b>“DoTs keep the ATK they were cast with”</b><p><span class="v">False.</span> Each tick uses the caster's current ATK. Losing an ATK buff weakens a DoT that is already running.</p></div>
 <div class="box"><b>“Heals over time cannot crit”</b><p><span class="v">False.</span> Each tick rolls its own crit.</p><ul><li>Can crit: Annette S2, Baudouin S3, Dakaris S2, Laias S1, Estelle S3, Isaiah S1 and S2, Juno S1, Lavril S2, Leo S2, Rephy S1, Xerah S2.</li><li>Cannot crit: Aselica S4, and heals based on max HP (May S2 is unclear).</li></ul></div>
 <div class="box"><b>“Every heal can crit”</b><p><span class="v">False.</span> Most heals based on ATK can. Heals based on Max HP, DEF or damage dealt cannot.</p><ul><li>Max HP: treasures Arch S4, Clause S4, Ezekiel S1, Naila S2 and Taily S2, and the unique weapons of Gremory, Isaiah and Shakmeh.</li><li>DEF: Demia S4 treasure. More DEF raises it.</li><li>Damage dealt: Rephy S3 treasure, and the unique weapons of Chase and Jane. A critical hit deals more damage, so it still heals more.</li></ul></div>
+<div class="box"><b>“The formula in a skill's text is exact”</b><p><span class="v">Not above ★1.</span> The game counts levels from 1, so the real result is slightly lower than the printed formula.</p><ul><li>Demia S4 at Lv 100, ★5: the text works out to 34,420 DEF, but the game code gives 34,119.</li></ul></div>
+<div class="box"><b>“Skill enhancements raise every number in the skill”</b><p><span class="v">False.</span> Each enhancement only raises the effects it is linked to.</p><ul><li>DoT not raised: Kaulah S4, May S4, Morrah S4, Ophelia S1, Roi S3 and S4.</li><li>Heal not raised: Dakaris S1.</li></ul></div>
 <div class="box"><b>“Heal Rate only changes healing skills”</b><p><span class="v">False.</span> It also changes Lifesteal and HP regen.</p><ul><li>Lowering an enemy's Heal Rate weakens its Lifesteal and HP regen too.</li></ul></div>
 <div class="box"><b>“A guaranteed crit can still fail”</b><p><span class="v">False.</span> It skips the crit roll, so the target's Crit Resist does not matter.</p><ul><li>Priscilla S1: always crits, so Crit DMG helps it and Crit Chance does not.</li><li>Cecilia's Meteor Kick (after S3): always crits, though the skill text does not say so.</li><li>Seria [Dark] perk: the text says guaranteed, but the game files only add 43.4% Crit Chance. Crit Resist can still stop it.</li></ul></div>
 <div class="box"><b>“Crit Chance above 100% is wasted”</b><p><span class="v">Partly true.</span> The excess counts at half value and only offsets the target's Crit Resist.</p><ul><li>120% Crit Chance works as 110% before Crit Resist.</li></ul></div>
@@ -410,7 +412,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=13" id="ver"></script>
+<script src="stats.js?v=14" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -475,7 +477,7 @@ function live(h,s,e){
   const g=game(h),r={...h,atkBuff:h.atkBuff+CLASS[h.classLv]/10+h.guildLv};if(!GD||!g)return r;
   if(!h.manual){const o=X.sheet(GD,h,g).out;r.atk=o.atk;r.pen=o.pen;r.critRate=o.crit/10;r.critDmg=o.critd/10}
   const p=X.perks(GD,h,g.sk.findIndex(x=>x.id===s.sid)+1);for(const [,e] of (gsk(h,s)?.up||[]).slice(0,s.up))for(const k in e)p[k]=(p[k]||0)+e[k];
-  r.part=p.part;r.pen+=p.pen||0;r.critRate+=(p.crit||0)/10;r.critDmg+=(p.critd||0)/10;r.atkBuff+=(p.atkP||0)/10;r.skillBonus+=(p.sb||0)/10;r.dmgBonus+=((p.all||0)+(e.hero?p.vsHero||0:(p.dmg||0)+(e.boss&&p.boss||0)))/10;
+  r.part=p.part;r.num=p.num;r.en=s.up;r.pen+=p.pen||0;r.critRate+=(p.crit||0)/10;r.critDmg+=(p.critd||0)/10;r.atkBuff+=(p.atkP||0)/10;r.skillBonus+=(p.sb||0)/10;r.dmgBonus+=((p.all||0)+(e.hero?p.vsHero||0:(p.dmg||0)+(e.boss&&p.boss||0)))/10;
   return r}
 let S={heroes:[sample()],cur:0,sk:0},db=null,ready=false,gone=null,timer,tt;
 let G=[],ICON={},MC=null,view=null,shown=null,cls='',where='calc';
@@ -490,10 +492,14 @@ const face=h=>{const i=G.findIndex(g=>g.code===h.code);return i<0?'<i class="non
 const num=(h,s)=>game(h)?game(h).sk.findIndex(x=>x.id===s.sid):-1,icon=(h,s)=>{const n=num(h,s);return n<0?'<u class="none"></u>':`<u style="background-position:${cell(G.indexOf(game(h))*4+n,20,21)}"></u>`};
 // Only amounts the text calls damage can be calculated; heals and buffs share the same format.
 const parts=s=>s.dmg.filter((d,i)=>{const [a,b]=s.desc.split('{'+i+'}');
-  return b!=null&&!/absorbs?\s*$/.test(a)&&(/^\s*(\+[^{]{1,30}(\{\d\} )?|and \{\d\} )?\s*(as )?(of )?((additional|bonus|extra|more|fixed|true|Block-ignoring|DEF-ignoring) )*(P\.|M\.|Physical |Magic(al)? )?(DMG|damage|DoT)/i.test(b)||/(damage|DMG)([^.{]{0,40}(equal to|of|for)|( is)? (increases|increased|changes)( by| to)|\s+by)\s*$/i.test(a))});
+  return b!=null&&!/absorb(s|ing)?\s*$/.test(a)&&(/^\s*(\+[^{]{1,30}(\{\d\} )?|and \{\d\} )?\s*(as )?(of )?((additional|bonus|extra|more|fixed|true|Block-ignoring|DEF-ignoring) )*(P\.|M\.|Physical |Magic(al)? )?(DMG|damage|DoT)/i.test(b)||/(damage|DMG)([^.{]{0,40}(equal to|of|for)|( is)? (increases|increased|changes)( by| to)|\s+by)\s*$/i.test(a))});
 const KIND={dot:'Damage over time',mon:'Non-hero bonus',rep:'Against non-heroes',boss:'Boss bonus',other:'Other enemies',stack:'Per stack',if:'Conditional'};
 // The hero with treasure bonuses that apply to one damage amount: [per mille, amounts or 0 for all, bosses only].
-const boost=(h,x,d,e)=>({...h,skillBonus:h.skillBonus+(h.part||[]).reduce((n,[v,l,b])=>n+((!l||l.includes(x?.dmg.indexOf(d)))&&(!b||e.boss)?v:0),0)/10});
+const boost=(h,x,d,e)=>({...h,skillBonus:h.skillBonus+(d?.u?steps(x,d,h.en)-steps(x,{},h.en):0)/10+(h.part||[]).reduce((n,[v,l,b])=>n+((!l||l.includes(x?.dmg.indexOf(d)))&&(!b||e.boss)?v:0),0)/10});
+// Enhancement steps of one amount, which can differ from the skill's own damage bonus.
+const steps=(x,d,n)=>(x?.up||[]).slice(0,n).reduce((v,[,e],i)=>v+(d.u?d.u[i]:e?.sb||0),0);
+// Per mille that enhancements and perks add to a heal, shield or buff.
+const plus=(h,x,d)=>steps(x,d,h.en)+(h.num||[]).reduce((n,[v,l])=>n+(l.includes(x.dmg.indexOf(d))?v:0),0);
 // Every damage amount of a skill against this enemy; "on" marks the ones one use on one target deals.
 function hits(h,s,e){
   const x=gsk(h,s),c=chance(h,e),l=(x?parts(x):[{base:s.base,atk:s.atk,n:s.hits}]).filter(d=>d.base||d.atk).map(d=>({d,k:d.k||'hit',n:d.n||1,q:d.q})),rep=!e.hero&&l.some(r=>r.k==='rep');let i=0;
@@ -683,7 +689,7 @@ function perk(){
    +`<div class="tp"><span><img src="art/u_tp.webp" alt="Transcend Points">${used}/<input type="number" inputmode="numeric" data-g="tp" aria-label="Transcend Points" min="${max}" max="${max+15}" value="${max+h.xp}"${h.tr?'':' disabled'}></span><button class="b" data-a="reset"${h.perks.length?'':' disabled'}>Reset Perks</button></div>`}
 const pic=p=>{const l=Object.keys(GD.perks);return `<u style="background-position:${cell(l.indexOf(String(p)),33,Math.ceil(l.length/33))}"></u>`};
 let asked,wait;
-const about=p=>{const [,d,e]=GD.perks[p];return worth(H())(esc(d||'No text in the game files.')).replace(/\{\d+\}/g,'?')+(e?'':'<br><span class="soft">Not counted in the damage.</span>')};
+const about=p=>{const [,d,e]=GD.perks[p];return worth(H())(esc(d||'No text in the game files.')).replace(/\{\d+\}/g,'?')+(!e?'<br><span class="soft">Not counted in the damage.</span>':Object.keys(e).join()==='n'?'<br><span class="soft">Counted in the skill text, not in the damage.</span>':'')};
 // Hovering a perk for one second shows what it does.
 const unhover=()=>{clearTimeout(wait);$('ptip').hidden=true};
 $('perk').addEventListener('pointerover',ev=>{const b=ev.target.closest('[data-perk]');if(!b||ev.pointerType!=='mouse'||b.contains(ev.relatedTarget))return;unhover();
@@ -736,10 +742,10 @@ SETS.forEach(([bar],n)=>{$(bar).onclick=e=>e.target.dataset.t&&tab(e.target.data
 $(bar).onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const l=[...$(bar).children],b=l[(l.indexOf(e.target)+d+l.length)%l.length];tab(b.dataset.t,n);b.focus()}});
 function tip(){
   const s=K(),h=live(H(),s,H().enemy),x=gsk(h,s),wt=worth(H(),h),cx=T=>wt(T).split(/(<span.*?<\/span>)/).map((t,i)=>i%2?t:t.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>')).join('');
-  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d);return `<strong>${!r?fmt(raw(h,s,d)):r.c===1?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&`${d.base}*(0.7+(0.3*Skill Level <em>(${s.level})</em>*Awakening Coefficient <em>(${AWK[h.star-1]})</em>))`,d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
+  const R=hits(h,s,H().enemy),dmg=d=>{const r=R.find(r=>r.d===d),b=r?0:plus(h,x,d);return `${b?` (<em>${b>0?'+':'−'}${Math.abs(b)/10}%</em> from upgrades) `:''}<strong>${!r?fmt(T(raw(h,s,d)*(1000+b)/1000)):r.c===1?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&`${d.base}*(0.7+(0.3*Skill Level <em>(${s.level})</em>*Awakening Coefficient <em>(${AWK[h.star-1]})</em>))`,d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
   const row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`,sl=$('skL');if(document.activeElement!==sl)sl.value=s.level;sl.max=H().level;
   $('skN').textContent=slot(s,S.sk);
-  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d):'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]`:''}</p>`:''}`;
+  $('tip').innerHTML=`<div class="top"><i class="sl">${icon(H(),s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d).trimStart():'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]${h.star>1?'<br>The game counts levels from 1, so the result is slightly lower than this formula.':''}`:''}</p>`:''}`;
   $('skR').parentElement.parentElement.hidden=!x?.up;
   $('ats').innerHTML=(x?.up||[]).map(([t],i)=>`<div class="at">${ro(H(),s,i)}<p class="desc"><span>${cx(esc(t))}</span></p><button class="b" data-up="${i+1}" aria-pressed="${i<s.up}"${i>s.up?' disabled':''}>${i<s.up?'Enhance complete':i>s.up?'Requirement missing':'Enhance'}</button></div>`).join('')}
 $('ats').onclick=ev=>{const n=+ev.target.dataset.up;if(!n)return;const s=K();s.up=s.up>=n?n-1:n;redo(`[data-up="${n}"]`)};

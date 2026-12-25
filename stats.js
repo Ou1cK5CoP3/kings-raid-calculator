@@ -52,9 +52,9 @@ const worn=(D,h,set)=>Object.values(h.gear||{}).filter(i=>D.base1?.[i?.k]?.set==
 // Always-on bonuses of the artifact, weapon, main treasure and special sets.
 const gearFx=(D,h)=>[artifact(D,h.gear?.[5]),...[1,7].map(s=>D.fx?.[h.gear?.[s]?.k]?.[h.gear[s].star||0]),...Object.entries(D.sfx||{}).flatMap(([s,l])=>l.filter((_,i)=>worn(D,h,s)>=2+i*2))].flatMap(x=>x?.[1]||[]);
 // Perks and gear effects work like passive skills, so they apply in battle on top of the stat sheet.
-function perks(D,h,digit){const o={part:[]};if(!h.manual)for(const e of gearFx(D,h))for(const [k,v] of Object.entries(e))if(k==='sk')o.part.push(...v[digit]||[]);else o[k]=(o[k]||0)+v;
+function perks(D,h,digit){const o={part:[],num:[]};if(!h.manual)for(const e of gearFx(D,h))for(const [k,v] of Object.entries(e))if(k==='sk')o.part.push(...v[digit]||[]);else o[k]=(o[k]||0)+v;
   for(const p of h.perks||[]){const e=D.perks[p]?.[2];if(!e)continue;
-  for(const [k,v] of Object.entries(e))if(k==='sb'){if(e.s===digit)o.sb=(o.sb||0)+v}else if(k!=='s')o[k]=(o[k]||0)+v}return o}
+  for(const [k,v] of Object.entries(e))if(k==='sb'){if(e.s===digit)o.sb=(o.sb||0)+v}else if(k==='n')o.num.push(...v.filter(x=>x[1]===digit).map(x=>[x[0],x[2]]));else if(k!=='s')o[k]=(o[k]||0)+v}return o}
 const cost=t=>t===0?10:15,points=(D,h,g)=>(h.perks||[]).reduce((n,p)=>n+(D.base[g.code][6][0].includes(p)?10:15),0);
 globalThis.Stats={cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,artifact,worn,perks,cost,points};
 })();
