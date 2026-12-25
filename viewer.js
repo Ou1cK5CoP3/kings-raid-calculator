@@ -7,14 +7,17 @@ const loader=new GLTFLoader();
 loader.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return {name:'img-textures'}});
 let fxLib=null;const lib=import('./fx.js'+new URL(import.meta.url).search).then(m=>fxLib=m,()=>{});
 
-export function create(canvas){
-  const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+export function create(canvas,ready){
+  const r=new T.WebGLRenderer({canvas,antialias:true,alpha:true});r.autoClear=false;
   r.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,200),key=new T.DirectionalLight(0xfff1dc,1.5),spin=new T.Group();
   key.position.set(1.5,2.5,3);scene.add(new T.AmbientLight(0xffffff,2),key,spin);
   let cur=null,ticket=0,yaw=-.2,running=[],foe=null,fight=false,area=null,due=null;
   const tall=()=>cur?.h||1.7,gap=()=>tall()*1.9;
   const clock=new T.Clock();
+  // The transcend hall, in its own scene so the model clipping leaves its floor alone.
+  const place=new T.Scene(),cut=[],none=[];let hall=null,on=true;
+  loader.loadAsync('m/_room.glb').then(g=>{place.add(hall=g.scene);ready(true)},e=>{console.warn(e);ready(false)});
 
   // A soft round shadow, so models stand on the painted floor.
   const spot=document.createElement('canvas');spot.width=spot.height=64;
@@ -92,11 +95,11 @@ export function create(canvas){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     r.setSize(w,h,false);cam.aspect=w/h;
     const a=area?.()||{l:0,r:w,t:0,b:h},H=tall(),D=gap(),k=2*Math.tan(cam.fov*Math.PI/360);
-    const d=Math.max((fight?H*2:H*1.12)/(a.b-a.t),(fight?D+H*2.1:H*.95)/(a.r-a.l))*h/k;
-    const look=fight?new T.Vector3(0,H*.8,D*.54):new T.Vector3(0,cur?.mid??H/2,0),dir=(fight?new T.Vector3(-1,.2,.16):new T.Vector3(0,.08,1)).normalize();
+    const d=Math.max((fight?H*2:H*(hall?1.24:1.12))/(a.b-a.t),(fight?D+H*2.1:H*.95)/(a.r-a.l))*h/k;
+    const look=fight?new T.Vector3(0,H*.8,D*.54):new T.Vector3(0,cur?.mid??H/2,0),dir=(fight?new T.Vector3(-1,.2,.16):new T.Vector3(0,hall?.2:.08,1)).normalize();
     cam.position.copy(look).addScaledVector(dir,d);cam.lookAt(look);
     key.position.copy(dir).multiplyScalar(3).add(new T.Vector3(fight?0:1.5,2.5,fight?1.5:0));
-    r.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),H*.03)];
+    cut[0]=new T.Plane(new T.Vector3(0,1,0),H*.03);
     under[0].scale.setScalar(H*1.1);under[1].scale.setScalar(H*2.1);under[1].position.z=D;under[1].visible=fight;
     if(foe?.ready){foe.root.visible=fight;foe.root.scale.setScalar(H*1.6/foe.h);foe.root.position.z=D}
     cam.setViewOffset(w,h,w/2-(a.l+a.r)/2,h/2-(a.t+a.b)/2,w,h);cam.updateProjectionMatrix()}
@@ -120,12 +123,13 @@ export function create(canvas){
 
   r.setAnimationLoop(()=>{
     const dt=Math.min(clock.getDelta(),.25);
-    if(!cur&&!fight||!canvas.offsetParent)return;
+    if(!cur&&!fight&&!hall||!canvas.offsetParent)return;
     if(cur&&(!still||cur.act?.loop===T.LoopOnce))cur.mixer.update(dt);
     if(foe?.ready&&fight&&!still)foe.mixer.update(dt);
     if(due&&(due.t-=dt)<=0){const d=due;due=null;if(d.hit){if(foe?.ready&&!still)foe.hit();d.hit()}}
-    under[0].visible=!!cur;spin.rotation.y=fight?0:yaw;
+    under[0].visible=!!cur&&on;spin.visible=on;place.rotation.y=spin.rotation.y=fight?0:yaw;
     running=running.filter(x=>{x.update(dt);if(x.done){x.dispose();return false}return true});
-    r.render(scene,cam)});
-  return {show,play,mode,mark,size,clear(){ticket++;drop();due=null;size()}}
+    r.clear();if(hall&&!fight){r.clippingPlanes=none;r.render(place,cam)}
+    r.clippingPlanes=cut;r.render(scene,cam)});
+  return {hall:()=>!!hall,hero(v){on=v},show,play,mode,mark,size,clear(){ticket++;drop();due=null;size()}}
 }

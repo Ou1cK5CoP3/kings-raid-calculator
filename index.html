@@ -130,7 +130,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .tile s{position:absolute;z-index:1;left:0;right:0;bottom:calc(2*var(--u));height:calc(26*var(--u));background:center/contain no-repeat}
 .worn{position:absolute;z-index:1;bottom:calc(19*var(--u));display:grid;gap:calc(12*var(--u))}.worn.l{left:calc(258*var(--u))}.worn.r{right:calc(792*var(--u))}.worn.r button:first-child{margin-bottom:calc(16*var(--u))}
 .tile.sw{container-type:inline-size}.tile.sw::after{background:var(--f) center/100% 100%}.tile u{position:absolute;z-index:1;left:63%;top:-2.1%;width:37.1%;height:41%;display:grid;place-items:center;background:center/100% 100%;color:#fff;font-size:16px;font-size:17cqw;line-height:1;text-decoration:none;text-shadow:0 0 2px #000,0 1px 2px #000,0 0 3px #000}
-#addH{display:none}#calc.empty>*{display:none!important}#calc.empty>#addH{display:block!important;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(340*var(--u));height:calc(90*var(--u));font-size:calc(34*var(--u))}
+#addH{display:none}#calc.empty>:not(#stage),#calc.empty>#stage>:not(#view){display:none!important}#calc.r3{background:#070a14}#calc.empty>#addH{display:block!important;position:fixed;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(340*var(--u));height:calc(90*var(--u));font-size:calc(34*var(--u))}
 .eq{position:relative;display:grid}.pk2 .eq [data-put]{align-items:start;min-height:calc(188*var(--u))}.pk2 .eq [data-off]{position:absolute;left:calc(12*var(--u));bottom:calc(12*var(--u));display:block;width:calc(104*var(--u));min-height:calc(48*var(--u));padding:0;border:solid transparent;border-width:0 calc(8*var(--u));border-image:url(art/u_btn.webp) 20 fill/round(16*var(--u),1px);background:none;text-align:center;font-size:calc(21*var(--u))}
 .ph{display:grid;grid-template-columns:calc(92*var(--u)) minmax(0,1fr);gap:calc(16*var(--u));align-items:start;padding:calc(10*var(--u)) 0;border-top:1px solid #6b5a3e55}.ph .b{min-height:calc(48*var(--u));padding:0}.ph .b[aria-pressed=true]{border-image-source:url(art/u_btnon.webp)}.ph .b:disabled{opacity:.55}
 .rt{margin-top:calc(8*var(--u))}.rt p{display:flex;justify-content:space-between}.rt p+p{font-size:calc(30*var(--u))}.rt input[type=range]{appearance:none;height:calc(48*var(--u));padding:0;border:0;background:none;cursor:pointer}.rt input::-webkit-slider-runnable-track{height:calc(16*var(--u));border:1px solid #6b5a3e;border-radius:calc(8*var(--u));background:linear-gradient(90deg,#d8553c var(--p),#58a94c var(--p))}.rt input::-moz-range-track{height:calc(16*var(--u));border-radius:calc(8*var(--u));background:linear-gradient(90deg,#d8553c var(--p),#58a94c var(--p))}.rt input::-webkit-slider-thumb{appearance:none;width:calc(30*var(--u));height:calc(30*var(--u));margin-top:calc(-8*var(--u));border:2px solid #3a2c18;border-radius:50%;background:#ffe2a6}.rt input::-moz-range-thumb{width:calc(28*var(--u));height:calc(28*var(--u));border:2px solid #3a2c18;border-radius:50%;background:#ffe2a6}
@@ -295,7 +295,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 .lv button{width:44px;height:44px}.lv input:not([type=checkbox]){font-size:24px;height:30px}.moves{top:108px}#henge{width:62px;height:62px;right:10px;top:104px;bottom:auto}.worn{top:254px;bottom:auto;gap:10px}.worn.r{top:176px}.worn.r button:first-child{margin-bottom:10px}.trs i{width:44px;height:44px}.tks button{font-size:16px}.tks img.tk{width:44px}.worn.l{left:12px}.worn.r{right:12px}.worn .tile{width:58px;height:58px}.win{overflow:auto;padding:0 8px 12px}.win>header{position:sticky;top:0;z-index:3;height:54px;margin:0 -8px 8px}.two{display:block;flex:none}.two>.frame{margin-bottom:8px}.cmr .card{width:84px}.cmr p{font-size:13px}.cms{font-size:15px;grid-template-columns:36px minmax(0,1fr) auto}.cms .sl{width:36px;height:36px}.cmg.cmg{grid-template-columns:repeat(5,minmax(0,1fr))}.dt,#ptip{font-size:14px}.dt p,.note{font-size:14px}.dt div{min-height:36px;gap:0 6px;padding:3px 8px}.mana{height:24px;width:calc(var(--m)*23px);background-size:23px 24px}#bsL button{grid-template-columns:54px minmax(0,1fr) auto}#bsL .sl{width:54px;height:54px}#bsL b,#bsL em{font-size:16px}#bsL .gz{font-size:14px;height:22px;line-height:20px}.bsr{display:block}.at{grid-template-columns:58px minmax(0,1fr) 84px;gap:8px}.at .ro{width:58px;height:58px}.sh>div{grid-template-columns:104px minmax(0,1fr)}.sh dt,.sh dd{padding:3px 8px}.pk2,.rg{gap:8px}.pk2{grid-template-columns:1fr}.pk2 .tile{width:56px;height:56px}.pk2 button{font-size:15px}.pk2 small{font-size:14px}.rg{grid-template-columns:repeat(4,minmax(0,1fr))}.rg .tile{width:58px;height:58px}.rg button{font-size:12.5px}.bar1 select{max-width:150px}.pw .two>.frame>.scroll{overflow:visible}.set{font-size:15px}.card img{left:8px;top:8px;width:18px}.card img+img{left:9px;top:27px;width:16px}.card em{font-size:12px;right:10px;top:9px}.card span{font-size:12px;inset:auto 7px 6px}
 .pills button{font-size:15px;border-width:0 3px;padding:0}.line{grid-template-columns:minmax(0,1fr) 84px 76px}.line small,.f small{font-size:12.5px}.y{font-size:16px}.sh>div{font-size:16px}
 .side{position:static;width:auto;padding:0 8px 12px}.pills{order:-1;margin:0;position:sticky;top:0;z-index:4;background:#1f2430}.side .frame{overflow:visible}.side .scroll{overflow:visible}
-#calc.empty{min-height:calc(100dvh - 72px);background:url(art/u_room.webp?2) center bottom/auto 100%}#calc.empty::before{inset:0;height:auto}.f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
+#calc.empty{min-height:calc(100dvh - 72px);background:url(art/u_room.webp?2) center bottom/auto 100%}#calc.r3.empty{background:#070a14}#calc.empty .stage{height:calc(100dvh - 72px)}.r3 #view{-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}#calc.empty::before{inset:0;height:auto}.f{min-height:46px}input:not([type=checkbox]),select{height:44px;font-size:17px}input[type=checkbox]{width:44px;height:44px}
 .tap{justify-content:start}.find,.grid{padding-inline:10px}#fx>.scroll:not(.tap),#mis>.scroll{padding-inline:8px}.grid{grid-template-columns:repeat(3,1fr);gap:8px}.hc span{font-size:14px}.hc small{font-size:12px}
 .e{grid-template-columns:46px minmax(0,1fr)}.e p,.e details{grid-column:2}.eh{display:none}.scroll{overflow:visible}
 .tap.scroll{overflow-x:auto}
@@ -310,10 +310,10 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 <nav aria-label="Pages"><a class="n" href="#ranking" id="nRank">Ranking</a><a class="n" href="#battle" id="fight">Battle</a><a class="n" href="#effects" id="nFx">Status Effects</a><a class="n" href="#misconceptions" id="nMis">Misconceptions</a></nav>
 </div></header>
 <main>
-<div id="calc">
+<div id="calc" class="r3">
 <button class="blue" id="addH">Add New Hero</button>
 <div class="stage" id="stage">
-<img id="art" alt=""><canvas id="view" tabindex="0" aria-label="3D hero model. Drag or use the arrow keys to turn it, tap or press Enter to see its moves." hidden></canvas>
+<canvas id="view" tabindex="0" aria-label="3D hero model. Drag or use the arrow keys to turn it, tap or press Enter to see its moves." hidden></canvas><img id="art" alt="">
 <div class="lv"><button id="lvUp" aria-label="Change level"></button><div><div>Lv <input type="number" inputmode="numeric" id="lvN" data-b="fHero" data-k="level" min="1" aria-label="Hero level"> / Max <span id="lvM"></span></div><span class="xp" id="lvB"></span></div></div>
 <div class="moves" id="moves"></div>
 <div class="worn l" id="wl"></div><div class="worn r" id="wr"></div><button id="henge" title="Runehenge" aria-label="Runehenge"></button>
@@ -427,7 +427,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=23" id="ver"></script>
+<script src="stats.js?v=24" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
@@ -574,25 +574,26 @@ function drawChips(){
   stage()}
 // The free part of the screen for models, in canvas pixels.
 function area(){
-  const v=$('view').getBoundingClientRect(),fight=where==='bat',u=parseFloat(getComputedStyle($('back')).width)/90,wide=innerWidth>900,b=fight?$('skq').parentElement.offsetHeight:$('hName').parentElement.offsetHeight;
+  const v=$('view').getBoundingClientRect();if(where!=='bat'&&blankOnly())return {l:0,r:v.width,t:0,b:v.height};
+  const fight=where==='bat',u=parseFloat(getComputedStyle($('back')).width)/90,wide=innerWidth>900,b=fight?$('skq').parentElement.offsetHeight:$('hName').parentElement.offsetHeight;
   return {l:wide?(fight?90*u:$('heroes').getBoundingClientRect().right-v.left):0,r:wide?(fight?v.width-90*u:document.querySelector('#calc .side').getBoundingClientRect().left-v.left-10*u):v.width,t:wide?(fight?230:125)*u:fight?150:95,b:v.height-b-(fight?34:40)*u}}
 function stage(){
-  const g=game(H()),code=g?.code||null,c=g?.mdl?code:null,fight=where==='bat',flat=!fight&&(S.flat||!c),box=$(fight?'field':'stage');
+  const g=game(H()),code=g?.code||null,c=g?.mdl?code:null,fight=where==='bat',flat=!fight&&(S.flat||!c),m=flat?null:c,box=$(fight?'field':'stage');
   if($('view').parentElement!==box)box.prepend($('view'),$('load'));
   if(!c&&shown){shown=null;view?.clear()}
   $('art').hidden=!code||(!S.flat&&!!c&&shown===c);if(code&&!$('art').src.endsWith('/'+code+'.webp'))$('art').src='art/'+code+'.webp';
-  $('view').hidden=flat||!!c&&shown!==c;
+  $('view').hidden=(fight||!view?.hall())&&(flat||!!c&&shown!==c);view?.hero(fight||!!m&&shown===m);
   $('moves').innerHTML=c?`<button title="Hero art" aria-label="Show hero art" aria-pressed="${!!S.flat}"></button>`:'';if(c)$('moves').firstChild.onclick=()=>{S.flat=!S.flat;stage()};
   $('load').textContent=!code&&!fight&&G.length?'Tap All Heroes to choose a hero.':'';
   if(where==='calc'||fight)view?.mode(fight,area);
-  if(flat||c&&shown===c||stage.busy===(c||'foe')||!c&&view)return;
-  stage.busy=c||'foe';if(c)$('load').textContent='Loading 3D model…';
+  if((m?shown===m:view)||stage.busy===(m||'foe'))return;
+  stage.busy=m||'foe';if(m)$('load').textContent='Loading 3D model…';
   (async()=>{
     try{
-      if(!view)view=(await import('./viewer.js'+VER)).create($('view'));
-      if(c&&!await view.show(c))return;
-      stage.busy=null;shown=c;$('load').textContent='';stage();
-    }catch(e){console.warn(e);if(stage.busy===(c||'foe')){stage.busy=null;$('load').textContent=fight?'The 3D models could not load.':'The 3D model could not load, so this is the hero art.'}}
+      view=await(stage.make??=import('./viewer.js'+VER).then(x=>x.create($('view'),ok=>{$('calc').classList.toggle('r3',ok);stage()})));
+      if(m&&!await view.show(m))return;
+      stage.busy=null;if(m)shown=m;$('load').textContent='';stage();
+    }catch(e){console.warn(e);if(!view){stage.make=null;$('calc').classList.remove('r3')}if(stage.busy===(m||'foe')){stage.busy=null;$('load').textContent=!m&&!fight?'':fight?'The 3D models could not load.':'The 3D model could not load, so this is the hero art.'}}
   })()}
 const DW=[51,33,52,48,53,52,46,46,48,46];
 // The damage numbers of one use over the enemy, one per hit, in the game's own digits.
