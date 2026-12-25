@@ -254,7 +254,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .lv button{flex:none;width:calc(84*var(--u));height:calc(84*var(--u));background:url(art/u_plus.webp) center/100% 100%}
 .lv input:not([type=checkbox]),#skL:not([type=checkbox]){width:2.4em;height:1.3em;padding:0;text-align:center;font-size:calc(40*var(--u));background:none;border:0;border-bottom:1px dashed #b8a27a;border-radius:0}
 #skL:not([type=checkbox]){font-size:inherit}
-.stars{pointer-events:auto;display:flex}.stars.tr{height:calc(100*var(--u))}.stars button{flex:1;background:none}
+.stars{pointer-events:auto;display:flex}.stars.tr{height:calc(100*var(--u))}.stars button{flex:1;background:none}.stars:not(.tr) button{background:url(art/u_stars5.webp) calc((var(--n) - 1)*25%) 0/500% 100%}.stars:not(.tr) button.off{filter:grayscale(1);opacity:.4}.stars:not(.tr) button.off:hover{opacity:.75}
 .trs{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(8*var(--u));margin-bottom:calc(12*var(--u))}
 .trs button{display:grid;place-items:center;padding:calc(12*var(--u)) 0;background:#171a24;border:1px solid #6b5a3e}.trs i{width:calc(92*var(--u));height:calc(92*var(--u));background:center/auto 100%;pointer-events:none}.trs button[aria-pressed=false] i{filter:grayscale(1) brightness(.5)}
 #henge{position:absolute;z-index:1;right:calc(800*var(--u));bottom:calc(608*var(--u));width:calc(112*var(--u));height:calc(112*var(--u));background:url(art/u_rframe.webp) center/100% 100%}
@@ -544,8 +544,8 @@ function drawChips(){
   $('skills').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button'),x=gsk(h,s);b.className='sk';b.setAttribute('aria-pressed',i===S.sk);
     b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv. ${s.level}</em></b>${x?.up?`<div class="up">${x.up.map((_,n)=>(n?`<img src="art/u_arr${n<s.up?'':0}.webp" alt="">`:'')+ro(h,s,n)).join('')}</div>`:`<span>${x?.passive?'Passive':`Cooldown ${s.cd} sec`}</span>`}<small class="dm"></small>`;b.querySelector('b span').textContent=slot(s,i);b.onclick=()=>{S.open=true;S.sk=i;draw();for(const p of $('skw').querySelectorAll('.scroll'))p.scrollTop=0;$('skw').scrollTop=0;$('skX').focus()};return b}));
   $('me').innerHTML=`<div class="card">${face(h)}</div>`;$('meN').textContent='Lv '+h.level+'  '+(h.name||'Unnamed');
-  $('stars').style.backgroundImage=`url(art/${h.tr?'u_tr'+h.tr:'u_stars'+h.star}.webp)`;$('stars').classList.toggle('tr',!!h.tr);
-  $('stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} star${n>1?'s':''}" aria-pressed="${n===h.star}"></button>`).join('');
+  $('stars').style.backgroundImage=h.tr?`url(art/u_tr${h.tr}.webp)`:'none';$('stars').classList.toggle('tr',!!h.tr);
+  $('stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" style="--n:${n}"${n>h.star?' class="off"':''} aria-label="${n} star${n>1?'s':''}" aria-pressed="${n===h.star}"></button>`).join('');
   const lv=$('lvN');if(document.activeElement!==lv)lv.value=h.level;lv.max=X.cap(h);$('lvM').textContent=X.cap(h);$('lvB').style.setProperty('--w',h.level/X.cap(h)*100+'%');
   $('hName').textContent=h.name||'Unnamed';
   stage()}
