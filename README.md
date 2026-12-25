@@ -26,6 +26,10 @@ Skill numbers: the flat part of an amount is `base + base*0.3*(level-1)*star coe
 
 Hit counts that the game text leaves out come from the skill's timeline (field 27 of its record) and its follow-up parts (field 8). Skills that place an object hit once per interval in `SkillProjectileTable`.
 
+Soul Weapons (`soul` in `stats.json`): ATK and Max HP are `roll*per*(1000+rate[level])*(1000+up[phase])/1e9`, rounded down, plus a bonus of up to 20% of that. The roll runs from 300 to 700 (the game shows it as a percent), so the best total is 84% of the full amount. `per` is `atk[class]` or `hp`. These rules and constants come from the game code and its tables (1.7.8), not from a measured hero. `h` holds each hero's charge kind and count, cooldown, uses, and the texts for the base effect, A1 and A2, with numbers taken from the skill records. Two numbers have no record and stay "?" (Arch A2 penetration, Cain A2 time). Only ATK and HP are counted. Maya has no Soul Weapon. Older saves that typed the two amounts keep them.
+
+Gear templates are saved beside the heroes (`templates/`). On another class they switch to that class's version of the same set; items the hero cannot wear are skipped and named.
+
 Perk texts: missing numbers come from the perk's own records, with stack limits from `StateTable` and formulas from `ExpressionTable`. Where the game's text and its records disagree (about 20 perks, such as Precision Shot: text 16.8%, record 14%), the page prints the record, because that is what the calculator counts. `{=41}` in a perk text is a flat amount worked out from Skill Level and stars. Maya's skill perks and T5 perks have no text in the game files.
 
 Misconceptions (header link, right of Status Effects) pairs common claims with what the code and skill records say, plus exceptions by hero, skill, perk or item. The list is plain HTML in `index.html` (`#mis`). A damage-over-time tick runs the same crit roll as a hit; only the record's "cannot crit" flag stops it, and Maya's unique weapon is the one hero DoT without that flag.

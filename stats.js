@@ -28,6 +28,11 @@ const range=(r,star)=>r.length>2?r.slice(star*2,star*2+2):r;
 function main(D,s,cls,g,level){
   if(s===5||s>7&&s<11)return 0;const b=D.base1?.[g.k]?.base??at(D,s,cls,g);if(b==null)return 0;
   const u=D.up[g.d][g.star];return T(b*(g.d>90000?u[level-1]:u[{atk:0,hp:1}[stat(s,g.sub)]??2])/1000)}
+// Soul Weapon ATK and Max HP: the roll runs from 30% to 70%, plus up to 20% on top. A typed value is kept as its share of 100%.
+function soul(D,h,g){
+  const W=D.soul,s=h.soul||{};if(!W?.h[g.code]||!s.on||D.base1?.[h.gear?.[1]?.k]?.d!==90001)return null;
+  const one=(p,q)=>{const m=p*(1000+W.rate[s.lv])*(1000+W.up[s.a])/1e9,at=(r,b)=>{const v=T(r*m);return v+T(v*b/1000)},max=at(700,200);return {m,min:at(300,0),max,v:q==null?max:T(q*m+1e-6)}};
+  return {atk:one(W.atk[g.cls],s.qa),hp:one(W.hp,s.qh)}}
 function sheet(D,h,g){
   const B=D.base[g.code],lv=h.level-1,base={},pct={},flat={},gear={};
   const add=(o,k,v)=>{if(v)o[k]=(o[k]||0)+v},put=(k,v)=>k.endsWith('P')?add(pct,k,v):add(flat,k,v),grow=(b,f)=>T(T(b*D.F[f][lv]/1e6)*STAR[h.star-1]/1000);
@@ -37,7 +42,7 @@ function sheet(D,h,g){
   for(const [s] of SLOTS){const i=h.gear?.[s];if(!i)continue;
     add(gear,stat(s,i.sub),main(D,s,g.cls,i,h.level));if(i.set)count[i.set]=(count[i.set]||0)+1;
     for(const [op,v] of [...(i.o||[]),i.e||[]])if(OP[op])for(const k of OP[op][1])put(k,v)}
-  add(gear,'atk',h.soul?.atk);add(gear,'hp',h.soul?.hp);
+  const sw=soul(D,h,g),st=h.soul||{};add(gear,'atk',sw?sw.atk.v:st.on?0:st.atk);add(gear,'hp',sw?sw.hp.v:st.on?0:st.hp);
   // rune values join the base, except ATK, HP and DEF which are percentages
   for(let i=0;i<5;i++){const r=D.runes[h.runes?.[i]];if(r)for(const [k,v] of Object.entries(r[1]))k.endsWith('P')?add(pct,k,v):add(gear,k,v)}
   for(let i=5;i<10;i++){const r=h.runes?.[i];if(r){const x=D.pun[D.punIds.indexOf(r[0])],k=x&&PUN[x[0][0]];if(k)k.endsWith('P')?add(pct,k,r[1]):add(gear,k,r[1])}}
@@ -56,5 +61,5 @@ function perks(D,h,digit){const o={part:[],num:[]},own=v=>o.num.push(...v.filter
   for(const p of h.perks||[]){const e=D.perks[p]?.[2];if(!e)continue;
   for(const [k,v] of Object.entries(e))if(k==='sb'){if(e.s===digit)o.sb=(o.sb||0)+v}else if(k==='n')own(v);else if(k!=='s')o[k]=(o[k]||0)+v}return o}
 const cost=t=>t===0?10:15,points=(D,h,g)=>(h.perks||[]).reduce((n,p)=>n+(D.base[g.code][6][0].includes(p)?10:15),0);
-globalThis.Stats={cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,artifact,worn,perks,cost,points};
+globalThis.Stats={soul,cap,OP,PCT,NAME,PUN,SLOTS,KIND,GRADE,LINES,PTS,items,opts,range,main,stat,sheet,artifact,worn,perks,cost,points};
 })();

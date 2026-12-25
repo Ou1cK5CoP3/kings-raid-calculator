@@ -126,7 +126,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .tile::before{content:"";position:absolute;inset:5.5%;background:var(--a,url(art/_gear.webp) calc(var(--i)*100%/6) 0/700% 100%)}
 .tile::after{content:"";position:absolute;inset:0;background:url(art/_grade.webp) calc(var(--g,0)*100%/7) 0/800% 100%}
 .no .tile,.tile.no{opacity:.65}.no .tile::after,.tile.no::after{filter:grayscale(1) brightness(.45)}
-.tile b{position:absolute;z-index:1;left:0;top:0;min-width:calc(34*var(--u));padding:0 calc(5*var(--u));background:url(art/u_tier.webp) center/100% 100%;color:#2a1a08;font-weight:400;font-size:calc(19*var(--u));line-height:calc(26*var(--u));text-align:center}
+.tile b{position:absolute;z-index:1;left:0;top:0;min-width:calc(34*var(--u));padding:0 calc(5*var(--u));background:url(art/u_tier.webp) center/100% 100%;color:#fff;font-style:normal;font-weight:400;text-shadow:1px 0 #2a1a08,-1px 0 #2a1a08,0 1px #2a1a08,0 -1px #2a1a08,1px 1px #2a1a08,-1px -1px #2a1a08,1px -1px #2a1a08,-1px 1px #2a1a08;font-size:calc(19*var(--u));line-height:calc(29*var(--u));text-align:center}
 .tile s{position:absolute;z-index:1;left:0;right:0;bottom:calc(2*var(--u));height:calc(26*var(--u));background:center/contain no-repeat}
 .worn{position:absolute;z-index:1;bottom:calc(19*var(--u));display:grid;gap:calc(12*var(--u))}.worn.l{left:calc(258*var(--u))}.worn.r{right:calc(792*var(--u))}.worn.r button:first-child{margin-bottom:calc(16*var(--u))}
 .worn .tile{width:calc(128*var(--u));height:calc(128*var(--u))}
@@ -134,6 +134,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .item .tile{width:calc(140*var(--u));height:calc(140*var(--u))}.item p{font-size:calc(27*var(--u))}.item p+p{font-size:calc(58*var(--u));line-height:1.1;font-variant-numeric:tabular-nums}
 .h{margin:calc(-6*var(--u)) 0 calc(10*var(--u));padding:calc(12*var(--u));text-align:center;background:url(art/u_title2.webp) center/100% 100%;color:var(--orange)}
 .y{margin-top:calc(16*var(--u));color:var(--lv);font-size:calc(27*var(--u))}.line select,.line input{color:var(--orange)!important}
+.seg.s3{grid-template-columns:repeat(3,1fr);margin-top:calc(8*var(--u))}.tpl{display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u)) calc(56*var(--u));gap:calc(10*var(--u));align-items:center;margin-top:calc(8*var(--u))}.tpl span{overflow-wrap:anywhere;font-size:calc(26*var(--u));line-height:1.2}.tpl small{display:block;color:var(--soft);font-size:calc(19*var(--u))}.tpl .rm{position:static;display:block;height:calc(56*var(--u))}.row input[data-tn]{flex:2;min-width:0;text-align:left}
 .slots small{color:var(--ink);font-size:calc(19*var(--u))}
 .line{display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u)) calc(130*var(--u));gap:calc(10*var(--u));align-items:center;margin-top:calc(8*var(--u))}
 .line select:only-child{grid-column:1/-1}.line.r{grid-template-columns:minmax(0,1fr)}.line small{color:var(--soft);font-size:calc(20*var(--u))}
@@ -248,7 +249,7 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .e>i.pt{padding:0}.e>i.pt u{background-image:url(art/_portraits.webp);background-size:1200% 900%}.e p small.nt{display:block!important}.e summary{cursor:pointer;color:var(--soft)}
 .e h3{font-size:calc(29*var(--u))}.e small{color:var(--soft);font-size:calc(21*var(--u));display:block}.e p.y{color:var(--lv)}
 #toast{position:fixed;left:68%;top:calc(8*var(--u));transform:translateX(-50%);z-index:9;white-space:nowrap;display:flex;gap:calc(20*var(--u));align-items:center;padding:calc(6*var(--u)) calc(24*var(--u));background:#0b0d16f2;border:solid #a98a5a;border-width:1px 0;max-width:94vw}
-.name #toast{position:absolute;left:50%;top:auto;bottom:calc(100% + 8*var(--u));pointer-events:auto}
+.name #toast{position:absolute;left:50%;top:auto;bottom:calc(100% + 8*var(--u));pointer-events:auto;white-space:normal;width:max-content;max-width:min(860*var(--u),90vw)}#toast button{flex:none}
 @media(max-width:900px){#toast{left:50%;top:auto;bottom:12px;width:max-content;white-space:normal}}
 
 .lv button{flex:none;width:calc(84*var(--u));height:calc(84*var(--u));background:url(art/u_plus.webp) center/100% 100%}
@@ -412,7 +413,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=18" id="ver"></script>
+<script src="stats.js?v=19" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><p id="pkN"></p><div class="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -465,9 +466,14 @@ function sample(){const h=newHero('Lorraine');h.sample=true;h.code='Lorraine';h.
  h.enemy.defDown=14;h.enemy.taken=25;return h}
 let GD=null,IT={},RN=null,PW=null;
 const X=globalThis.Stats,auto=h=>!!(GD&&game(h)&&!h.manual);
+// Older saves typed the Soul Weapon's ATK and HP. Finds the lowest phase and level that allows them and keeps the numbers.
+function oldSoul(h,g){const z=h.soul,W=GD.soul;if(z.on!=null||!(z.atk||z.hp)||!W?.h[g.code]||IT[h.gear?.[1]?.k]?.d!==90001)return;let t,o;
+  const ok=(k,v)=>!v||v>=o[k].min&&v<=o[k].max;q:for(let a=0;a<3;a++)for(let lv=0;lv<21;lv++){t={on:1,a,lv};o=X.soul(GD,{...h,soul:t},g);if(ok('atk',z.atk)&&ok('hp',z.hp))break q}
+  h.soul={...t,qa:(z.atk||0)/o.atk.m,qh:(z.hp||0)/o.hp.m}}
 // Keeps a hero inside the game's limits.
 function norm(h){for(const x of h.skills){const d=gsk(h,x)?.dmg.find(d=>d.base===x.base&&d.atk===x.atk);if(d&&!x.hn){x.hn=1;if(x.hits===1)x.hits=d.n||1}if(!x.hl&&gsk(h,x)){x.hl=1;if(x.level===1)x.level=h.level}}
   h.classLv??=0;h.guildLv??=0;h.enemy.critRes??=0;h.enemy.boss??=!h.enemy.hero;
+  h.soul??={};if(RN&&GD&&game(h))oldSoul(h,game(h));
   if(h.star<5)h.tr=0;h.level=Math.min(h.level,X.cap(h));for(const s of h.skills){s.level=Math.min(h.level,s.level);s.up??=0}
   const g=game(h);if(RN&&g)for(const [n,i] of Object.entries(h.gear||{}))adopt(g,+n,i);if(GD&&g){const P=GD.base[g.code][6];h.perks=(h.perks||[]).filter(p=>P.some((l,i)=>l?.includes(p)&&h.tr>=[1,2,3,5][i]));
     while(h.perks.length&&X.points(GD,h,g)>X.PTS[h.tr]+h.xp)h.perks.pop()}
@@ -628,13 +634,25 @@ const tile=(n,i)=>`<i class="tile${i?'':' no'}" style="--i:${GI[n]};--g:${i?tone
 function worn(){const h=H(),on=RN&&game(h);for(const [id,l] of [['wl',[1,2,4]],['wr',[7,5,3,6]]])$(id).innerHTML=on?l.map(n=>{const i=h.gear[n],t=iname(X.SLOTS.find(x=>x[0]===n)[1],i);return `<button data-w="${n}" title="${t}" aria-label="${t}">${tile(n,i)}</button>`}).join(''):'';
   $('henge').hidden=!on;$('henge').innerHTML=[0,1,2,3,4].map(n=>`<i${h.runes[n]!=null?' class="on"':''}></i>`).join('')}
 const need=t=>`<p class="box soft">${t}</p>`;
+const CHARGE={t:n=>`Charges up over ${n} sec.`,s:n=>`Charges up upon using Skills ${n} times.`,d:n=>`Charges up upon dealing DMG ${n} times.`,h:n=>`Charges up over ${n} sec. Each time DMG is taken also counts as 1 sec.`,j:n=>`Charges up over ${n} sec. Each time DMG is dealt also counts as 1 sec.`};
+function soulBox(h,g){
+  const x=GD.soul?.h[g.code];if(!x)return '';const s=h.soul,w=Object.values(IT).find(i=>i.s===1&&i.d===90001&&i.who===g.code),has=IT[h.gear[1]?.k]===w,v=X.soul(GD,h,g),a=s.a||0,wt=worth(h),num=(k,l,o)=>`<div class="f"><label>${l}<small>${o.min.toLocaleString()} to ${o.max.toLocaleString()}</small></label><input type="number" inputmode="numeric" data-g="soul:${k}" aria-label="${l}" min="${o.min}" max="${o.max}" value="${o.v}"></div>`;
+  return `<section class="box"><h3>Soul Weapon</h3><div class="item"><i class="tile" style="--g:5;${art('Soul',x.i)}"></i><p>${s.on&&has?'Unleashed ':'Soulstone: '}${esc(w.n)}</p></div>`
+    +(!has?`<p class="soft">Equip ${esc(w.n)} to unleash it.</p>${!s.on&&(s.atk||s.hp)?`<p class="soft">Typed earlier and still counted: ATK ${fmt(s.atk||0)}, Max HP ${fmt(s.hp||0)}.</p><button class="b" data-a="soff">Remove</button>`:''}`
+    :`<div class="f"><label>Unleash</label><input type="checkbox" data-g="soul:on" aria-label="Unleash Soul Weapon"${s.on?' checked':''}></div>`
+    +(v?`<div class="f"><label>Advancement Phase</label></div><div class="seg s3">${[0,1,2].map(n=>`<button class="b" data-sa="${n}" aria-pressed="${n===a}">A${n}</button>`).join('')}</div><div class="f"><label>Ether Level<small>0 to 20</small></label><input type="number" inputmode="numeric" data-g="soul:lv" aria-label="Ether Level" min="0" max="20" value="${s.lv}"></div>${num('atk','Soul Weapon ATK',v.atk)}${num('hp','Soul Weapon HP',v.hp)}<p class="soft">Both amounts are random in the game. The best ones are filled in. Type yours if they differ.</p><p class="y">Soul Weapon Skill</p>${dl([['Cooldown',x.cd[a]+' sec'],['Available Uses',x.use]])}<p>${CHARGE[x.k](x.n[a])}</p>${x.d.map((d,n)=>`<p class="y">${n?'Advancement Phase '+n:'Effect'}</p><p${n>a?' class="soft"':''}>${wt(esc(d)).replace(/\n/g,'<br>')}</p>`).join('')}<p class="soft">ATK and HP are counted. The skill’s effects are not counted in the damage.</p>`:''))+'</section>'}
+// Equips a template. Another class gets its own version of the same set; unique items of other heroes are left out.
+function port(h,g,t){const out=[];let on=0;for(const [s,l] of X.SLOTS){const a=t.g[s],o=IT[a?.k];if(!a)continue;
+  const x=o&&(fits(g,o)?o:o.d<90000&&pool(g,s).find(x=>x.t===o.t&&x.d===o.d&&x.set===o.set&&x.sub===o.sub));if(!x||x.lv>h.level){out.push(l);continue}
+  const w=twin(h,s,x.k);if(w)delete h.gear[w];wear(h.gear[s]=structuredClone(a),x);refit(h.gear[s],s);on++}return [on,out]}
+const keepT=(t,del)=>{const d=db?.doc('templates/'+t.id);d&&(del?d.delete():d.set(structuredClone(t))).catch(()=>say('Could not save the template.'))};
 function gear(){
   worn();
   const h=H(),g=game(h),el=$('gear');if(!RN||!g){el.innerHTML=need(RN?'Tap All Heroes to choose a hero first. A custom hero uses typed stats.':'Loading gear…');return}
   el.innerHTML=(h.manual?'<div class="box soft"><p>This hero uses typed stats, so gear is not counted.</p><button class="b" data-a="auto">Use Level and Gear</button></div>':'')
     +`<section class="box"><h3>Equipment</h3><div class="slots">${X.SLOTS.map(([n,l])=>{const i=h.gear[n],t=iname(l,i),v=i&&X.main(GD,n,g.cls,i,h.level);return `<button data-slot="${n}" title="${t}" aria-label="${t}">${tile(n,i)}${l}${v?`<small>${X.NAME[X.stat(n,i.sub)+'P'].replace('Max ','')} ${v.toLocaleString()}</small>`:''}</button>`}).join('')}</div><div class="row" style="margin-top:8px"><button class="b" data-a="fill">Equip All</button><button class="b" data-a="clear">Unequip all</button></div></section>`
     +`<section class="box"><h3>Runehenge</h3><div class="mini">${[0,1,2,3,4,5,6,7,8,9].map(n=>`<button data-rune="${n}" title="${rname(h,n)}" aria-label="${rname(h,n)}">${rtile(h,n)}</button>`).join('')}</div></section>`
-    +`<section class="box"><h3>Soul Weapon</h3><div class="f"><label>ATK<small>Copy from its in-game screen</small></label><input type="number" inputmode="numeric" data-g="soul:atk" aria-label="Soul weapon ATK" min="0" value="${h.soul.atk||0}"></div><div class="f"><label>Max HP</label><input type="number" inputmode="numeric" data-g="soul:hp" aria-label="Soul weapon HP" min="0" value="${h.soul.hp||0}"></div></section>`;
+    +`${soulBox(h,g)}<section class="box"><h3>Gear Templates</h3><div class="row"><input data-tn maxlength="40" placeholder="Template name" aria-label="Template name"><button class="b" data-a="tsave"${Object.keys(h.gear).length?'':' disabled'}>Save Gear</button></div>${S.tpl?.length?S.tpl.map(t=>`<div class="tpl"><span>${esc(t.name)}<small>${X.SLOTS.filter(([n])=>t.g[n]).map(x=>x[1]).join(', ')}</small></span><button class="b" data-tp="${esc(t.id)}">Equip</button><button class="rm" data-td="${esc(t.id)}" title="Delete" aria-label="Delete ${esc(t.name)}"></button></div>`).join(''):'<p class="soft">Saves this hero’s equipment, with stars, options and enchants, to equip on any hero.</p>'}</section>`;
   pop2()}
 const HENGE=['Doh','Laz','Geb','Orh','Ans'],AT=[[42.8,23],[16.1,47.6],[69.5,47.6],[22.2,74.5],[63.1,74.5]];
 // Slots 0 to 4 hold normal runes, 5 to 9 Runes of Blasphemy.
@@ -708,6 +726,12 @@ $('gear').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!
   if(a==='auto')h.manual=0;
   if(a==='fill')for(const [s] of X.SLOTS)if(!h.gear[s]){const l=pool(g,s).filter(x=>x.lv<=h.level&&(!x.sub||x.sub===11)&&!twin(h,s,x.k)),x=l.find(x=>x.d===6001&&x.set===1)||l.find(x=>x.d===9001||x.d===90004)||l[0];if(x)wear(h.gear[s]={star:s>6&&s<11?0:5,o:[]},x)}
   if(a==='clear'){const old=h.gear;h.gear={};toast('Removed all gear',()=>{h.gear=old;touch(h);draw()})}
+  if(a==='soff'){const o=h.soul;h.soul={};toast('Removed the typed amounts.',()=>{h.soul=o;touch(h);draw()})}
+  if(b.dataset.sa){h.soul.a=+b.dataset.sa;return redo(`[data-sa="${h.soul.a}"]`)}
+  if(a==='tsave'){const n=$('gear').querySelector('[data-tn]').value.trim()||(h.name||'Hero')+' gear',old=(S.tpl??=[]).find(t=>t.name===n),t={id:old?.id||uid(),name:n,g:structuredClone(h.gear)};S.tpl=old?S.tpl.map(x=>x===old?t:x):[...S.tpl,t];keepT(t);toast((old?'Replaced ':'Saved ')+n,()=>{S.tpl=old?S.tpl.map(x=>x===t?old:x):S.tpl.filter(x=>x!==t);keepT(old||t,!old);gear()})}
+  const td=b.dataset.td&&S.tpl.find(t=>t.id===b.dataset.td),tp=b.dataset.tp&&S.tpl.find(t=>t.id===b.dataset.tp);
+  if(td){S.tpl=S.tpl.filter(t=>t!==td);keepT(td,1);toast('Deleted '+td.name,()=>{S.tpl.push(td);keepT(td);gear()});gear();return $('gear').querySelector('[data-tn]').focus()}
+  if(tp){const old=structuredClone(h.gear),[n,out]=port(h,g,tp);toast(`Equipped ${n} ${n===1?'item':'items'} from ${tp.name}.`+(out.length?` ${h.name} cannot equip: ${out.join(', ')}.`:''),()=>{h.gear=old;touch(h);draw()});return redo(`[data-tp="${tp.id}"]`)}
   redo(`[data-a="${a}"]`)});
 $('pw').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='pwX')return shutPW();const h=H(),d=b.dataset,s=PW.n;
   if(d.page||d.rune){PW.n=d.page?+d.page+s%5:+d.rune;$('pwR').innerHTML='';pop2();return $('pwL').querySelector(d.page?`[data-page="${d.page}"]`:`[data-rune="${d.rune}"]`).focus()}
@@ -723,7 +747,7 @@ function refit(n,s){if(s===5)n.star=Math.min(n.star,GD.art[n.k].length-1);const 
 addEventListener('change',ev=>{const t=ev.target,id=t.dataset.g;if(!id)return;const h=H(),s=PW?.n,i=PW?.w==='item'&&h.gear[s],v=t.value,[a,b]=id.split(':');
   if(a==='f'||a==='fk'){PW[a==='f'?'f':'k']=a==='f'&&v>0&&PW.w==='item'?+v:v;$('pwR').querySelector('.scroll').scrollTop=0;pop2();return $('pwR').querySelector(`[data-g="${id}"]`).focus()}
   if(a==='star')i.star=+v;
-  else if(a==='soul')h.soul[b]=Math.max(0,Math.round(+v)||0);
+  else if(a==='soul'){const z=h.soul,o=X.soul(GD,h,game(h))?.[b];if(b==='on')h.soul={...z,on:+t.checked,a:z.a||0,lv:z.lv||0};else if(b==='lv')z.lv=clamp(0,20,+v);else z[b==='atk'?'qa':'qh']=v===''||+v>=o.max?null:clamp(o.min,o.max,+v)/o.m}
   else if(a==='tp')h.xp=clamp(0,15,v-X.PTS[h.tr]);
   else if(a[0]==='p'){const c=h.runes[+a[1]],x=GD.pun[GD.punIds.indexOf(c[0])];c[1]=clamp(x[1],x[2],v*(X.PCT.has(X.PUN[x[0][0]])?10:1))}
   else{const e=a==='e',n=+a[1],ol=e?GD.en:X.opts(GD,s,i);i.o=i.o||[];const c=e?i.e:i.o[n];let w;
@@ -1011,6 +1035,7 @@ async function load(){
   if(!db)try{localStorage.setItem('kr/test','1');localStorage.removeItem('kr/test');db=local}catch(e){}
   if(!db)return say('Saving is not available here. Changes last until you close the page.');
   let done=false,stop;const late=setTimeout(()=>{if(!done)say('Saved heroes are taking a while to load.')},10000);
+  let stopT;stopT=db.collection('templates').onSnapshot(q=>{const l=q.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).filter(t=>t?.id&&t.name&&t.g);S.tpl=[...l,...(S.tpl||[]).filter(t=>!l.some(x=>x.id===t.id))].sort((a,b)=>a.name.localeCompare(b.name));setTimeout(()=>stopT?.());if(GD)gear()},()=>{});
   stop=db.collection('heroes').onSnapshot(q=>{
     if(done||q.metadata?.fromCache)return;done=true;clearTimeout(late);setTimeout(()=>stop&&stop());
     const mine=new Set(S.heroes.map(h=>h.id)),base=newHero('');
