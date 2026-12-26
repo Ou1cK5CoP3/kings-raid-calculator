@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-26, `v=46` (commit `28f9b52`). This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-26, `v=47`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://ou1ck5cop3.github.io/kings-raid-calculator/
@@ -40,7 +40,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `heroes.json` | 103 heroes: skills, texts, amounts, hit timing |
 | `stats.json` | Base stats, gear stats, options, perks, Soul Weapons |
 | `items.json` | Items, runes, artifacts, item effect texts |
-| `battle.json` | The game's skill records (`r`), plus ranking tables `q` and `a` |
+| `battle.json` | The game's skill records (`r`), ranking tables `q` and `a`, bosses `foe` |
 | `mechanics.json` | Status Effects > Hero Skills |
 | `art/`, `m/` | Icons and pictures, 3D models |
 | `tools/` | Tests and ranking builder; the site does not use them |
@@ -52,6 +52,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `live`, `calc`, `avg` | One hit: stats in, damage out |
 | `fight` | Timed battle in 10 ms ticks |
 | `bestGear` | Best Gear search |
+| `foeOf` | DEF and Toughness of the picked boss for a damage type |
 | `rankHero`, `toughness` | Ranking of damage and Toughness |
 | `support`, `TK`, `HEAL`, `MANA` | Support and Defensive rankings |
 | `tune` | Adds perks, enhancements, treasures and weapons to a skill in those two rankings |
@@ -62,7 +63,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=46` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=47` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
@@ -105,6 +106,7 @@ There is no single script that rebuilds the other JSON files. They came from man
 
 - Rankings treat each hero alone, without allies' buffs. The owner chose this.
 - Battle has no enemy attacks, so effects that need a block, dodge, kill or hit taken do nothing there.
+- The boss list leaves out closed content, event bosses, towers and ordinary Story stages. A boss's Dodge and partial Block Chance are not counted. See README.
 - Not counted: pets, enemy dodge, timed artifact and class weapon effects, and damage from the enemy's Max HP.
 - Kaulah S3's third enhancement says Crit Chance +250, but its record raises the ATK boost by 25%. The record counts.
 - Perks that switch off part of their own skill (Kain, Valance, Yuria, Evan, Zafir) are not counted against it in the Support and Defensive rankings.
