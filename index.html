@@ -431,7 +431,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=35" id="ver"></script>
+<script src="stats.js?v=36" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><div id="opL"></div></dialog>
@@ -768,7 +768,9 @@ const fits=(g,x)=>!x.who||x.who===g.cls||x.who===g.code||x.who===RN.arm[g.cls],s
 // Older saves only stored tier and grade, so give them the first real item that matches.
 // The game's files hold gear up to T8, but only T6 can be obtained.
 const TOP=6;
-function adopt(g,s,i){const x=IT[i.k];if(x&&inSlot(x,s)&&fits(g,x))return;delete i.k;const cut=i.d<9000&&i.t>TOP;if(cut){i.t=TOP;i.d=Math.min(i.d,6001)}const l=pool(g,s).filter(x=>x.t===i.t&&x.d===i.d&&(!x.sub||x.sub===(i.sub||11))),y=sub(s)?l[s-7]:l.find(x=>x.set===(i.set||0))||l[0];if(y)wear(i,y);if(y&&cut)refit(i,s)}
+// The same item for another hero: normal gear keeps tier, grade, set and type; a unique item becomes the hero's own.
+const match=(g,s,o)=>fits(g,o)?o:pool(g,s).find(o.d===90004?x=>x.k.split('_').pop()===o.k.split('_').pop():o.d>90000?x=>x.d===o.d:x=>x.t===o.t&&x.d===o.d&&x.set===o.set&&x.sub===o.sub);
+function adopt(g,s,i){const x=IT[i.k];if(x&&inSlot(x,s)){if(fits(g,x))return;const y=x.t<=TOP||x.d>90000?match(g,s,x):0;if(y){wear(i,y);return refit(i,s)}}delete i.k;const cut=i.d<9000&&i.t>TOP;if(cut){i.t=TOP;i.d=Math.min(i.d,6001)}const l=pool(g,s).filter(x=>x.t===i.t&&x.d===i.d&&(!x.sub||x.sub===(i.sub||11))),y=sub(s)?l[s-7]:l.find(x=>x.set===(i.set||0))||l[0];if(y)wear(i,y);if(y&&cut)refit(i,s)}
 function wear(i,x){i.k=x.k;i.t=x.t;i.d=x.d;if(x.sub)i.sub=x.sub;if(GD.sets[x.set])i.set=x.set;else delete i.set}
 // The game allows each unique treasure only once across the main and secondary slots.
 const twin=(h,s,k)=>IT[k].d===90004&&[7,8,9,10].find(n=>n!==s&&h.gear[n]?.k===k);
@@ -788,9 +790,9 @@ function soulMenu(h,g){
   return [pane(hue(90001,IT[i.k].n),'<button class="b" data-a="item" title="Back to Weapon">Back</button>',`<div class="item">${tile(1,i,swOf(h,i))}<p>${s.on?'Unleashed':'Not unleashed'}</p></div><div class="f"><label>Unleash</label><input type="checkbox" data-g="soul:on" aria-label="Unleash Soul Weapon"${s.on?' checked':''}></div>`
     +(v?`<div class="f"><label>Ether Level<small>0 to 20</small></label><input type="number" inputmode="numeric" data-g="soul:lv" aria-label="Ether Level" min="0" max="20" value="${s.lv}"></div><p class="y">Soul Weapon ATK and HP</p><div class="rt"><div id="rtT">${rollText(v,r)}</div><input type="range" data-g="soul:r" aria-label="Share of ATK against HP" aria-valuetext="ATK ${r/10}%, HP ${(1000-r)/10}%" min="300" max="700" step="1" value="${r}" style="--p:${(r-300)/4}%"></div><p class="soft">More ATK means less HP. Both amounts include the highest bonus of 20%.</p>`:'')),
     pane('Soul Weapon Skill','',dl([['Cooldown',x.cd[a]+' sec'],['Available Uses',x.use]])+`<p>${CHARGE[x.k](x.n[a])}</p><p class="y">Advancement Phase</p>`+x.d.map((d,n)=>`<div class="ph"><button class="b" data-sa="${n}" aria-label="Advancement Phase ${n}" aria-pressed="${!!s.on&&n===a}"${s.on?'':' disabled'}>A${n}</button><p${n>a?' class="soft"':''}>${wt(esc(d)).replace(/\n/g,'<br>')}</p></div>`).join('')+'<p class="soft">ATK and HP are counted. The skill’s effects are not counted in the damage.</p>')]}
-// Equips a template. Another class gets its own version of the same set; unique items of other heroes are left out.
+// Equips a template. Every item becomes this hero's own version of it.
 function port(h,g,t){const out=[];let on=0;for(const [s,l] of X.SLOTS){const a=t.g[s],o=IT[a?.k];if(!a)continue;
-  const x=o&&(fits(g,o)?o:o.d<90000&&pool(g,s).find(x=>x.t===o.t&&x.d===o.d&&x.set===o.set&&x.sub===o.sub));if(!x||x.lv>h.level){out.push(l);continue}
+  const x=o&&match(g,s,o);if(!x||x.lv>h.level){out.push(l);continue}
   const w=twin(h,s,x.k);if(w)delete h.gear[w];wear(h.gear[s]=structuredClone(a),x);refit(h.gear[s],s);on++}return [on,out]}
 const keepT=(t,del)=>{const d=db?.doc('templates/'+t.id);d&&(del?d.delete():d.set(structuredClone(t))).catch(()=>say('Could not save the template.'))};
 function gear(){
@@ -1313,18 +1315,18 @@ function effects(){
   $('fxl').innerHTML=(l.length?'<div class="e eh" aria-hidden="true"><i></i><p>Effect</p><p>Stacks</p><p>What it does</p><p>Synergy</p></div>':'')+l.map(x=>`<article class="box e"><i>${x[0] in ICON?`<u style="background-size:1000%;background-position:${ICON[x[0]]%10/9*100}% ${IY(ICON[x[0]])}%"></u>`:''}</i><div><h3>${x[0]}</h3><small>${x[1]}</small></div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
 ['fxq','fxc','fxs','fxm'].forEach(i=>$(i).addEventListener('input',keep));
 
-// The same setup on another hero of the same class and attack type. Unique gear and perks become that hero's own.
+// The same setup on another hero. Gear and perks become that hero's own; perks go by their place in the list.
 function dress(a,g){
   const G0=game(a),c={...structuredClone(a),id:uid(),code:g.code,name:g.name,type:g.atk==='p'?'Physical':'Magic'};delete c.sample;
   c.skills=fromGame(g,a.level).map((s,i)=>({...s,level:a.skills[i]?.level??s.level,up:Math.min(a.skills[i]?.up||0,g.sk[i].up?.length||0)}));
-  c.perks=a.perks.map(p=>{const P=GD.base[G0.code][6],i=P.findIndex(l=>l?.includes(p));return GD.base[g.code][6][i]?.[P[i].indexOf(p)]}).filter(Boolean);
+  c.perks=[...new Set(a.perks.map(p=>{const P=GD.base[G0.code][6],i=P.findIndex(l=>l?.includes(p)),l=GD.base[g.code][6][i];return l?.includes(p)?p:l?.[P[i].indexOf(p)]}).filter(Boolean))];
   norm(c);for(const n in c.gear)if(!c.gear[n].k)delete c.gear[n];return c}
 let VS=null;
-const suits=(h,g)=>{const a=game(h);return !!(a&&g&&GD&&a!==g&&g.cls===a.cls&&g.atk===a.atk&&GD.base[g.code])};
+const suits=(h,g)=>{const a=game(h);return !!(a&&g&&GD&&a!==g&&GD.base[g.code])};
 function compare(){
   $('cmp').hidden=!VS;if(!VS)return;
   const T=VS.t&&S.tpl?.find(t=>t.id===VS.t),a=T?S.heroes.find(h=>h.id===VS.h)||H():H();$('cmT').textContent=T?VS.del?`Delete ${T.name}?`:T.name:'Compare';
-  const own=S.heroes.filter(h=>h!==a&&game(h)),can=G.filter(g=>suits(a,g)).sort((x,y)=>x.name.localeCompare(y.name));
+  const own=S.heroes.filter(h=>h!==a&&game(h)),near=g=>(g.cls===game(a)?.cls)+(g.cls===game(a)?.cls&&g.atk===game(a).atk),can=G.filter(g=>suits(a,g)).sort((x,y)=>near(y)-near(x)||x.name.localeCompare(y.name));
   if(!VS.id&&!VS.code){if(own[0])VS.id=own[0].id;else if(can[0])VS.code=can[0].code}
   const o=own.find(h=>h.id===VS.id),g=o?game(o):G.find(g=>g.code===VS.code),fit=suits(a,g),copy=fit&&(!o||VS.same),fresh=T&&structuredClone(a),lost=T?port(fresh,game(a),T)[1]:[],b=T?fresh:copy?dress(a,g):o;VS.b=copy?b:null;
   const pick=(h,on,at)=>{const x=card(h,h.name,on);x.dataset[at[0]]=at[1];return x},lab=t=>{const p=document.createElement('p');p.textContent=t;return p},left=$('cmP').scrollLeft;
