@@ -1,0 +1,122 @@
+# Handoff: King's Raid calculator
+
+As of 2026-12-26, `v=46` (commit `28f9b52`). This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+
+- Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
+- Live: https://ou1ck5cop3.github.io/kings-raid-calculator/
+
+## State
+
+All requested work is published. The automated tests pass and the live files match the repo. There is no half-finished change.
+
+**No damage number has been compared with the running game.** The values come from the game files, version 1.7.8. The hero stat sheet matched one in-game screen (Dimael, Lv 94). Do not describe other results as confirmed.
+
+## Before handing over
+
+1. **Save the game tables if you need them.** They sit in a temporary folder on the owner's PC, and a cleanup can delete them. Everything else is in the repo. See "Tools".
+2. **Give the new owner access** to the GitHub repo, or transfer it.
+3. **Know what a new address does.** Saved heroes and gear templates live in each visitor's browser under the site's address. If the address changes, visitors start empty. There is no export.
+
+## Run it
+
+Serve the repo folder with any static web server, then open the address:
+
+```powershell
+python -m http.server 8791 --bind 127.0.0.1
+```
+
+There is no build step and nothing to install. The 3D heroes load three.js 0.170.0 from jsDelivr, so they need internet access.
+
+Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that holds no heroes you care about when testing.
+
+## Files
+
+| File | Holds |
+|---|---|
+| `index.html` | All pages, styles and most of the code |
+| `stats.js` | Hero stat sheet: level, stars, gear, runes |
+| `fx.js` | Skill effects on the 3D heroes |
+| `viewer.js` | 3D hero and hall |
+| `heroes.json` | 103 heroes: skills, texts, amounts, hit timing |
+| `stats.json` | Base stats, gear stats, options, perks, Soul Weapons |
+| `items.json` | Items, runes, artifacts, item effect texts |
+| `battle.json` | The game's skill records (`r`), plus ranking tables `q` and `a` |
+| `mechanics.json` | Status Effects > Hero Skills |
+| `art/`, `m/` | Icons and pictures, 3D models |
+| `tools/` | Tests and ranking builder; the site does not use them |
+
+## Main functions in `index.html`
+
+| Function | Does |
+|---|---|
+| `live`, `calc`, `avg` | One hit: stats in, damage out |
+| `fight` | Timed battle in 10 ms ticks |
+| `bestGear` | Best Gear search |
+| `rankHero`, `toughness` | Ranking of damage and Toughness |
+| `support`, `TK`, `HEAL`, `MANA` | Support and Defensive rankings |
+| `tune` | Adds perks, enhancements, treasures and weapons to a skill in those two rankings |
+| `rkRows`, `peek` | Ranking rows and the pop-up behind their icons |
+| `norm` | Repairs older saved heroes when they load |
+| `route` | Pages: `#battle`, `#heroes-list`, `#effects`, `#misconceptions`, `#ranking` |
+
+## Make and publish a change
+
+1. Edit the files.
+2. Raise the number in `stats.js?v=46` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
+4. Open every page the change touches, on desktop and at phone width, and check the browser console.
+5. Check that an old saved hero still loads.
+6. Commit with the GitHub noreply address and push to `main`. GitHub Pages publishes it within a few minutes.
+7. Compare the live files with the repo before calling it published.
+
+## Tools
+
+Both need Node.js and run from any folder.
+
+**Tests:** `node tools/test.cjs` checks that the page script parses, then the damage math, stat curves and old saves.
+
+**Ranking builder:** `node tools/mkx.cjs` rebuilds `q` and `a` in `battle.json` from these files in `tools/`:
+
+| File | Lists |
+|---|---|
+| `exs.txt` | Team effects of perks, treasures, weapons and Soul Weapons |
+| `exd.txt` | Defensive effects |
+| `ext.txt` | Effects that count in Toughness |
+| `q0.json` | Buffs and debuffs from the skills themselves |
+
+`BAD 0` means it wrote `battle.json`. Otherwise it lists each problem and writes nothing.
+
+**Game tables and code listings** are not in the repo: about 3.3 GB, needed only to check a rule against the game or add heroes. They belong to the game, so keep them out of the public repo.
+
+There is no single script that rebuilds the other JSON files. They came from many one-time scripts, so edit the JSON directly and do not rerun those.
+
+## Rules the owner set
+
+- The interface matches the game. No invented features or duplicate buttons, and little text. Reuse the build's own windows and icons.
+- Where the game's text and its records disagree, count the record and say so.
+- Gear stops at Tier 6. Stage 6-21 is the highest. Techno slots stay out.
+- Work out stats from level, gear and points instead of asking for them.
+- Old saves must still load.
+- The game and emulator are read-only: no changes to game files or memory, and no login tokens.
+- Keep private details out of the repo.
+- Small changes, one-line comments, and ask before deleting or restructuring files.
+
+## Known gaps
+
+- Rankings treat each hero alone, without allies' buffs. The owner chose this.
+- Battle has no enemy attacks, so effects that need a block, dodge, kill or hit taken do nothing there.
+- Not counted: pets, enemy dodge, timed artifact and class weapon effects, and damage from the enemy's Max HP.
+- Kaulah S3's third enhancement says Crit Chance +250, but its record raises the ATK boost by 25%. The record counts.
+- Perks that switch off part of their own skill (Kain, Valance, Yuria, Evan, Zafir) are not counted against it in the Support and Defensive rankings.
+- Soul Weapon effects have their own rows in those rankings.
+- 55 numbers in skill texts still show `?` because no record proves them.
+- Velkazar runes are tagged Not obtainable on a player's word. The game files do list packages with them.
+- `SkillDescription.bvo` is encrypted and was left alone.
+
+## Good next step
+
+Compare a few skill hits with the running game, starting with a plain hit without buffs. This is the largest unknown.
+
+## Rights
+
+Hero art, models, icons and skill text belong to King's Raid and its owners. The site is an unofficial fan tool.

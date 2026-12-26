@@ -1,0 +1,323 @@
+# perks: id who sec[/cycle|x] stats ; note
+251 0 0 own=7
+2431 0 4 atkP=50
+3451 0 15/65 aspd=15,own=4 ; During Overcharge
+3651 0 6/40 ownM=50 ; At 40% HP or below
+4110 1 10 atkP=8
+4131 2 13 crit=245,critd=49
+4151 0 x atkP=0.7*20 ; When hit
+4451 0 0 own=5
+4721 1 10 atkP=30,crit=300
+4851 4 0 atkP=1.2*10 ; Stacks per own Skill
+5720 1 15 critd=80,manaP=100
+6151 0 x non=1.5*3 ; First 60 sec
+6611 0 8 non=20
+7951 0 0 atkP=1*30,aspd=1*30 ; Stacks per form change
+8051 4 0 ownhp=0.04
+8251 0 x boss=5 ; With 6 or more allies
+8521 0 x atkP=20 ; Allies with a Shield
+8541 2 0 own=9
+8551 2 x aspd=28.5,non=28.5 ; First 20 sec
+8751 0 0 owndef=8
+9440 0 0 crit=50
+9851 0 x atkP=20 ; First 20 sec
+11111 2 15 critd=50
+11141 0 0 boss=4.5
+3910 0 10 aspd=20
+4251 4 0 aspd=18.3
+6621 0 8 aspd=25
+11121 0 5 aspd=30
+231 0 12 taken=13
+320 0 x takenM=20 ; 10 or more Ember stacks
+340 1 0 takenM=1*25 ; Per Ember stack
+641 1 0 taken=4.5
+811 1 5 taken=10
+920 0 7 takenM=11
+1130 0 10 takenM=15
+1141 1 10 cresM=200
+1630 1 10 takenM=20
+1631 1 10 takenP=20
+2341 0 x taken=7 ; 100 or more Flame stacks
+2520 0 10 taken=4
+3211 1 10 takenM=25
+3321 1 8 takenP=25
+3711 1 10 cresP=250
+3930 1 10 taken=10
+4141 1 0 taken=5
+4231 0 10 takenM=32.5 ; With 5 or more enemies
+4421 1 x takenP=25 ; During Assault
+4521 1 5 cresP=170
+4740 1 0 takenM=2*15 ; Replaces the 0.7% per stack
+4821 0 10 takenP=10
+5041 1 0 takenP=6
+5410 0 15 cres=59 ; Replaces the normal amount
+5511 0 10 takenM=12
+5811 0 10 takenM=25
+6131 0 12 taken=18
+6710 1 10 taken=20
+7010 1 10 takenP=25
+7751 1 0 takenM=1.2*10
+8010 0 10 takenP=10
+8210 0 x takenP=25 ; Ignited enemies
+8510 0 10 taken=20
+8720 0 10 taken=10
+8730 1 10 cresP=250
+9041 1 10 taken=2.34*10
+9111 1 10 takenP=50 ; Replaces the normal amount
+9311 0 10 taken=10
+9411 1 10 taken=4
+9631 1 10 taken=10
+10011 0 x takenM=25 ; With Shadow of Death
+10211 0 12 taken=12
+11130 1 15 takenP=6*7 ; Replaces the normal amount
+11151 0 0 takenP=2.5*4 ; Per Magic Gear piece
+121 1 6 defP=40
+2011 0 14 def=7
+3610 1 4 def=10
+5110 1 10 def=6
+6111 1 13 def=6.5
+6641 0 x def=6 ; In Trance
+8611 1 15 defM=6
+10111 0 10 defP=30
+1340 1 0 wk=1*25 ; Per Poison stack
+2051 0 x wk=11 ; First 10 sec
+830 0 i mana=1000
+1641 2 i mana=500
+1651 0 0 manaP=8 ; Mana recovery per sec
+3051 0 i/3 mana=249
+4230 0 i mana=3000
+5920 0 i mana=200 ; Per sec inside the area
+6620 0 i mana=500
+9021 0 i/x mana=1500 ; On x2 Heal
+9610 0 i mana=1000
+9751 0 i/x mana=100 ; At each wave
+10151 0 0 manaP=18 ; Mana per attack
+18 2 0 pen=78
+26 0 0 atkP=8.4
+30 2 0 crit=188
+38 2 0 critd=37.6
+40 0 0 aspd=5.6
+5 1 0 taken=0.4*100
+36 1 0 taken=5,cres=135
+24 1 0 wk=9.6
+# hidden effects switched on by enhancements or states, in record units
+Annette s1 0 5/65 takenM=~250,wk=~100 ; During Overcharge, added to the normal amount
+Annette s2 0 6/65 crit=~250,non=~120 ; During Overcharge
+Annette s3 0 10/65 takenM=~100 ; During Overcharge
+Phillop s1 1 5 def=~60
+Dimael s2 0 6 takenM=~300
+Baudouin s3 0 7 aspd=~250
+Rephy s1 4 10 manaP=~150 ; Mana recovery per sec
+Ell s2 4 20 manaP=~190 ; Mana recovery per sec
+# treasures
+Aisha t3 0 10 takenM=25
+Arch t1 0 5 atkP=25
+Artemia t3 0 10 takenM=25
+Baudouin t4 1 5 taken=13
+Baudouin t2 0 10 taken=10
+Bernheim t3 0 5 takenM=25
+Cecilia t3 0 10 takenP=20
+Chrisha t2 0 10 takenM=20
+Clause t2 0 6 def=15,cres=70
+Demia t2 0 x def=14 ; Enemies hit by the counterattack
+Dimael t2 0 6 takenM=26
+Ell t1 0 i mana=800 ; Except self
+Erze t3 0 x takenP=2*10
+Esker t1 0 10 takenM=20
+Esker t2 2 x aspd=5.4*10
+Estelle t2 4 10 boss=15
+Evan t2 0 12 atkP=10
+Evan t4 0 x takenP=10 ; 7 sec after any Skill
+Ezekiel t3 1 10 takenM=16
+FallenFrey t2 4 20 atkP=20 ; While the Shield lasts
+FallenFrey t4 4 0 atkP=12
+Gladi t4 1 0 takenP=4*6
+Glenwys t1 0 10 taken=15
+Glenwys t4 4 x non=20 ; First 20 sec
+Gau t1 0 10 takenP=16
+Hanus t4 0 x atkP=20,critd=50 ; First 10 sec
+Isaiah t2 1 15 taken=20
+Jane t2 1 15 taken=2
+Kara t1 1 0 takenM=0.5*100
+Kara t3 1 10 takenM=20
+Kasel t2 1 6 takenP=13
+Kasel t4 1 0 wk=12
+Kaulah t1 0 9 critd=50
+Kaulah t4 1 x taken=14 ; 7 sec after Chain Lightning
+Kibera t4 0 x aspd=20 ; Nocturnal Demonic Sword, 30 sec
+Kirze t2 0 10 aspd=10,pen=100
+Lavril t1 0 15 taken=1.2*12
+Lavril t2 1 14 def=11
+Leo t4 1 x aspd=34 ; 7 sec per Seal
+Lilia t3 0 10 takenP=20
+Loman t1 0 10 taken=10
+Lucias t4 1 x atkP=20 ; 5 sec per heal
+Maria t2 0 10 takenM=26
+May t2 0 10 crit=200
+May t4 0 i mana=400
+Morrah t1 0 8 def=16
+Naila t3 0 6 takenP=22
+Nicky t3 0 10 defP=25
+Pavel t3 1 10 takenM=14
+Phillop t4 1 0 wk=15
+Ricardo t3 0 4 wk=25,def=10
+Riheet t2 1 10 defM=30
+Riheet t4 1 0 takenM=1*30
+Roi t2 4 0 boss=5
+Roi t3 1 6 takenP=20
+Scarlet t3 0 4 takenP=20
+Selene t3 0 4 takenP=20
+Shamilla t2 1 10 defM=20
+Shea t1 0 8 critd=80
+Sonia t4 1 5 def=25
+Taily t3 4 10 critd=40
+Aselica t4 1 x defM=15 ; 10 sec per Blind
+Veronica t4 0 x critd=50 ; 10 sec per activation
+Viska t2 0 15 defM=14
+Xerah t1 0 i/1 mana=200 ; During Blood Moon
+Yanne t3 1 10 takenP=14
+Yuria t1 0 10 takenM=20
+Zafir t4 1 10/16 takenP=30 ; Against a single target
+ZLucikiel t3 0 x takenM=30 ; With Shadow of Death
+# unique weapons
+Annette g1 0 15/65 boss=10 ; During Overcharge
+Aselica g1 1 0 def=8*3
+Baudouin g1 0 0 atkP=1*7
+Chrisha g1 0 x atkP=19.4 ; 10 sec per Red Light
+Clause g1 4 x atkP=18 ; 15 sec per 3 Skills
+Dosarta g1 0 0 atkP=5
+Esker g1 1 x takenM=52 ; 10 sec per Skill crit
+Estelle g1 0 x atkP=29 ; In Adventure Guide
+Evan g1 0 x takenP=13 ; 5 sec per Skill
+FallenFrey g1 2 x pen=86 ; 7 sec per Skill
+Frey g1 4 13 crit=180,critd=24
+Glenwys g1 0 0 atkP=1.4*8,critd=2.8*8 ; At 4 stacks
+Isaiah g1 1 0 taken=15
+Isolet g1 1 0 takenP=23
+Loman g1 0 x taken=10 ; 20 sec per 3 Skills
+Lorraine g1 1 0 takenM=6,defM=6 ; Poisoned enemies
+Lucias g1 0 x aspd=13,non=13 ; First 30 sec
+Mediana g1 1 0 taken=20
+Miruru g1 1 x takenP=32 ; 10 sec, 30% chance
+Morrah g1 1 x taken=6,def=10,wk=14 ; 5 sec, 20% chance
+Naila g1 1 0 takenP=8
+Nicky g1 1 0 takenP=5.2
+Oddy g1 0 x cres=316 ; 10 sec per Time Distortion
+Rephy g1 2 9/20 manaP=21 ; Mana recovery per sec
+Shakmeh g1 0 x takenP=11.6,aspd=14.6 ; 15 sec per 10 attacks
+Talisha g1 1 0 wk=19.6,takenM=19.6 ; M.DMG part against Bosses
+# Soul Weapon, by advancement
+Annette w0 0 x takenM=17 ; Against Bosses
+Annette w1 0 x atkP=25
+Kaulah w0 0 i/x mana=2000
+Kaulah w2 0 x pen=159
+Roi w0 2 x critd=115
+Roi w2 1 x takenP=30
+Gau w0 0 x takenP=16
+Gau w2 0 x takenP=26 ; Replaces the 16%
+Phillop w0 1 x def=6
+Lakrak w0 0 x takenP=19
+Miruru w1 0 x takenP=19
+Clause w0 1 x def=3
+Rephy w0 0 x aspd=16,manaP=27
+Dimael w0 0 x takenM=16
+Dimael w1 0 x takenM=35 ; Replaces the 16%
+Demia w1 0 i/x mana=100 ; Per sec
+Naila w0 0 x takenP=21
+Morrah w2 0 x taken=22 ; Against Bosses
+Jane w0 0 x def=1
+Aisha w0 0 x takenM=25
+Leo w0 4 x all=20
+Cassandra w0 0 x aspd=14.9,taken=1.8
+Cassandra w2 0 i/x mana=2000
+Theo w1 0 x takenM=30
+Mediana w0 2 x own=36
+Oddy w0 1 x critd=21.5
+Oddy w1 1 x pen=150
+Viska w1 0 x takenM=20
+Priscilla w0 3 x atkP=21,critd=43
+Priscilla w2 3 x all=17
+Yanne w0 0 x aspd=30,taken=30
+Zafir w0 0 x takenP=15.3
+Rehartna w0 0 x atkP=11
+Rehartna w1 0 x aspd=10
+Rehartna w2 0 x takenP=20
+Requina w1 1 x takenP=30
+Shamilla w0 0 x defM=16
+Lavril w0 0 x taken=6
+Lavril w2 0 x taken=12 ; Replaces the 6%
+Seria w0 0 x takenM=25
+Laudia w0 0 x takenM=60 ; At 5 stacks
+Lucias w0 0 x aspd=9.9
+Lucias w1 0 x atkP=11
+Chrisha w0 2 x wk=10.2 ; Green Light
+Chrisha w0 0 i/x mana=200 ; Blue Light
+Neraxis w0 0 x wk=22
+Neraxis w2 0 x taken=10
+Sonia w0 0 x taken=2
+Mirianne w0 1 x takenM=18
+Shea w0 0 x atkP=25
+Nia w0 0 x takenP=1.5
+Esker w0 0 x atkP=8.4
+Esker w2 0 x pen=50
+Pancironne w0 0 x takenP=10
+Taily w0 0 x taken=20
+Dakaris w0 0 i/x mana=500
+Evan w0 0 i/x mana=300 ; Every 1.5 sec
+Shakmeh w0 1 x takenP=12
+Shakmeh w2 4 x all=20
+Hilda w0 0 x wk=7.5
+Hilda w1 0 x takenM=7
+Isolet w0 0 x takenP=6.2
+FallenFrey w0 0 x taken=4
+FallenFrey w2 0 x taken=10
+Glenwys w1 0 x atkP=40 ; Except self
+Veronica w0 2 x critd=35,boss=14
+Loman w0 0 x atkP=30,own=5
+Loman w0 0 i/x mana=500 ; Every 3 sec
+Loman w2 0 x taken=14
+Juno w0 0 x atkP=30,own=5 ; In Cook from Hell
+Juno w2 0 x taken=9 ; In Cook from Hell
+Nicky w0 0 x takenP=0.2*15
+Dosarta w0 0 x taken=2
+Hanus w0 0 x takenP=29 ; Plan B
+Talisha w0 0 x takenM=2.8
+Estelle w0 0 x takenP=10.2
+Estelle w1 0 x takenP=17 ; Replaces the 10.2%
+Estelle w2 2 x boss=10.5
+Isaiah w0 0 x all=10
+Xerah w0 1 x wk=20
+May w0 2 x atkP=0.4
+# v=46
+Frey t2 4 i mana=~720 ; 180 per sec for 4 sec
+Frey t4 4 18 atkP=15
+Rephy t4 1 4 atkP=64
+Baudouin t1 0 7 atkP=25
+Baudouin t1 0 i mana=~1050 ; 150 per sec for 7 sec
+Cassandra t2 0 12 critd=50
+Mediana t3 0 20 critd=30
+0010230 0 8 boss=10
+Isaiah t2 2 15 aspd=10.5
+Valance t3 2 15 non=20
+Lilia t2 1 15 critd=50
+0002731 0 10 taken=15
+0006631 0 8 taken=15
+0007210 1 10 takenP=25
+0007731 0 10 takenM=30
+0007810 0 3 takenM=25
+Viska g1 0 x takenM=11*5 ; 10 sec, at 5 stacks
+Riheet g1 1 x takenM=52@2 ; 5 sec per hit
+Ripine t3 1 10 takenM=30
+Ripine t2 1 10 cresM=400
+Rodina t4 2 x cresP=334 ; 10 sec per activation
+Requina t4 1 x cresP=250 ; 10 sec per hit
+Mirianne t3 1 10 cresM=160
+Isolet t1 0 5 takenP=20*1.25
+Shakmeh t2 0 15 taken=0.9*15 ; At 15 stacks
+0009410 0 8 atkP=12
+Loman t2 0 i mana=400
+0004920 2 i/x mana=1000 ; With the Love Card
+0005911 4 i mana=500
+0004841 0 0 critd=~420 ; At 6 stacks
+Rehartna t4 0 0 boss=6*6 ; At 6 stacks
+Rehartna t2 0 i mana=30*10 ; 30 per sec for 10 sec
