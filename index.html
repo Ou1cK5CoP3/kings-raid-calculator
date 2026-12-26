@@ -436,7 +436,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=44" id="ver"></script>
+<script src="stats.js?v=45" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><div id="opL"></div></dialog>
@@ -1242,7 +1242,6 @@ function support(o,e){const out=SUPK.map(()=>[]),at=(x,n)=>x.g.sk[n-1],cyc=w=>w.
   for(const q of GD.bat.q||[])if(o[q[1]])(N[q[1]+q[2]+(q[0]==='t'?'a':q[0])]??=[]).push(q);
   for(const L of Object.values(N)){const [g,c,n]=L[0],k={a:2,t:2,s:3,w:4,d:5}[g],x=o[c],w=at(x,n),text=[],v=[V0(),V0()],z=[{},{}];let size=0;
     for(const q of L)for(const [u,[a0,,,m]] of Object.entries(q[5])){let a=a0*m;const i=/^(atk|defFP|defFM)$/.test(u)?w.dmg.findIndex(d=>d.base===a0):-1;if(i>=0)a=amt(x.h,x.g,n,i,e)*m;size+=eff(x,g==='w'?'wk':u,a,m>1?` at ${m} stacks`:'',text,v,z)}
-    if(c==='Kaulah'&&k===2&&n===3)text.push('ATK includes +25% from the third enhancement, whose text says Crit Chance +250');
     const d=Math.max(...L.map(q=>q[4]))/1e3,t=cyc(w);row(k,x,n,L[0][3],k>3||g==='t',{d,up:!d?1:w.passive||!t?0:Math.min(1,d/t)},text,v,z,size)}
   // Effects from perks, unique items, Soul Weapons and special states; a perk every hero of a class can take gets one row.
   const G0=(u)=>u==='aspd'?3:u==='wk'?4:/^def[PM]?$/.test(u)?5:/^mana/.test(u)?1:2;
@@ -1256,12 +1255,14 @@ function support(o,e){const out=SUPK.map(()=>[]),at=(x,n)=>x.g.sk[n-1],cyc=w=>w.
 function rkRows(){const r=RK(),by=r.by,q=r.q.trim().toLowerCase();tapped('rkC',r.cls);
   const l=rkL.filter(x=>!r.cls||x.g.cls===r.cls),max=l[0]?.v||1,fits1=(x,...t)=>!q||[x.g.name,x.g.cls,...t].join(' ').toLowerCase().includes(q),sk=(x,i)=>`<button class="sl" data-k="s${i}" title="${esc(slot(x.h.skills[i],i))}" aria-label="${esc(slot(x.h.skills[i],i))}">${icon(x.h,x.h.skills[i])}</button>`,pk=p=>`<button class="pkI" data-k="p${p}" title="${esc(GD.perks[p][0]||'Unnamed')}" aria-label="${esc(GD.perks[p][0]||'Unnamed')}">${pic(p)}</button>`,none='<p class="soft">No hero matches.</p>';
   const any=(x,k)=>k[0]==='p'?pk(k.slice(1)):k[0]==='s'?sk(x,+k[1]):rkBtn(`<i class="sl">${tile(k==='w1'?1:+k.slice(1),x.h.gear[k==='w1'?1:k.slice(1)],k==='w1'?x.h.soul:undefined)}</i>`,k,'Details'),lab=(z,t='')=>`<p class="soft rks">${any(z.x,z.src?.k||'s'+(z.s-1))}<span>${esc(z.src?z.src.name:slot(z.x.h.skills[z.s-1],z.s-1))}${t}</span></p>`;
+  // The skill's own perks, shown under it.
+  const own3=z=>{const l=z.src?[]:GD.base[z.x.g.code][6].flat().filter(p=>p>60000040&&+String(p)[6]===z.s&&source(z.x,p));return l.length?`<p class="rkk">${l.map(pk).join('')}</p>`:''};
   const frame=(x,n,mid,right,bar=1,wide='',one)=>`<div class="rkr" data-row="${rkL.indexOf(x)}"><b class="rkp">${n}</b><span class="rkf">${one?'':face(x.h)}</span><div><p>${one?'Any '+one.cls:`${esc(x.g.name)} <span class="soft">${x.g.cls}</span>`}</p>${mid}</div><div class="rkd">${right}${bar?`<i style="width:${x.v/max*100}%"></i>`:''}</div>${one?'<span></span>':`<button class="b" data-add="${x.g.code}" aria-label="Add ${esc(x.g.name)} with this setup">Add Hero</button>`}${wide?`<div class="rkz">${wide}</div>`:''}</div>`;
   if(by==='def'){const e=O().enemy,o=Object.fromEntries(l.map(x=>[x.g.code,x]));$('rkL').innerHTML=TKK.map((k,n)=>{
       const z=TK[n].map(([c,s,t,who,d,cd])=>{const x=o[c];if(!x)return;const w=x.g.sk[s-1],T0=cd??(w.passive?0:w.cd),up=d===0?1:d&&T0>0?Math.min(1,d/(T0+(w.t?.[1]||0)/1e3)):0;let a=0;const text=t.replace(/~(\d)/g,(_,i)=>fmt(a=amt(x.h,x.g,s,+i,e)));return {x,s,text,who,d,up,a}}).concat((GD.bat.a?.d||[]).filter(q=>q[0]===n).map(([,c,key,who,tm])=>{const x=o[c],s=x&&source(x,key);return s&&{x,s:s.n,src:s,text:s.text,who:who==='s'?'Self':who?who+(who===1?' ally':' allies'):'All allies',...share(x.g,s.n,tm),a:0}})).filter(z=>z&&fits1(z.x,z.src?z.src.name:z.x.g.sk[z.s-1].name,z.text,z.who,k)).sort((p,q)=>n===3?q.a-p.a:n===5?(q.d===0)-(p.d===0)||q.up-p.up||q.a-p.a:n===4?!!p.src-!!q.src||q.up-p.up:q.up-p.up);
       return z.length?`<h3 class="rkh">${k}</h3>`+z.map(z=>frame(z.x,'',lab(z),`<b class="s">${z.who}</b><small class="soft">${z.d===0?'Always':z.d?+z.d.toFixed(1)+' sec':z.src?'When it triggers':''}${z.up&&z.d?`, ${Math.round(z.up*100)}% uptime`:''}</small>`,0,esc(z.text))).join(''):''}).join('')||none;return}
   if(by==='sup'){const o=Object.fromEntries(rkL.map(x=>[x.g.code,x])),seen=new Set(l);$('rkL').innerHTML=rkL.length<G.length?'':support(o,O().enemy).map((L,n)=>{const z=L.filter(z=>seen.has(z.x)&&fits1(z.x,z.src?z.src.name+' '+z.src.cls:z.x.g.sk[z.s-1].name,z.text||'',z.who,SUPK[n][0]));
-      return z.length?`<h3 class="rkh">${SUPK[n][0]}</h3>`+z.map((z,i)=>frame(z.x,i+1,lab(z,', '+z.who),`<b class="s">${z.big}</b><small class="soft">${z.small}</small>`,0,esc(z.text||''),z.src?.cls&&z.src)).join(''):''}).join('')||none;return}
+      return z.length?`<h3 class="rkh">${SUPK[n][0]}</h3>`+z.map((z,i)=>frame(z.x,i+1,lab(z,', '+z.who)+own3(z),`<b class="s">${z.big}</b><small class="soft">${z.small}</small>`,0,esc(z.text||''),z.src?.cls&&z.src)).join(''):''}).join('')||none;return}
   // Buffs that were up at the strongest moment, and what they come from.
   const ups=(x,z=x.pk,l='Buffs up:')=>{if(!z)return '';const {M,T}=z,pc=v=>(v>0?'+':'−')+ +(Math.abs(v)/10).toFixed(1)+'%',n=v=>(v>0?'+':'−')+fmt(Math.abs(v)),t=[[M.atk,'ATK',n],[M.atkP,'ATK',pc],[M.crit,'Crit Chance',n],[M.critd,'Crit DMG',pc],[M.pen,'Penetration',n],[M.all,'DMG dealt',pc],[T.taken,'Enemy DMG taken',pc],[T.def,'Enemy DEF',pc],[T.defF,'Enemy DEF',n],[T.cres,'Enemy Crit Resist',n],[T.cw,'Crit DMG taken',pc]].filter(q=>Math.round(q[0]||0)).map(([v,l,f])=>l+' '+f(v)).join(', ');
     const ic=z.from.filter(k=>k[0]!=='p'||GD.perks[k.slice(1)]).map(k=>k[0]==='p'?pk(k.slice(1)):k[0]==='s'?sk(x,+k[1]):rkBtn(`<i class="sl">${tile(k==='g7'?7:1,x.h.gear[k==='g7'?7:1])}</i>`,k,k==='w1'?'Soul Weapon':k==='g1'?'Unique Weapon':'Unique Treasure')).join('');
