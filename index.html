@@ -436,7 +436,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=42" id="ver"></script>
+<script src="stats.js?v=43" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><div id="opL"></div></dialog>
@@ -853,11 +853,21 @@ function pop2(){const w=$('pw');w.hidden=!PW||!/calc|rank/.test(where)||!RN;if(w
     b=pane('Item List',(all[0]?.sub?sel('fk','Type',k,[['','All types'],...Object.entries(X.KIND).map(([a,b])=>[a,b[0]])]):'')+(tiers.length>1?sel('f','Tier',f,[['','All tiers'],...tiers.map(t=>[t,t==='u'?'Unique':'Tier '+t])]):''),
       all.length?`<div class="pk2">${[...all.filter(on),...all.filter(x=>!on(x)&&(!f||(x.d>90000?'u':x.t)===f)&&(!k||x.sub===+k))].map(x=>{const st=on(x)?i.star:0,m=mine(x)?0:X.main(GD,s,g.cls,{...x,star:st},h.level),low=x.lv>h.level;return `${on(x)?'<div class="eq">':''}<button data-put="${x.k}" aria-pressed="${on(x)}"${low?' disabled':''}>${on(x)?tile(s,i,swOf(h,i)):tile(s,x)}<span>${hue(x.d,nm(x))}${m?`<small>${X.NAME[X.stat(s,x.sub)+'P']} ${m.toLocaleString()}</small>`:''}${GD.sets[x.set]?`<small class="soft">Set: ${setText(x.set)}</small>`:''}${s===5?`<small class="soft">${wt(esc(X.artifact(GD,{k:x.k,star:st})[0]))}</small>`:mine(x)?'<small class="soft">Every hero wears their own.</small>':GD.fx[x.k]?`<small class="soft">${wt(esc(GD.fx[x.k][st][0]))}</small>`:RN.sfx[x.set]?RN.sfx[x.set].map(([d],q)=>`<small class="soft">${2+q*2} Set: ${esc(d)}</small>`).join(''):''}${twin(h,s,x.k)?`<small class="soft">Equipped: ${X.SLOTS.find(z=>z[0]===twin(h,s,x.k))[1]}</small>`:''}${noGet(x.k)?NOT:''}${low?`<small class="no">Level Limit ${x.lv}</small>`:''}</span></button>${on(x)?'<button data-off>Unequip</button></div>':''}`}).join('')}</div>`:'<p class="soft">This hero has no item for this slot.</p>')}
   $('pwL').innerHTML=a;$('pwR').innerHTML=b;w.querySelectorAll('.scroll').forEach((e,n)=>e.scrollTop=tops[n]||0);w.scrollTop=y}
-// Puts the hero's own number beside "X% of ATK" (total ATK) and "increases ATK by X%" (ATK gained); escaped text only.
+// Puts the hero's own number beside "X% of ATK" (total ATK) and "increases ATK by X%" (ATK gained), and the same for Max HP and DEF; escaped text only.
 const ME="(?:own |your |the caster['’]s |NAME['’]s )?",ATK='(?:ATK|Attack Power|attack|Attack)(?! ?sp(?:ee)?d)',BOTH='(?:(?:,| and|, and) (?:Max HP|HP|(?:All |P\\.|M\\.)?DEF|ATK Spd|Crit DMG))*';
+const HD="(?:Max(?:imum)? HP|HP|(?:all |P\\.|M\\.|physical |magic(?:al)? )?(?:DEF|defenses?))(?![a-z])";
+// Max HP and DEF part of worth(). Skips effects on allies or enemies, which depend on their stats.
+const worthHD=(h,me)=>{if(!auto(h))return t=>t;const o=X.sheet(GD,h,game(h)).out,p=X.perks(GD,h,0),all={hp:p.hpP||0,pdef:(p.defP||0)+(p.pdefP||0),mdef:(p.defP||0)+(p.mdefP||0)},
+  ks=s=>/HP/i.test(s)?['hp']:/^(P\.|phys)/i.test(s)?['pdef']:/^(M\.|magic)/i.test(s)?['mdef']:['pdef','mdef'],N={hp:'Max HP',pdef:'P.DEF',mdef:'M.DEF'},
+  put=(l,f)=>{const k=[...new Set(l.flatMap(ks))];return ` <span class="av">(${k.map(q=>(k.length>1||l.length>1?N[q]+' ':'')+fmt(f(q))).join(', ')})</span>`},
+  re=new RegExp(`([\\d.]+)% of ${me.slice(0,-1)}(${HD})|(?<!['’]s? |their |on |[a-z] of |ignores )((?:(?:${ATK}|${HD})(?:,? and |, ))*)${me}(${HD})(?: is(?: additionally)? increased| increases)? by (?:an additional )?([\\d.]+)%(?! of)`,'gi');
+  return t=>t.replace(re,(m,a,s,l,z,b,i)=>{if(a)return m+put([s],q=>o[q]*(1000+all[q])/1000*a/100);
+    const was=t.slice(0,i).split(/\n|\. |<br>/).pop()+m,v=was.slice(Math.max(0,was.search(/(?:increas|reduc|decreas|lower)\w*(?!.*(?:increas|reduc|decreas|lower))/i)));
+    if(!/^increas/i.test(v)&&!/increases by/.test(m)||/(?:\b|\d)(all(y|ies)|target|enem(y|ies))\b/i.test(was))return m;
+    return m+put([...(l.match(new RegExp(HD,'gi'))||[]),z],q=>o[q]*b/100)})};
 const worth=(h,r=live(h,{up:0},h.enemy))=>{const me=ME.replace('NAME',(game(h)?.name||'-').replace(/\W/g,'\\$&')),tot=r.atk*(1+r.atkBuff/100),
   re=new RegExp(`([\\d.]+)% of ${me}${ATK}|\\b(?:increas(?:es?|ing) (?:(?:ATK Spd|Attack Speed) by [\\d.]+% and )?${me}${ATK}${BOTH}|(?<!['’]s? |their |on )${me}${ATK}(?: is(?: additionally)? increased| increases)) by (?:an additional )?([\\d.]+)%`,'gi');
-  return t=>t.replace(re,(m,a,b)=>`${m} <span class="av">(${fmt(a?tot*a/100:r.atk*b/100)})</span>`)};
+  const hd=worthHD(h,me);return t=>hd(t).replace(re,(m,a,b)=>`${m} <span class="av">(${fmt(a?tot*a/100:r.atk*b/100)})</span>`)};
 const DEALT={all:'DMG dealt',dmg:'DMG to non-heroes',vsHero:'DMG to heroes',boss:'DMG to bosses'};
 function effect(s,i,h=H()){const bt=(s===1||s===7)&&!!GD.bat.r[GD.bat.i[i.k]?.[i.star||0]],[t,e]=(s===5?X.artifact(GD,i):GD.fx[i.k]?.[i.star||0])||[],nu=[...new Set((e?.n||[]).map(([v,n])=>`S${n} ${v>0?'+':'−'}${Math.abs(v)/10}%`))],l=Object.entries(e||{}).filter(([k])=>k!=='n').flatMap(([k,v])=>k==='sk'?Object.entries(v).flatMap(([n,p])=>p.map(([v,l,b])=>`${l?'part of ':''}S${n} DMG${b?' to bosses':''} +${v/10}%`)):`${DEALT[k]||X.NAME[k]} ${v>0?'+':''}${DEALT[k]||X.PCT.has(k)?v/10+'%':v}`);
   return `<p class="y">Effect</p><p>${worth(h)(esc(t||'The game files have no effect text for this item.'))}</p>${RN.tip?.[i.k]?`<p>(${esc(RN.tip[i.k])})</p>`:''}${!t||sub(s)?'':`<p class="soft">${l.length?'Counted in the damage: '+l.join(', ')+(nu.length||bt?'.':''):bt?'':'Not counted in the damage.'}${bt?' Timed and triggered parts run in Battle.':''}${nu.length?' Counted in the skill text: '+nu.join(', ')+' heal, shield or buff.':''}</p>`}`}
