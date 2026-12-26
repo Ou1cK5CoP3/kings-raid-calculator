@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
+const REST=.35; // how close a new hero starts, 0 = full body, 1 = face
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const loader=new GLTFLoader();
 // Load model textures through <img>, because the page's policy may block fetching blob URLs.
@@ -54,7 +55,7 @@ export function create(canvas,ready){
     cur={code,root,mixer,fx,clips:g.animations,act:null,weapon:null};
     root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;if(/^point_hand_r/i.test(o.name))cur.weapon=o});
     const head=root.getObjectByName('Bip001_Head'),eyes=[];head?.traverse(o=>{if(/^(point|bone)_eye_[rl]$/i.test(o.name))eyes.push(o)});
-    cur.look=eyes.length?eyes:head?[head]:[];cur.face=null;near=want=0;
+    cur.look=eyes.length?eyes:head?[head]:[];cur.face=null;near=want=REST;
     if(!cur.weapon)root.traverse(o=>{if(/^point_hand_l/i.test(o.name))cur.weapon=o});
     loop('Idle',0);mixer.update(0);spin.rotation.y=0;scene.updateMatrixWorld(true);
     const box=new T.Box3(),all=new T.Box3();
