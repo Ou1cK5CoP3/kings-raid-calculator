@@ -208,7 +208,7 @@ dialog#op{--c:4;width:min(calc((var(--c)*330 + 60)*var(--u)),calc(100vw - 16px))
 .meter span{padding:0 calc(10*var(--u));font-size:calc(25*var(--u));line-height:calc(40*var(--u));white-space:nowrap}.meter small{color:var(--gold);font-size:calc(20*var(--u))}
 .gz{background:linear-gradient(#ff9a2e,#e9760c) 0/var(--w,100%) 100% no-repeat #15151a;text-shadow:0 0 3px #000,0 1px 2px #000}
 .bsb{position:absolute;z-index:1;right:calc(24*var(--u));top:calc(24*var(--u))}
-.bsh{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:calc(10*var(--u)) calc(36*var(--u));margin-bottom:calc(14*var(--u));padding:calc(12*var(--u)) calc(18*var(--u));background:#171a26b0;border:1px solid #4a4f5e;font-size:calc(25*var(--u))}#bsH{display:flex;align-items:center;gap:calc(16*var(--u));font-size:calc(33*var(--u))}#bsH::after{content:"▾";color:var(--gold)}#bsH[aria-expanded=true]::after{content:"▴"}#bsH i{width:calc(84*var(--u));height:calc(84*var(--u));border:1px solid #a98a5a}#bsH u{display:block;height:100%;background:url(art/_portraits.webp) no-repeat;background-size:1200% 900%}#bsV{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 calc(36*var(--u))}#bsV b{font-weight:400;font-size:calc(38*var(--u));color:#ffd98a}#bsF{max-width:calc(520*var(--u))}.how{margin:calc(10*var(--u)) 0;color:var(--soft);font-size:calc(21*var(--u))}.how summary{cursor:pointer}#fUse .box{margin-bottom:calc(8*var(--u))}#foe{width:min(calc(1500*var(--u)),calc(100vw - 16px))}#foeB{max-height:calc(100dvh - 200*var(--u));overflow:auto;padding:calc(16*var(--u)) calc(10*var(--u)) 0}#foeB .box{break-inside:avoid}@media(min-width:901px){#foeB{columns:2;column-gap:calc(20*var(--u))}}.lq{flex:none;width:100%;margin:calc(8*var(--u)) 0}:is(.pk2,.rg,.rules)[data-none]:not([data-none=""])::after{content:attr(data-none);grid-column:1/-1;padding:calc(30*var(--u)) 0;color:var(--soft)}
+.bsh{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:calc(10*var(--u)) calc(36*var(--u));margin-bottom:calc(14*var(--u));padding:calc(12*var(--u)) calc(18*var(--u));background:#171a26b0;border:1px solid #4a4f5e;font-size:calc(25*var(--u))}#bsH{display:flex;align-items:center;gap:calc(16*var(--u));font-size:calc(33*var(--u))}#bsH::after{content:"▾";color:var(--gold)}#bsH[aria-expanded=true]::after{content:"▴"}#bsH i{width:calc(84*var(--u));height:calc(84*var(--u));border:1px solid #a98a5a}#bsH u{display:block;height:100%;background:url(art/_portraits.webp) no-repeat;background-size:1200% 900%}#bsV{flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 calc(36*var(--u))}#bsV b{font-weight:400;font-size:calc(38*var(--u));color:#ffd98a}#bsF{max-width:calc(520*var(--u))}.how{margin:calc(10*var(--u)) 0;color:var(--soft);font-size:calc(21*var(--u))}.how summary{cursor:pointer}#fUse .box{margin-bottom:calc(8*var(--u))}#foe:has(#foeM[open]){width:min(calc(1500*var(--u)),calc(100vw - 16px))}#foeB{max-height:calc(100dvh - 200*var(--u));overflow:auto;padding:calc(16*var(--u)) calc(10*var(--u)) 0}#foeB .box{break-inside:avoid}@media(min-width:901px){#foeM>div{columns:2;column-gap:calc(20*var(--u))}}.lq{flex:none;width:100%;margin:calc(8*var(--u)) 0}:is(.pk2,.rg,.rules)[data-none]:not([data-none=""])::after{content:attr(data-none);grid-column:1/-1;padding:calc(30*var(--u)) 0;color:var(--soft)}
 #bsL button{display:grid;grid-template-columns:calc(66*var(--u)) minmax(0,1fr) auto calc(92*var(--u));gap:calc(6*var(--u)) calc(16*var(--u));align-items:center;width:100%;margin-bottom:calc(8*var(--u));padding:calc(9*var(--u)) calc(16*var(--u));text-align:left;background:#171a26b0;border:1px solid #4a4f5e}#bsL button[aria-pressed=true]{border-color:#ffe2a6;background:#4a3d28}
 #bsL .sl{width:calc(66*var(--u));height:calc(66*var(--u));grid-row:span 2}#bsL .pc{text-align:right;font-size:calc(25*var(--u))}#bsL .no{opacity:.6}#bsL b{font-weight:400;font-size:calc(27*var(--u))}#bsL em{grid-column:3;grid-row:1;font-style:normal;font-size:calc(28*var(--u));color:#ffd98a}#bsL .gz{grid-column:2/-1;height:calc(12*var(--u))}
 .cast{position:absolute;z-index:1;left:0;right:0;bottom:calc(24*var(--u));display:grid;justify-items:center;pointer-events:none}
@@ -436,10 +436,10 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=49" id="ver"></script>
+<script src="stats.js?v=50" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
-<dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy and Buffs</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><div id="fBuff"></div></div></dialog>
+<dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><details class="how" id="foeM"><summary>Buffs, debuffs and resistances</summary><div><div id="foeO"></div><div id="fBuff"></div></div></details></div></dialog>
 <dialog id="op" aria-labelledby="opT"><header><h2 id="opT"></h2><button id="opX" aria-label="Close"></button></header><input type="search" class="lq" id="opQ" placeholder="Search" aria-label="Search"><div id="opL"></div></dialog>
 <dialog id="pk" aria-labelledby="pkT"><header><h2 id="pkT"></h2><button id="pkX" aria-label="Close"></button></header><div class="pkB" id="pkB"><i class="pkI" id="pkI"></i><p class="desc" id="pkD"></p></div><div id="pkS" hidden></div><p id="pkN"></p><div class="pkF" id="pkF"><button class="g" id="pkC">Cancel</button><button class="g" id="pkY">Learn</button></div></dialog>
 <script>
@@ -484,8 +484,8 @@ const F={
  fBuff:[['classLv','Class Buff, ATK','pick',LVS(30,i=>CLASS[i])],['guildLv','Guild Skill, ATK','pick',LVS(10,i=>10*i)],['atkBuff','ATK %',0,1000,1,'Pet, party and guild raid buffs, added together'],['dmgBonus','DMG dealt %',0,1000,1],['skillBonus','Skill DMG %',0,1000,1]],
  fSkill:[['name','Name','text'],['base','Base number',0,1e6,1],['atk','% of ATK',0,1e5,1],['cd','Cooldown, seconds',0,600,.1]],
  fUse:[['hits','Hits',1,100,1],['pen','Penetration from skill text',0,3000,1]],
- fEnemy:[['bs','Boss','foe'],['hero','Enemy is a hero','check',0,0,'Turns off bonuses against non-heroes'],['boss','Enemy is a boss','check',0,0,'Turns on bonuses against bosses'],['def','Defense',0,1e8,1,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,1000,1,1],['defBuff','Defense increase %',0,1000,1],['taken','DMG taken %',0,1000,1,1],['critTaken','Crit DMG taken %',0,1000,1],['tough','Toughness',0,3000,1],['critRes','Crit resist',0,3000,1],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
-const GR={fHero:{kind:'',manual:'Basic Stats'},fBuff:{classLv:'Hero Buffs'},fSkill:{name:'Skill'},fUse:{hits:'Skill'},fEnemy:{bs:'Enemy',defDown:'Debuffs and Buffs',tough:'Resistances'}};
+ fEnemy:[['bs','Boss','foe'],['def','Defense',0,1e8,1,'P.DEF or M.DEF, matching your damage type'],['defDown','Defense reduction %',0,1000,1,1],['defBuff','Defense increase %',0,1000,1],['taken','DMG taken %',0,1000,1,1],['critTaken','Crit DMG taken %',0,1000,1],['hero','Enemy is a hero','check',0,0,'Turns off bonuses against non-heroes'],['boss','Enemy is a boss','check',0,0,'Turns on bonuses against bosses'],['tough','Toughness',0,3000,1],['critRes','Crit resist',0,3000,1],['reduce','Damage reduction %',0,100,1],['block','Hit is blocked','check'],['blockPower','Extra block power %',0,50,1]]};
+const GR={fHero:{kind:'',manual:'Basic Stats'},fBuff:{classLv:'Hero Buffs'},fSkill:{name:'Skill'},fUse:{hits:'Skill'},fEnemy:{bs:'',defDown:'Debuffs and Buffs',hero:'Resistances'}};
 const uid=()=>'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const newSkill=n=>({name:n,base:100,atk:100,level:1,up:0,pen:0,hits:1,cd:10});
 const newHero=n=>({id:uid(),name:n,type:'Magic',level:100,star:5,tr:5,manual:1,gear:{},runes:[],soul:{},perks:[],xp:0,atk:50000,classLv:0,guildLv:0,atkBuff:0,pen:0,critRate:50,critDmg:0,dmgBonus:0,skillBonus:0,skills:[newSkill('Skill 1')],enemy:{name:'Boss',hero:false,boss:true,def:200000,defDown:0,defBuff:0,taken:0,critTaken:0,tough:0,critRes:0,reduce:0,block:false,blockPower:0}});
@@ -757,10 +757,11 @@ function build(){
     if(a==='sheet')return o+`<div id="${k}"></div>`;
     if(a==='text')return row(' t',`<input ${at} maxlength="60">`);
     if(a==='type')return row(' t',`<select ${at}><option>Magic</option><option>Physical</option></select>`);
-    if(a==='foe')return row(' t',`<select ${at}><option value="">None, typed below</option></select>`);
+    if(a==='foe')return row(' t',`<select ${at}><option value="">Any, use the DEF below</option></select>`);
     if(a==='pick')return row(' t',`<select ${at}>${z.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`);
     if(a==='check')return row('',`<input type="checkbox" ${at}>`);
-    return row('',`<input type="number" inputmode="decimal" ${at} min="${a}" max="${z}" step="any">`)}).join('')+'</section>'}}
+    return row('',`<input type="number" inputmode="decimal" ${at} min="${a}" max="${z}" step="any">`)}).join('')+'</section>'}
+  $('foeO').replaceChildren(...[...$('fEnemy').children].slice(1))}
 // The untouched placeholder left after the last hero is removed.
 const blankOnly=()=>{const h=H();return S.heroes.length===1&&!h.code&&h.name==='New hero'&&h.atk===50000&&h.skills.length===1};
 function fill(){Object.assign(O().enemy,foeOf(O().enemy,O().type));$('calc').classList.toggle('empty',blankOnly());
@@ -1386,7 +1387,7 @@ function removeHero(i){const h=S.heroes[i],was=S.cur;let blank;S.heroes.splice(i
 $('undo').onclick=()=>{$('toast').hidden=true;gone&&gone();gone=null};
 
 
-for(const i of ['rkE','boss','bsF'])$(i).onclick=()=>{$('foe').showModal();$('foeB').scrollTop=0};
+for(const i of ['rkE','boss','bsF'])$(i).onclick=()=>{const e=O().enemy;$('foeM').open=!!(!e.boss||['defDown','defBuff','taken','critTaken'].some(k=>e[k])||F.fBuff.some(([k])=>O()[k]));$('foe').showModal();$('foeB').scrollTop=0};
 $('foeX').onclick=()=>$('foe').close();$('foe').onclick=e=>{if(e.target===$('foe'))$('foe').close()};
 $('back').onclick=()=>go('#calculator');
 $('plus').onclick=()=>go('#heroes-list');
