@@ -12,7 +12,7 @@ export function create(canvas,ready){
   r.setPixelRatio(Math.min(devicePixelRatio,2));
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,200),key=new T.DirectionalLight(0xfff1dc,1.5),spin=new T.Group();
   key.position.set(1.5,2.5,3);scene.add(new T.AmbientLight(0xffffff,2),key,spin);
-  let cur=null,ticket=0,yaw=-.2,running=[],foe=null,fight=false,area=null,due=null;
+  let cur=null,ticket=0,yaw=-.2,running=[],foe=null,fight=false,area=null,due=null,near=0,want=0;
   const tall=()=>cur?.h||1.7,gap=()=>tall()*1.9;
   const clock=new T.Clock();
   // The transcend hall, in its own scene so the model clipping leaves its floor alone.
@@ -53,6 +53,8 @@ export function create(canvas,ready){
     spin.add(root);
     cur={code,root,mixer,fx,clips:g.animations,act:null,weapon:null};
     root.traverse(o=>{if(o.isMesh)o.frustumCulled=false;if(/^point_hand_r/i.test(o.name))cur.weapon=o});
+    const head=root.getObjectByName('Bip001_Head'),eyes=[];head?.traverse(o=>{if(/^(point|bone)_eye_[rl]$/i.test(o.name))eyes.push(o)});
+    cur.look=eyes.length?eyes:head?[head]:[];cur.face=null;near=want=0;
     if(!cur.weapon)root.traverse(o=>{if(/^point_hand_l/i.test(o.name))cur.weapon=o});
     loop('Idle',0);mixer.update(0);spin.rotation.y=0;scene.updateMatrixWorld(true);
     const box=new T.Box3(),all=new T.Box3();
@@ -91,12 +93,27 @@ export function create(canvas,ready){
       try{const f=fxLib.playFx(cur.fx,skill,{scene:spin,camera:cam,weapon:cur.weapon||cur.root,center:new T.Vector3(),height:cur.h,delay,target:new T.Vector3(0,tall()*.7,gap()-tall()*.35)});if(f)running.push(f)}catch(e){console.warn('effect skipped',e)}}
     return true}
 
+  // The middle of the eyes, eased so the camera does not shake with the idle motion.
+  function face(dt){
+    if(!cur?.look.length)return;
+    const p=new T.Vector3(),q=new T.Vector3();for(const o of cur.look)p.add(o.getWorldPosition(q));
+    spin.worldToLocal(p.divideScalar(cur.look.length));
+    if(cur.face)cur.face.lerp(p,1-Math.exp(-dt*5));else cur.face=p}
+  const zooms=()=>!fight&&on&&!!cur?.look.length;
+  function zoom(n){if(!zooms())return;want=Math.min(1,Math.max(0,want+n));if(still)near=want}
+
   function size(){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-    r.setSize(w,h,false);cam.aspect=w/h;
+    r.setSize(w,h,false);cam.aspect=w/h;aim()}
+  function aim(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     const a=area?.()||{l:0,r:w,t:0,b:h},H=tall(),D=gap(),k=2*Math.tan(cam.fov*Math.PI/360);
-    const d=Math.max((fight?H*2:H*(hall?1.24:1.12))/(a.b-a.t),(fight?D+H*2.1:H*.95)/(a.r-a.l))*h/k;
-    const look=fight?new T.Vector3(0,H*.8,D*.54):new T.Vector3(0,cur?.mid??H/2,0),dir=(fight?new T.Vector3(-1,.2,.16):new T.Vector3(0,hall?.2:.08,1)).normalize();
+    let d=Math.max((fight?H*2:H*(hall?1.24:1.12))/(a.b-a.t),(fight?D+H*2.1:H*.95)/(a.r-a.l))*h/k;
+    const look=fight?new T.Vector3(0,H*.8,D*.54):new T.Vector3(0,cur?.mid??H/2,0),dir=(fight?new T.Vector3(-1,.2,.16):new T.Vector3(0,hall?.2:.08,1));
+    // Close in on the face only: the view slides there as fast as it narrows.
+    if(near&&zooms()&&cur.face){const c=Math.max(H*.42/(a.b-a.t),H*.36/(a.r-a.l))*h/k,to=d*(c/d)**near,m=(d-to)/(d-c);
+      look.lerp(spin.localToWorld(cur.face.clone()),m);dir.y*=1-m*.75;d=to}
+    dir.normalize();
     cam.position.copy(look).addScaledVector(dir,d);cam.lookAt(look);
     key.position.copy(dir).multiplyScalar(3).add(new T.Vector3(fight?0:1.5,2.5,fight?1.5:0));
     cut[0]=new T.Plane(new T.Vector3(0,1,0),H*.03);
@@ -112,14 +129,18 @@ export function create(canvas,ready){
     const p=new T.Vector3(0,tall()*1.15,gap()).project(cam);
     return {x:(p.x+1)/2*canvas.clientWidth,y:(1-p.y)/2*canvas.clientHeight}}
 
-  let drag=null,moved=0,turn=0;
+  let drag=null,moved=0,turn=0,pinch=0;const hands=new Map();
+  const span=()=>{const [a,b]=[...hands.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1};
   // A tap plays the hero's next move; a drag turns the hero.
   const tap=()=>{const l=['Victory','Attack','Astand'].filter(n=>cur?.clips.some(c=>c.name===n));if(!fight&&l.length)play(l[turn++%l.length])};
-  canvas.addEventListener('pointerdown',e=>{drag=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(drag==null)return;moved+=Math.abs(e.clientX-drag);yaw+=(e.clientX-drag)*.01;drag=e.clientX});
-  canvas.addEventListener('pointerup',()=>{if(drag!=null&&moved<6)tap();drag=null});
-  canvas.addEventListener('pointercancel',()=>drag=null);
-  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:-.2,ArrowRight:.2}[e.key];if(d)yaw+=d;else if(e.key==='Enter')tap();else return;e.preventDefault()});
+  canvas.addEventListener('pointerdown',e=>{hands.set(e.pointerId,e);if(hands.size>1){drag=null;pinch=span();return}drag=e.clientX;moved=0;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(hands.has(e.pointerId))hands.set(e.pointerId,e);if(hands.size>1){const s=span();zoom(Math.log(s/pinch)*.9);pinch=s;return}if(drag==null)return;moved+=Math.abs(e.clientX-drag);yaw+=(e.clientX-drag)*.01;drag=e.clientX});
+  canvas.addEventListener('pointerup',e=>{hands.delete(e.pointerId);if(drag!=null&&moved<6)tap();drag=null});
+  canvas.addEventListener('pointercancel',e=>{hands.delete(e.pointerId);drag=null});
+  // Two fingers zoom the hero, not the page.
+  for(const n of ['touchstart','touchmove'])canvas.addEventListener(n,e=>{if(e.touches.length>1&&zooms())e.preventDefault()},{passive:false});
+  canvas.addEventListener('wheel',e=>{if(!zooms()||!want&&(e.deltaY>0||scrollY>0))return;e.preventDefault();zoom(-Math.max(-100,Math.min(100,e.deltaY*(e.deltaMode?33:e.ctrlKey?8:1)))*.002)},{passive:false});
+  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:-.2,ArrowRight:.2}[e.key],n={'+':.2,'=':.2,'-':-.2}[e.key];if(e.ctrlKey||e.metaKey)return;if(d)yaw+=d;else if(n)zoom(n);else if(e.key==='Enter')tap();else return;e.preventDefault()});
 
   r.setAnimationLoop(()=>{
     const dt=Math.min(clock.getDelta(),.25);
@@ -128,6 +149,7 @@ export function create(canvas,ready){
     if(foe?.ready&&fight&&!still)foe.mixer.update(dt);
     if(due&&(due.t-=dt)<=0){const d=due;due=null;if(d.hit){if(foe?.ready&&!still)foe.hit();d.hit()}}
     under[0].visible=!!cur&&on;spin.visible=on;place.rotation.y=spin.rotation.y=fight?0:yaw;
+    face(dt);if(near||want){near=Math.abs(want-near)<.001?want:near+(want-near)*(1-Math.exp(-dt*3.5));aim()}
     running=running.filter(x=>{x.update(dt);if(x.done){x.dispose();return false}return true});
     r.clear();if(hall&&!fight){r.clippingPlanes=none;r.render(place,cam)}
     r.clippingPlanes=cut;r.render(scene,cam)});

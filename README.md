@@ -56,4 +56,4 @@ Hero art, models, icons and skill text belong to King's Raid and its owners.
 
 An unleashed Soul Weapon changes the weapon icon like `ItemIconComponent` does: `u_sf0` to `u_sf2` are the frames for A0 to A2 and `u_sg0` to `u_sg2` the badges that hold the Ether Level.
 
-`m/_room.glb` is the game's transcend hall (`BattleFieldMap2_Transcendence_Field1`, without its floating-stone motion). `viewer.js` turns it with the hero on the Hero Info page. If it cannot load, the page shows the flat `art/u_room.webp` picture instead.
+`m/_room.glb` is the game's transcend hall (`BattleFieldMap2_Transcendence_Field1`, without its floating-stone motion). `viewer.js` turns it with the hero on the Hero Info page. Scrolling, pinching or + and - zooms in on the hero's eye bones and back out; there is no other zoom target. If it cannot load, the page shows the flat `art/u_room.webp` picture instead.
