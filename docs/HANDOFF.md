@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-26, `v=48`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-26, `v=49`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://ou1ck5cop3.github.io/kings-raid-calculator/
@@ -53,7 +53,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `fight` | Timed battle in 10 ms ticks |
 | `bestGear` | Best Gear search |
 | `OPEN`, `noOwn` | Heroes the game gives out, and the tag on all others. Update on each hero release |
-| `foeOf` | DEF and Toughness of the picked boss for a damage type |
+| `foeOf` | DEF, Toughness and own passives of the picked boss for a damage type. `lock` means DEF debuffs do nothing (`defCh`); `rampX` in `fight` handles reduction that changes over time |
 | `rankHero`, `toughness` | Ranking of damage and Toughness |
 | `support`, `TK`, `HEAL`, `MANA` | Support and Defensive rankings |
 | `tune` | Adds perks, enhancements, treasures and weapons to a skill in those two rankings |
@@ -64,7 +64,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=48` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=49` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.

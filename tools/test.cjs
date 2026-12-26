@@ -9,7 +9,7 @@ let src=h.slice(a,b)+';const game=h=>G.find(g=>g.code===h.code),gsk=(h,s)=>game(
 const line=n=>h.split('\n').filter(l=>l.startsWith('const '+n+'=')).join('\n');
 const i=h.indexOf('const parts='),j=h.indexOf('const fromGame='),k=h.indexOf('\n',j);
 src+=h.slice(i,k)+`
-GD=JSON.parse(sj);const hj=JSON.parse(hs);G=Array.isArray(hj)?hj:hj.heroes||Object.values(hj);
+GD=JSON.parse(sj);${line('FOE')}\nfor(const [m,l] of JSON.parse(bj).foe)for(const r of l)FOE[m+'|'+r[0]]=r;const hj=JSON.parse(hs);G=Array.isArray(hj)?hj:hj.heroes||Object.values(hj);
 
 let bad=0;const ok=(n,c,v)=>{console.log(c?'PASS':'FAIL',n,v??'');if(!c)bad++};
 const mk=()=>{const x=sample();x.skills=fromGame(game(x),90);return norm(x)};
@@ -48,7 +48,12 @@ for(const [bit,n] of [[4,'always crits'],[8,'never crits'],[256,'ignores def'],[
  return bit<=8?c({},0)===c({},1):bit===256?c({},0)===c({def:9e6},0):bit===16384?c({},0)===c({block:true},0):c({},0)===c({tough:900},0)});
  ok(n+' ('+all.length+' skills)',all.length?good:false)}}
 const eff=new Set(Object.values(GD.perks).flatMap(p=>Object.keys(p[2]||{})));console.log([...eff].join(' '));
+// bosses
+{const x=mk(),s=x.skills[0],d=(e,o)=>calc(live(x,s,x.enemy),s,{...e,defDown:0,taken:0,...o},0).d,L=foeOf({...x.enemy,bs:'World Boss|Xanadus'},'Magic'),P=foeOf({...x.enemy,bs:'World Boss|Protianus'},'Magic'),b=live(x,s,P).dmgBonus;
+ ok('locked DEF ignores DEF cuts',L.def===280000&&L.critRes===300&&d(L)===d(L,{defDown:60})&&d(P)<d(P,{defDown:60}));
+ ok('boss DMG taken counts',P.bt===100&&Math.abs(d(P)/d(P,{bt:0})-(200+b)/(100+b))<.001,b+'% own bonus');
+ const c=foeOf({...L,bs:''},'Magic');ok('clearing the boss clears its lock',!c.lock&&!c.bt&&!c.ramp)}
 process.exitCode=bad?1:0;
 `;
-c.sj=fs.readFileSync(r+'stats.json','utf8');c.hs=fs.readFileSync(r+'heroes.json','utf8');
+c.sj=fs.readFileSync(r+'stats.json','utf8');c.bj=fs.readFileSync(r+'battle.json','utf8');c.hs=fs.readFileSync(r+'heroes.json','utf8');
 vm.runInContext(src,c);
