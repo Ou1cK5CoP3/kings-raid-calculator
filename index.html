@@ -372,7 +372,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 <section id="ros" class="page" aria-labelledby="where" hidden>
 <div class="tap scroll" id="rc" role="group" aria-label="Class"></div>
-<div class="find"><div><label for="rq">Search</label><input id="rq" type="search" placeholder="Name, skill or effect, like Shield or P.DEF"></div><div><label for="rt">Damage type</label><select id="rt"><option value="">Any</option><option value="p">Physical</option><option value="m">Magic</option></select></div><p class="soft" id="rn" role="status"></p></div>
+<div class="find"><div><label for="rq">Search</label><input id="rq" type="search" placeholder="Name, skill or effect, like Shield or P.DEF"></div><div><label for="rt">Damage type</label><select id="rt"><option value="">Any</option><option value="p">Physical</option><option value="m">Magic</option></select></div><button class="b" id="exB">Export Heroes</button><button class="b" id="imB">Import Heroes</button><input type="file" id="imF" accept=".json,application/json" aria-label="Import Heroes file" hidden><p class="soft" id="rn" role="status"></p></div>
 <div class="grid scroll" id="rl"></div>
 </section>
 <section id="fx" class="page" aria-labelledby="where" hidden>
@@ -436,7 +436,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=50" id="ver"></script>
+<script src="stats.js?v=51" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><details class="how" id="foeM"><summary>Buffs, debuffs and resistances</summary><div><div id="foeO"></div><div id="fBuff"></div></div></details></div></dialog>
@@ -700,7 +700,19 @@ function touch(h=H()){delete h.sample;dirty.add(h.id);if(ready){clearTimeout(tim
 addEventListener('pointerdown',()=>document.documentElement.classList.add('mouse'),true);addEventListener('keydown',e=>e.key==='Tab'&&document.documentElement.classList.remove('mouse'),true);
 // On wide screens the hero page shows the message above the hero's name.
 const seat=()=>(where==='calc'&&$('cmp').hidden&&innerWidth>900?$('hName').parentElement:document.body).append($('toast'));
-function toast(t,fn){seat();$('toastText').textContent=t;gone=fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+// Saved heroes and gear templates as one file. Heroes that are already here are left alone.
+$('exB').onclick=()=>{const l=S.heroes.filter(h=>!h.sample&&(h.code||h.name!=='New hero'));if(!l.length&&!S.tpl?.length)return toast('No saved heroes to export.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({kr:1,heroes:l,templates:S.tpl||[]})],{type:'application/json'}));a.download='kings-raid-heroes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);toast(`Exported ${l.length} ${l.length===1?'hero':'heroes'}.`)};
+$('imB').onclick=()=>$('imF').click();
+$('imF').onchange=async()=>{const f=$('imF').files[0];$('imF').value='';if(!f)return;if(!ready||!GD||!RN)return toast('Still loading. Try again in a moment.');
+  try{const d=JSON.parse(JSON.stringify(JSON.parse(await f.text())).replace(/\\\\|\\"|[<>&]/g,'')),base=newHero(''),okId=x=>/^[\w-]{1,40}$/.test(x?.id);if(d.kr!==1||!Array.isArray(d.heroes))throw 0;
+    const all=d.heroes.filter(h=>okId(h)&&Array.isArray(h.skills)&&h.skills.length),l=all.filter(h=>!S.heroes.some(x=>x.id===h.id)).map(h=>norm({...base,...h,enemy:{...base.enemy,...h.enemy}})),
+      tp=(Array.isArray(d.templates)?d.templates:[]).filter(t=>okId(t)&&t.name&&t.g&&!S.tpl?.some(x=>x.id===t.id));
+    if(l.length){S.heroes=[...S.heroes.filter(h=>!h.sample),...l];S.cur=S.heroes.indexOf(l[0]);S.sk=0;for(const h of l){dels.delete(h.id);touch(h)}}
+    if(tp.length){S.tpl=[...S.tpl||[],...tp].sort((a,b)=>a.name.localeCompare(b.name));tp.forEach(t=>keepT(t))}
+    draw();const n=all.length-l.length;toast(`Imported ${l.length} ${l.length===1?'hero':'heroes'}.`+(n?` ${n} already here.`:''))
+  }catch(e){toast('This file could not be read. Choose a file made with Export Heroes.')}};
+function toast(t,fn){seat();$('toastText').textContent=t;gone=fn;$('undo').hidden=!fn;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 
 
 function card(h,name,on){const b=document.createElement('button');b.className='card';const g=game(h);b.innerHTML=face(h)+(g?`<img src="art/_${g.cls.toLowerCase()}.webp" alt=""><img src="art/u_${g.atk==='p'?'phys':'mag'}.webp" alt="">`:'')+`<em>${h.level}</em>${noOwn(g)}<span></span>`;b.lastChild.textContent=name;b.setAttribute('aria-pressed',on);return b}
