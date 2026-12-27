@@ -3,7 +3,8 @@
 As of 2026-12-26, `v=51`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
-- Live: https://ou1ck5cop3.github.io/kings-raid-calculator/
+- Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
+- Older address, still published: https://ou1ck5cop3.github.io/kings-raid-calculator/
 
 ## State
 
@@ -68,8 +69,8 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
-6. Commit with the GitHub noreply address and push to `main`. GitHub Pages publishes it within a few minutes.
-7. Compare the live files with the repo before calling it published.
+6. Commit with the GitHub noreply address and push to `main`. Cloudflare Pages and GitHub Pages both publish it within a few minutes.
+7. Compare the live files at both addresses with the repo before calling it published. Cloudflare rejects files over 25 MB.
 
 ## Tools
 
