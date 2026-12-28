@@ -436,7 +436,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=54" id="ver"></script>
+<script src="stats.js?v=55" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><details class="how" id="foeM"><summary>Buffs, debuffs and resistances</summary><div><div id="foeO"></div><div id="fBuff"></div></div></details></div></dialog>
@@ -570,7 +570,9 @@ function fight(h0,e0,sec,DT=10,cut=-1,foes=1){
   let PT={},PW={},EN={},UP={},ES={},SW={},LK=[],eff=new Map(),ver=0;
   const patch=()=>{dP=0;ver++;PT={};PW={};EN={};UP={};ES={};SW={};LK=[];eff=new Map();for(const b of inst.values()){const {t,v}=b.op;if(!PAT.has(t))continue;
     if(t==='ModSkillPowerR'){const k=v[0]+':'+v[1];PW[k]=(PW[k]||0)+val(v[2])*b.n}else if(t==='EnablePassiveSkill'){EN[v[0]]=/true/i.test(v[1]??'true');ES[v[0]]=b.sr}else if(t==='UsePassiveSkill'){UP[v[0]]=1;ES[v[0]]=b.sr}else if(t==='ChangeSkillByState')SW[v[0]]=v;else if(t==='DisableSkillUntilStateCount')LK.push(v);else(PT[v[0]]??=[]).push(b)}};
-  const rec=q=>{if(dP)patch();let r=eff.get(q);if(r!==undefined)return r;r=B.r[q]||null;if(r&&PT[q]){r=JSON.parse(JSON.stringify(r));for(const b of PT[q]){const {t,v}=b.op;for(const p of v[1]==='0'&&!/^Skill/.test(v[2]||'')?r.ops:[r.ops.find(x=>x.i===+v[1])]){
+  const rec=q=>{if(dP)patch();let r=eff.get(q);if(r!==undefined)return r;r=B.r[q]||null;if(r&&PT[q]){
+    // The same changes give the same record, so it is kept for later fights unless a formula ($) is involved.
+    const C=B.made??=new Map(),D=B.dyn??={},key=(D[q]??=JSON.stringify(r).includes('$'))||PT[q].some(b=>b.op.v.join().includes('$'))?'':q+PT[q].map(b=>'\n'+b.op.t+'\t'+b.n+'\t'+b.op.v.join('\t')).join('');if(key&&C.has(key)){r=C.get(key);eff.set(q,r);return r}r=JSON.parse(JSON.stringify(r));if(key){if(C.size>3e3)C.clear();C.set(key,r)}for(const b of PT[q]){const {t,v}=b.op;for(const p of v[1]==='0'&&!/^Skill/.test(v[2]||'')?r.ops:[r.ops.find(x=>x.i===+v[1])]){
       if(t==='ModSkillEnabled'||t==='ModSkillDisabled'){if(p)p.o=t==='ModSkillDisabled';continue}
       const val1=/Value$/.test(t),[F,x,i]=val1?['Value',v[3],+v[2]]:[v[2],v[3],+(v[4]||0)],add=t[0]==='M',to=(a,k)=>{a[k]=add?String(val(a[k]||0)+val(x)*b.n):x};
       if(F==='SkillMp')r.m=add?(r.m||0)+val(x)*b.n:val(x);else if(F==='SkillCoolTimeMs')r.cd=add?(r.cd||0)+val(x)*b.n:val(x);else if(F==='SkillTriggerRatio')r.p=add?(r.p??1000)+val(x)*b.n:val(x);else if(F==='SkillTriggerValue')to(r.v??=[],i);else if(F==='SkillTargetCount'){if(!add||r.e!==0)r.e=add?(r.e??1)+val(x)*b.n:val(x)}
@@ -662,7 +664,18 @@ function fight(h0,e0,sec,DT=10,cut=-1,foes=1){
   // Passives that a weapon, treasure or perk switches on or off, starting ones included.
   const wake=f=>{for(const p of P){const r=rec(p.q);if(!/^On(Wave)?Start$/.test(r?.t)||f&&!f(r))continue;if(!on(p)||!may(r)){if(p.did){p.did=0;for(const [k,b] of [...inst])if(b.q===p.q&&!b.op.d)drop(k)}}else if(!p.did){p.did=1;exec(p.q,who(p))}}};let woke='';
   if(B)TP.push(...P.filter(timed));sync();wake(r=>r.ops.every(p=>PAT.has(p.t)||p.t==='ChangeStateValue'));wake();
+  // The skill that goes next: off Cooldown and used longest ago.
+  const pick=()=>{let k;for(const z of L)if(z.ok&&(!k||z.last<k.last)&&(solo(z)?(CD[now1(z)]||0)<=now:z.cd<=0)&&!(off.includes(z.si)&&[...inst.values()].some(b=>b.op.t===OFF&&b.op.v[0]-1===z.si))&&!(now1(z)!==z.id&&stop(now1(z))))k=z;return k};
+  // Steps that can pass before anything but cooldowns, mana and the current swing moves on. 0 when unsure.
+  const idle=()=>{if(dP||dM||seen!==ver)return 0;let at=due,n=Infinity;for(const z of Q)if(z.at<at)at=z.at;
+    for(const p of TP){const r=rec(p.q);if(!r)continue;if(r.t==='OnMpRatio')return 0;if(on(p)){if(p.next==null)return 0;if(p.next<at)at=p.next}else if((r.o||p.up)&&p.next!=null)return 0}
+    if(U){if(U.cd>0){n=U.cd/DT;for(const b of inst.values())if(b.op.s===U.st)return 0}else if(U.use>0&&cnt(U.st)>=((mx[U.st]??B.x[U.st])||1))return 0}
+    if(!cur||cur.k===N){for(const k of L)if(k.ok){if(solo(k)){const z=CD[now1(k)]||0;if(z>now)at=Math.min(at,z)}else if(k.cd>0)n=Math.min(n,k.cd/DT)}
+      const k=pick();if(k&&!lock(k)){const z=cost(k)-mp;if(z<=0)return 0;n=Math.min(n,z/(regen*DT/1000))}}
+    if(cur){const c=cur,t=c.t;let to=c.k===N?Math.min(c.d,c.done?Infinity:c.a):Math.min(Math.max(t[2]??t[1],t[1],t[0]),c.done?Infinity:t[0],c.cool?Infinity:t[1]);if(c.ev&&c.j<c.ev.length)to=Math.min(to,c.ev[c.j][0]);n=Math.min(n,(to-c.el)/(DT*asp))}
+    return Math.floor(Math.min(n,(at-now)/DT,(end-now)/DT))-1};
   for(;now<end;now+=DT){
+    for(let n=now?idle():0;n>0;n--){now+=DT;if(cur)cur.el+=DT*asp;for(const k of L)if(k.cd>0)k.cd-=DT;if(U?.cd>0)U.cd-=DT;mp=Math.min(6000,mp+regen*DT/1000)}
     // Buffs are only looked at when one ticks or runs out.
     if(due<=now){due=Infinity;for(const [k,b] of inst){if(b.op.t==='dot')while(b.next<=now&&b.next<=b.till){b.next+=b.op.k||1000;const v=(dmg(b.q,b.op)[0]+(b.f>1?dmg(b.q,b.op,1)[0]*(b.f-1):0))*b.n,l=Object.values(b.by),a=l.reduce((a,z)=>a+z.n,0);for(const z of l)put(z.q,v,z.sr,b.f||1,b.op.s||'',z.n/a)}if(b.till<=now)drop(k);else due=Math.min(due,b.till,b.op.t==='dot'?b.next:Infinity)}}
     for(let i=0;i<Q.length;i++)if(Q[i].at<=now){const z=Q.splice(i--,1)[0];if(z.op){if(z.ok||cond(z.op.c,z.q+'c'+z.op.i))begin(z.q,z.op,z.sr,0,z.mu)}else step(z.q,z.ops,z.sr,z.mu)}
@@ -679,7 +692,7 @@ function fight(h0,e0,sec,DT=10,cut=-1,foes=1){
     for(const k of L)if(k.cd>0)k.cd-=DT;if(U?.cd>0){U.cd-=DT;for(const [k,b] of inst)if(b.op.s===U.st)drop(k)}mp=Math.min(6000,mp+regen*DT/1000);
     if((!cur||cur.k===N)&&U?.use>0&&U.cd<=0&&cnt(U.st)>=((mx[U.st]??B.x[U.st])||1)){U.use--;start(U)}
     else if(!cur||cur.k===N){
-      const k=L.filter(k=>k.ok&&!(off.includes(k.si)&&[...inst.values()].some(b=>b.op.t===OFF&&b.op.v[0]-1===k.si))&&(solo(k)?(CD[now1(k)]||0)<=now:k.cd<=0)&&!(now1(k)!==k.id&&stop(now1(k)))).sort((a,b)=>a.last-b.last)[0];
+      const k=pick();
       if(k&&!lock(k)&&mp>=cost(k)){mp-=cost(k);k.last=now;bq=HB?String(HB.b):'';start(k);
         if(k.x?.rs){const r=L[k.x.rs[0]];r.cd=0;r.left=k.x.rs[1]}}
       else if(!cur&&HB){if(dP)patch();const q=chan||(SW[bq]&&rec(SW[bq][1])?SW[bq][1]:bq),r=rec(q);if(r&&r.d)cur={k:N,ch:chan,el:0,j:0,q,r,a:r.a||0,d:r.d,ev:(r.k?r.k.map(([t,ops])=>[t,q,ops||1]):[[r.a||0,q,1]]).concat([[r.a||0,q,0]]).sort((a,b)=>a[0]-b[0]),done:false}}}
@@ -1225,10 +1238,10 @@ const sh=v=>v>=1e9?(v/1e9).toFixed(2)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e4?(
 let rkL=[],rkN=0,rkM={};
 // Background threads for Ranking. Each runs this same script on a stand-in page and ranks one hero at a time.
 let crew;
-function hire(){if(crew)return crew;crew=[];try{const at=f=>new URL(f+VER,document.baseURI).href,fake=`const no=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='src'?'${at('stats.js')}':k==='currentScript'?null:no,set:()=>true,apply:()=>no,construct:()=>no});self.window={};for(const k of ['document','localStorage','matchMedia','ResizeObserver','IntersectionObserver','MutationObserver'])self[k]??=no;importScripts('${at('stats.js')}');\n`,
-    u=URL.createObjectURL(new Blob([fake,SRC],{type:'text/javascript'}));for(let n=Math.min(8,Math.ceil((navigator.hardwareConcurrency||2)/2));n--;){const w=new Worker(u);w.onerror=()=>{for(const w of crew)w.terminate();crew=[];ranking()};w.postMessage(['heroes.json','stats.json','items.json','battle.json'].map(at));crew.push(w)}}catch(e){crew=[]}return crew}
+function hire(){if(crew)return crew;crew=[];if(RAW[4])try{const fake=`const no=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='src'?'http://x/':k==='currentScript'?null:no,set:()=>true,apply:()=>no,construct:()=>no});self.window={};for(const k of ['document','localStorage','matchMedia','ResizeObserver','IntersectionObserver','MutationObserver'])self[k]??=no;\n`,
+    u=URL.createObjectURL(new Blob([fake,RAW[4],'\n',SRC],{type:'text/javascript'}));for(let n=Math.min(8,Math.ceil((navigator.hardwareConcurrency||2)/2));n--;){const w=new Worker(u);w.onerror=()=>{for(const w of crew)w.terminate();crew=[];ranking()};w.postMessage(RAW.slice(0,4));crew.push(w)}}catch(e){crew=[]}return crew}
 // A failed load must reach the page's onerror, so it is thrown again outside the promise.
-function serve(){let on;addEventListener('unhandledrejection',e=>setTimeout(()=>{throw e.reason}));onmessage=async({data:d})=>{if(Array.isArray(d))return on=Promise.all(d.map(u=>fetch(u,{cache:'force-cache'}).then(r=>r.json()))).then(l=>tables(...l));
+function serve(){let on;addEventListener('unhandledrejection',e=>setTimeout(()=>{throw e.reason}));onmessage=async({data:d})=>{if(Array.isArray(d))return on=Promise.all(d.map(read)).then(l=>tables(...l));
     await on;const it=rate(game(d),d.r,d.a,d.src);let z;while(!(z=it.next()).done);const x=z.value;postMessage({job:d.job,code:d.code,x:x&&{...x,g:0}})}}
 function ranking(){
   if($('rank').hidden)return;if(!RN){$('rkL').innerHTML=need('Loading heroes…');return}
@@ -1680,11 +1693,13 @@ async function load(){
 }
 
 function tables(a,b,c,bt){GD=b;GD.bat=bt;for(const [m,l] of bt.foe)for(const r of l)FOE[m+'|'+r[0]]=r;G=a;RN=c;for(const [k,s,t,d,set,who,sub,n,lv,sh,cell,base] of c.items)if(!k.startsWith('TECHNO')&&(d>=9000||t<=TOP))IT[k]={k,s,t,d,set,who,sub,n,lv,sh,cell,base};GD.base1=IT;GD.art=c.art;GD.fx=c.fx;GD.sfx=c.sfx}
+// The loaded files, passed on to the background threads so they need no network.
+let RAW=[];const read=b=>b.text().then(JSON.parse);
 async function gameData(){
   const j=u=>fetch(u+VER).then(r=>r.ok?r.json():Promise.reject(r.status));
   j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
   j('mechanics.json').then(x=>{MC=x;const g=[...new Set(x.cats.map(c=>c[0]))];$('fxm').innerHTML=g.map(n=>`<optgroup label="${n}">${x.cats.map((c,i)=>c[0]===n?`<option value="${i}">${c[1]}</option>`:'').join('')}</optgroup>`).join('');if(S.fx?.[3])$('fxm').value=S.fx[3];effects()},()=>{});
-  try{const [a,b,c,bt]=await Promise.all([j('heroes.json'),j('stats.json'),j('items.json'),j('battle.json')]);tables(a,b,c,bt);for(const [m,l] of bt.foe){const g=document.createElement('optgroup');g.label=m;for(const r of l)g.append(new Option(r[0],m+'|'+r[0]));$('fEnemy-bs').append(g)}}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
+  try{const f=u=>fetch(u+VER).then(r=>r.ok?r.blob():Promise.reject(r.status));RAW=await Promise.all([f('heroes.json'),f('stats.json'),f('items.json'),f('battle.json'),f('stats.js').catch(()=>0)]);const [a,b,c,bt]=await Promise.all(RAW.slice(0,4).map(read));tables(a,b,c,bt);for(const [m,l] of bt.foe){const g=document.createElement('optgroup');g.label=m;for(const r of l)g.append(new Option(r[0],m+'|'+r[0]));$('fEnemy-bs').append(g)}}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
   draw();effects();if(!$('ros').hidden)roster();ranking()}
 function start(d){
