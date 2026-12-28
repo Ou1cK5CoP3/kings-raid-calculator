@@ -42,7 +42,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `stats.json` | Base stats, gear stats, options, perks, Soul Weapons |
 | `items.json` | Items, runes, artifacts, item effect texts |
 | `battle.json` | The game's skill records (`r`), ranking tables `q` and `a`, bosses `foe` |
-| `mechanics.json` | Status Effects > Hero Skills |
+| `mechanics.json` | Status Effects > Hero Skills, control effects on skills (`control`), All Heroes search (`inText`) |
 | `art/`, `m/` | Icons and pictures, 3D models |
 | `tools/` | Tests and ranking builder; the site does not use them |
 

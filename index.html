@@ -171,6 +171,8 @@ dialog#op{--c:4;width:min(calc((var(--c)*330 + 60)*var(--u)),calc(100vw - 16px))
 .ro img{position:absolute;inset:0;margin:auto;height:62%}.ro.off u{filter:grayscale(1) brightness(.4)}.ro.off img{filter:grayscale(1) brightness(.7)}
 .sk .dm{position:absolute;right:calc(44*var(--u));bottom:calc(26*var(--u));font-size:calc(25*var(--u));color:#ffd98a}@media(max-width:760px){.sk .dm{position:static;grid-column:2;padding:0 0 4px 8px;font-size:15px}.sk .sl{grid-row:span 3}}.sk b>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #skD h3{margin:calc(18*var(--u)) 0 calc(8*var(--u));font-weight:400;font-size:calc(26*var(--u))}#skD dd b{font-weight:400;color:#ffd98a}
+.sk .cts{grid-column:2;padding:calc(6*var(--u)) 0 0 calc(10*var(--u))}.sk:has(.cts) .sl{grid-row:span 3}.sk:has(.cts) .dm{bottom:auto;top:calc(82*var(--u))}
+.ct{display:flex;flex-wrap:wrap;align-items:center;gap:calc(4*var(--u)) calc(16*var(--u));font-size:calc(23*var(--u));color:#ffd98a}.ct span{display:flex;align-items:center;gap:calc(8*var(--u))}.ct u{width:calc(34*var(--u));height:calc(34*var(--u));background:url(art/_status.webp) no-repeat}.ct small{color:var(--soft);font-size:calc(21*var(--u))}@media(max-width:760px){.sk:has(.cts) .sl{grid-row:span 4}.ct{font-size:15px}.ct small{font-size:13px}.ct u{width:20px;height:20px}}
 .sk>span{padding-left:calc(14*var(--u));font-size:calc(21*var(--u));color:var(--soft)}
 .win{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;padding:0 calc(28*var(--u)) calc(24*var(--u));background:linear-gradient(#232838f2,#2d3550f2 45%,#1f2a3af2)}
 .win>header{position:relative;inset:auto;display:grid;place-items:center;flex:none;height:calc(96*var(--u));margin:0 calc(-28*var(--u)) calc(14*var(--u));border-width:0}
@@ -736,6 +738,12 @@ function toast(t,fn){seat();$('toastText').textContent=t;gone=fn;$('undo').hidde
 
 function card(h,name,on){const b=document.createElement('button');b.className='card';const g=game(h);b.innerHTML=face(h)+(g?`<img src="art/_${g.cls.toLowerCase()}.webp" alt=""><img src="art/u_${g.atk==='p'?'phys':'mag'}.webp" alt="">`:'')+`<em>${h.level}</em>${noOwn(g)}<span></span>`;b.lastChild.textContent=name;b.setAttribute('aria-pressed',on);return b}
 const ro=(h,s,n)=>`<i class="ro${n<s.up?'':' off'}">${icon(h,s)}<img src="art/u_g${n+2}.webp" alt="${['II','III','IV'][n]}${n<s.up?', acquired':''}"></i>`;
+// Control effects of a skill from the game's records, grouped by condition. `one` keeps one entry per effect.
+const stIcon=n=>n in ICON?`<u style="background-size:1000%;background-position:${ICON[n]%10/9*100}% ${IY(ICON[n])}%"></u>`:'',fxName=n=>n==='Petrify'?'Petrification':n;
+function control(g,n,one){
+  let l=(MC?.rows||[]).filter(r=>r[1]===g?.code&&r[2]===n&&MC.cats[r[0]][0]===C);
+  if(one)l=l.filter((r,i)=>i===l.findIndex(q=>q[0]===r[0]&&!q[5])||!l.some(q=>q[0]===r[0]&&!q[5])&&i===l.findIndex(q=>q[0]===r[0]));
+  return [...new Set(l.map(r=>r[5]))].sort((a,b)=>!!a-!!b).map(t=>`<div class="ct">${l.filter(r=>r[5]===t).map(r=>{const c=MC.cats[r[0]][1];return `<span>${stIcon(fxName(c))}${c}${r[3]?` ${r[3]} sec`:''}</span>`}).join('')}${t?`<small>${esc(t)}</small>`:''}</div>`).join('')}
 function drawChips(){
   $('heroes').replaceChildren(...S.heroes.map((h,i)=>{const b=card(h,h.name||'Unnamed',i===S.cur);b.onclick=()=>{S.cur=i;S.sk=0;S.open=false;draw()};const w=document.createElement('div'),x=document.createElement('button');w.className='cw';x.className='rm';x.title='Remove';x.setAttribute('aria-label','Remove '+(h.name||'hero'));x.onclick=()=>{removeHero(i);$('plus').focus()};w.append(b,x);return w}));
   const h=H(),g=game(h);
@@ -743,7 +751,7 @@ function drawChips(){
     $('hit').replaceChildren();view.play(k,n+1,()=>pop(1))||pop(1)};
   $('skq').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button');b.title=slot(s,i);b.setAttribute('aria-label',slot(s,i));b.dataset.n='S'+(i+1);b.setAttribute('aria-pressed',i===S.sk);b.style.setProperty('--m',gsk(h,s)?.mana||0);b.innerHTML=icon(h,s);b.onclick=use(s,i);return b}));
   $('skills').replaceChildren(...h.skills.map((s,i)=>{const b=document.createElement('button'),x=gsk(h,s);b.className='sk';b.setAttribute('aria-pressed',i===S.sk);
-    b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv. ${s.level}</em></b>${x?.up?`<div class="up">${x.up.map((_,n)=>(n?`<img src="art/u_arr${n<s.up?'':0}.webp" alt="">`:'')+ro(h,s,n)).join('')}</div>`:`<span>${x?.passive?'Passive':`Cooldown ${s.cd} sec`}</span>`}<small class="dm"></small>`;b.querySelector('b span').textContent=slot(s,i);b.onclick=()=>{S.open=true;S.sk=i;draw();for(const p of $('skw').querySelectorAll('.scroll'))p.scrollTop=0;$('skw').scrollTop=0;$('skX').focus()};return b}));
+    b.innerHTML=`<i class="sl">${icon(h,s)}</i><b><span></span><em>Lv. ${s.level}</em></b>${x?.up?`<div class="up">${x.up.map((_,n)=>(n?`<img src="art/u_arr${n<s.up?'':0}.webp" alt="">`:'')+ro(h,s,n)).join('')}</div>`:`<span>${x?.passive?'Passive':`Cooldown ${s.cd} sec`}</span>`}<small class="dm"></small>${(c=>c&&`<div class="cts">${c}</div>`)(control(g,num(h,s)+1,1))}`;b.querySelector('b span').textContent=slot(s,i);b.onclick=()=>{S.open=true;S.sk=i;draw();for(const p of $('skw').querySelectorAll('.scroll'))p.scrollTop=0;$('skw').scrollTop=0;$('skX').focus()};return b}));
   $('me').innerHTML=`<div class="card">${face(h)}</div>`;$('meN').textContent='Lv '+h.level+'  '+(h.name||'Unnamed');
   $('stars').style.backgroundImage=h.tr?`url(art/u_tr${h.tr}.webp)`:'none';$('stars').classList.toggle('tr',!!h.tr);
   $('stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-n="${n}" style="--n:${n}"${n>h.star?' class="off"':''} aria-label="${n} star${n>1?'s':''}" aria-pressed="${n===h.star}"></button>`).join('');
@@ -1376,7 +1384,7 @@ function skillTip(h0,s){
   const e=foeOf(O().enemy,h0.type),h=live(h0,s,e),x=gsk(h,s),wt=worth(h0,h),cx=T=>wt(T).split(/(<span.*?<\/span>)/).map((t,i)=>i%2?t:t.replace(/(?<![\w&#])\d[\d.,]*%?/g,'<em>$&</em>')).join('');
   const R=hits(h,s,e),dmg=d=>{const r=R.find(r=>r.d===d),b=r?0:plus(h,x,d);return `${b?` (<em>${b>0?'+':'−'}${Math.abs(b)/10}%</em> bonus) `:''}<strong>${!r?fmt(T(raw(h,s,d)*(1000+b)/1000)):r.g?`[Crit ${fmt(r.cr)}]`:fmt(r.no)+(r.cr?` [Crit ${fmt(r.cr)}]`:'')}</strong>`},part=d=>[d.base&&`${d.base}*(0.7+(0.3*Skill Level <em>(${s.level})</em>*Awakening Coefficient <em>(${AWK[h.star-1]})</em>))`,d.atk&&d.atk+'% of ATK'].filter(Boolean).join('+');
   const row=(l,t)=>`<div><dt>${l}</dt><dd>${t}</dd></div>`;
-  return {x,cx,html:`<div class="top"><i class="sl">${icon(h0,s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d).trimStart():'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.note?'<br>'+x.note.map(n=>`<br>(${esc(n)})`).join(''):''}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]${h.star>1?'<br>The game counts levels from 1, so the result is slightly lower than this formula.':''}`:''}</p>`:''}`}}
+  return {x,cx,html:`<div class="top"><i class="sl">${icon(h0,s)}</i><dl class="sh m">${x?.passive?row('Type','Passive'):(x?row('Mana',`<span class="mana" style="--m:${x.mana}" role="img" aria-label="${x.mana}"></span>`):'')+`<div class="cd">${s.cd} sec Cooldown</div>`}${(c=>c&&row('Control',c))(control(game(h0),num(h0,s)+1))}</dl></div>${x?`<p class="desc">${esc(x.desc).split(/(\{\d+\})/).map((t,i)=>{const d=i%2&&x.dmg[t.slice(1,-1)];return i%2?d?part(d)+' '+dmg(d).trimStart():'?':cx(t)}).join('').replace(/\n/g,'<br>')}${x.note?'<br>'+x.note.map(n=>`<br>(${esc(n)})`).join(''):''}${x.dmg.some(d=>d.base)?`<br><br>Awakening Coefficient(★1 ~ 5): [ ${AWK.map((v,i)=>i===h.star-1?`<em>${v}</em>`:v).join(' / ')} ]${h.star>1?'<br>The game counts levels from 1, so the result is slightly lower than this formula.':''}`:''}</p>`:''}`}}
 function tip(){
   const s=K(),{x,cx,html}=skillTip(H(),s),sl=$('skL');if(document.activeElement!==sl)sl.value=s.level;sl.max=H().level;
   $('skN').textContent=slot(s,S.sk);$('tip').innerHTML=html;
@@ -1448,7 +1456,7 @@ const CL=['Warrior','Knight','Archer','Mechanic','Wizard','Priest','Assassin'];
 const taps=(id,l,f)=>$(id).append(...l.map(c=>{const b=document.createElement('button');b.innerHTML=`<span>${c||'All'}</span>`;b.dataset.c=c;b.onclick=()=>f(c);return b})),tapped=(id,c)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',b.dataset.c===c)};
 taps('rc',['',...CL],c=>{cls=c;roster()});
 // Where a word shows up in a hero's skills and own perks.
-const inText=(g,q)=>[...g.sk.map((s,i)=>[s.name+' '+s.desc,'S'+(i+1)]),...(GD?.base[g.code]?.[6]||[]).slice(2).flatMap((l,i)=>(l||[]).map(p=>[(GD.perks[p]?.[0]||'')+' '+(GD.perks[p]?.[1]||''),i?'T5':'T3']))].filter(x=>x[0].toLowerCase().includes(q)).map(x=>x[1]).filter((x,i,l)=>l.indexOf(x)===i);
+const inText=(g,q)=>[...g.sk.map((s,i)=>[[s.name,s.desc,...(MC?.rows||[]).filter(r=>r[1]===g.code&&r[2]===i+1).map(r=>MC.cats[r[0]][1])].join(' '),'S'+(i+1)]),...(GD?.base[g.code]?.[6]||[]).slice(2).flatMap((l,i)=>(l||[]).map(p=>[(GD.perks[p]?.[0]||'')+' '+(GD.perks[p]?.[1]||''),i?'T5':'T3']))].filter(x=>x[0].toLowerCase().includes(q)).map(x=>x[1]).filter((x,i,l)=>l.indexOf(x)===i);
 function roster(){
   const q=$('rq').value.trim().toLowerCase(),t=$('rt').value;
   tapped('rc',cls);
@@ -1615,8 +1623,9 @@ function effects(){
   const q=$('fxq').value.trim().toLowerCase(),c=$('fxc').value,s=$('fxs').value;
   const l=FX.filter(x=>(!c||x[1]===c)&&(!s||(s==='y'?fxYes(x[2]):s==='n'?fxNo(x[2]):x[4]))&&(!q||x.join(' ').toLowerCase().includes(q)));
   $('fxn').textContent=l.length?l.length<FX.length?l.length+(l.length>1?' effects':' effect'):'':'No effect matches. Try a shorter word or another type.';
-  $('fxl').innerHTML=(l.length?'<div class="e eh" aria-hidden="true"><i></i><p>Effect</p><p>Stacks</p><p>What it does</p><p>Synergy</p></div>':'')+l.map(x=>`<article class="box e"><i>${x[0] in ICON?`<u style="background-size:1000%;background-position:${ICON[x[0]]%10/9*100}% ${IY(ICON[x[0]])}%"></u>`:''}</i><div><h3>${x[0]}</h3><small>${x[1]}</small></div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
+  $('fxl').innerHTML=(l.length?'<div class="e eh" aria-hidden="true"><i></i><p>Effect</p><p>Stacks</p><p>What it does</p><p>Synergy</p></div>':'')+l.map(x=>`<article class="box e"><i>${stIcon(x[0])}</i><div><h3>${x[0]}</h3><small>${x[1]}</small>${(i=>i<0||i==null?'':`<button class="b" data-mech="${i}">Hero Skills</button>`)(MC?.cats.findIndex(c=>fxName(c[1])===x[0]))}</div><p class="${fxYes(x[2])?'y':''}"><small>Stacks</small>${x[2]}</p><p><small>What it does</small>${x[3]}</p>${x[4]?`<p><small>Synergy</small>${x[4]}</p>`:''}</article>`).join('')}
 ['fxq','fxc','fxs','fxm'].forEach(i=>$(i).addEventListener('input',keep));
+$('fxl').onclick=ev=>{const b=ev.target.closest('[data-mech]');if(!b)return;$('fxc').value=M;$('fxm').value=b.dataset.mech;$('fxq').value='';keep();$('fxb').scrollTop=0;$('fxm').focus()};
 
 // The same setup on another hero. Gear and perks become that hero's own; perks go by their place in the list.
 function dress(a,g){
@@ -1697,8 +1706,8 @@ function tables(a,b,c,bt){GD=b;GD.bat=bt;for(const [m,l] of bt.foe)for(const r o
 let RAW=[];const read=b=>b.text().then(JSON.parse);
 async function gameData(){
   const j=u=>fetch(u+VER).then(r=>r.ok?r.json():Promise.reject(r.status));
-  j('art/status.json').then(x=>{ICON=x;effects()},()=>{});
-  j('mechanics.json').then(x=>{MC=x;const g=[...new Set(x.cats.map(c=>c[0]))];$('fxm').innerHTML=g.map(n=>`<optgroup label="${n}">${x.cats.map((c,i)=>c[0]===n?`<option value="${i}">${c[1]}</option>`:'').join('')}</optgroup>`).join('');if(S.fx?.[3])$('fxm').value=S.fx[3];effects()},()=>{});
+  j('art/status.json').then(x=>{ICON=x;effects();drawChips()},()=>{});
+  j('mechanics.json').then(x=>{MC=x;const g=[...new Set(x.cats.map(c=>c[0]))];$('fxm').innerHTML=g.map(n=>`<optgroup label="${n}">${x.cats.map((c,i)=>c[0]===n?`<option value="${i}">${c[1]}</option>`:'').join('')}</optgroup>`).join('');if(S.fx?.[3])$('fxm').value=S.fx[3];effects();roster();drawChips();if(S.open)tip()},()=>{});
   try{const f=u=>fetch(u+VER).then(r=>r.ok?r.blob():Promise.reject(r.status));RAW=await Promise.all([f('heroes.json'),f('stats.json'),f('items.json'),f('battle.json'),f('stats.js').catch(()=>0)]);const [a,b,c,bt]=await Promise.all(RAW.slice(0,4).map(read));tables(a,b,c,bt);for(const [m,l] of bt.foe){const g=document.createElement('optgroup');g.label=m;for(const r of l)g.append(new Option(r[0],m+'|'+r[0]));$('fEnemy-bs').append(g)}}catch(e){$('load').textContent='The hero list could not load. Reload the page to try again.';return}
   for(const h of S.heroes)if(h.sample&&h.skills[0].name==='Skill 1')h.skills=fromGame(game(h));
   draw();effects();if(!$('ros').hidden)roster();ranking()}
