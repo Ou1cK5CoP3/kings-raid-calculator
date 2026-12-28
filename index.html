@@ -438,7 +438,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=57" id="ver"></script>
+<script src="stats.js?v=58" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><details class="how" id="foeM"><summary>Buffs, debuffs and resistances</summary><div><div id="foeO"></div><div id="fBuff"></div></div></details></div></dialog>
@@ -1355,16 +1355,16 @@ const CTL=[0,1,2,3,4,5,6,7,8,9,10,11,12,14,16,22,30,31];
 function rowNow(x,[c,,n,v,d,t,at=[]],own){
   const {h,g}=x,keys=[];let note=t,ok=true;const use=(m,k)=>{note=note.replace(m,'');k?keys.push(k):ok=false};
   if(/perk /i.test(note)){const p=perkList(g,h.tr).filter(q=>(!own||h.perks.includes(q.p))&&GD.perks[q.p][0]&&note.includes(GD.perks[q.p][0])).sort((a,b)=>GD.perks[b.p][0].length-GD.perks[a.p][0].length)[0];if(!p)return null;note=note.replace(GD.perks[p.p][0],'');use(/with Transcend perk /i,'p'+p.p)}
-  for(const [m,k] of [[/with its Unique Treasure (\d)/i,i=>source(x,'t'+i)?.k],[/with its Unique Weapon/i,()=>source(x,'g')&&'g1'],[/with its Soul Weapon/i,()=>source(x,'w0')?.k],[/with skill upgrade (\d)/i,i=>h.skills[n-1].up>=i&&'e'+(n-1)]]){const q=note.match(m);if(q)use(m,k(q[1]))}
+  for(const [m,k] of [[/with its Unique Treasure (\d)/i,i=>source(x,'t'+i)?.k],[/with its Unique Weapon/i,()=>source(x,'g')&&'g1'],[/with its Soul Weapon(?: A(\d))?/i,i=>source(x,'w'+(i||0))?.k],[/with skill upgrade (\d)/i,i=>h.skills[n-1].up>=i&&'e'+(n-1)]]){const q=note.match(m);if(q)use(m,k(q[1]))}
   if(!ok)return null;
-  const T=tune(x,n),w=g.sk[n-1],who=note.match(/Self|Allies/)?.[0]||'',picked=own&&(k=>k[0]!=='p'||h.perks.includes(+k.slice(1))),base=+note.match(/(\d+)% chance/)?.[1]||0;let sec=d,z=v,odds=base;
+  const T=n?tune(x,n):{cy:0},w=g.sk[n-1]||{},src=n?null:source(x,{p:+keys[0].slice(1),g:'g',w:'w0'}[keys[0][0]]),who=note.match(/Self|Allies/)?.[0]||'',picked=own&&(k=>k[0]!=='p'||h.perks.includes(+k.slice(1))),base=+note.match(/(\d+)% chance/)?.[1]||0;let sec=d,z=v,odds=base;
   for(const [q,i] of at){if(d)sec=Math.max(sec,T.ms(q,i,d*1e3,picked)/1e3);if(c>29)z=Math.max(z,Math.abs(T.v(q,i,GD.bat.r[q]?.ops.some(o=>o.i===i)?v*10:-v*10))/10);if(base)odds=Math.max(odds,T.odds(q,i,base*10,picked)/10)}
   note=note.replace(/\d+% chance/,odds+'% chance').replace(/Self|Allies/,'').split(',').map(q=>q.trim()).filter(Boolean).join(', ');
-  return {x,s:n,c,v:MC.cats[c][2]==='-'?+z.toFixed(1):sec,d:sec,note:note&&note[0].toUpperCase()+note.slice(1),odds,who,cy:w.passive||note?0:T.cy,keys:[...new Set([...keys,...(sec>d||z>v||odds>base?T.keys():[])])]}}
+  return {x,s:n,src,c,v:MC.cats[c][2]==='-'?+z.toFixed(1):sec,d:sec,note:note&&note[0].toUpperCase()+note.slice(1),odds,who,cy:w.passive||note?0:T.cy,keys:[...new Set([...keys,...(sec>d||z>v||odds>base?T.keys():[])])]}}
 // The rows of one category that this hero's setup turns on, without the ones a better row covers.
 function utility(x,c,own){
   const l=(MC?.rows.filter(r=>r[0]===c&&r[1]===x.g.code)||[]).map(r=>rowNow(x,r,own)).filter(Boolean);
-  return l.filter((a,i)=>!l.some((b,j)=>j!==i&&b.s===a.s&&b.who===a.who&&(!b.note||b.note===a.note)&&(b.v>a.v||b.v===a.v&&(!!a.note>!!b.note||!a.note===!b.note&&j<i))))}
+  return l.filter((a,i)=>!l.some((b,j)=>j!==i&&b.s===a.s&&b.src?.k===a.src?.k&&b.who===a.who&&(!b.note||b.note===a.note)&&(b.v>a.v||b.v===a.v&&(!!a.note>!!b.note||!a.note===!b.note&&j<i))))}
 // Stuns of one skill, shown next to it in the damage views.
 const stuns=(x,n)=>{const l=utility(x,0,1).filter(z=>z.s===n+1),z=l.find(z=>!z.note)||l[0];return z?`${z.note?'Can Stun':'Stun'} ${z.v} sec`:''};
 function rkRows(){const r=RK(),by=r.by,q=r.q.trim().toLowerCase();tapped('rkC',r.cls);
@@ -1382,7 +1382,7 @@ function rkRows(){const r=RK(),by=r.by,q=r.q.trim().toLowerCase();tapped('rkC',r
   if(by==='sup'){const o=Object.fromEntries(rkL.map(x=>[x.g.code,x])),seen=new Set(l);$('rkL').innerHTML=rkL.length<G.length?'':support(o,O().enemy).map((L,n)=>{const z=L.filter(z=>seen.has(z.x)&&fits1(z.x,z.src?z.src.name+' '+z.src.cls:z.x.g.sk[z.s-1].name,z.text||'',z.who,SUPK[n][0]));
       return z.length?`<h3 class="rkh">${SUPK[n][0]}</h3>`+z.map((z,i)=>frame(z.x,i+1,lab(z,', '+z.who)+own3(z),`<b class="s">${z.big}</b><small class="soft">${z.small}</small>`,0,esc(z.text||''),z.src?.cls&&z.src)).join(''):''}).join('')||none;return}
   if(by==='ctl'){$('rkL').innerHTML=!MC?'':CTL.map(c=>{const [,k,u]=MC.cats[c],up=z=>z.cy&&z.d?Math.min(1,z.d/z.cy):0;
-      const z=l.flatMap(x=>utility(x,c)).filter(z=>fits1(z.x,z.x.g.sk[z.s-1].name,z.note,k)).sort((a,b)=>!!a.odds-!!b.odds||b.v-a.v||b.odds-a.odds||!!a.note-!!b.note||up(b)-up(a)||(a.cy||1e9)-(b.cy||1e9));
+      const z=l.flatMap(x=>utility(x,c)).filter(z=>fits1(z.x,(z.src||z.x.g.sk[z.s-1]).name,z.note,k)).sort((a,b)=>!!a.odds-!!b.odds||b.v-a.v||b.odds-a.odds||!!a.note-!!b.note||up(b)-up(a)||(a.cy||1e9)-(b.cy||1e9));
       return z.length?`<h3 class="rkh">${k}</h3>`+z.map((z,i)=>frame(z.x,i+1,lab(z,z.who&&', '+z.who)+own3(z),`<b class="s">${u==='-'?`−${z.v}%`:z.v?z.v+' sec':z.cy?`Every ${+z.cy.toFixed(1)} sec`:''}</b><small class="soft">${[u==='-'&&z.d?z.d+' sec':'',z.cy&&z.v?`every ${+z.cy.toFixed(1)} sec`:'',up(z)?Math.round(up(z)*100)+'% uptime':''].filter(Boolean).join(', ')}</small>`,0,esc(z.note))).join(''):''}).join('')||none;return}
   // Buffs that were up at the strongest moment, and what they come from.
   const ups=(x,z=x.pk,l='Buffs up:')=>{if(!z)return '';const {M,T}=z,pc=v=>(v>0?'+':'−')+ +(Math.abs(v)/10).toFixed(1)+'%',n=v=>(v>0?'+':'−')+fmt(Math.abs(v)),t=[[M.atk,'ATK',n],[M.atkP,'ATK',pc],[M.crit,'Crit Chance',n],[M.critd,'Crit DMG',pc],[M.pen,'Penetration',n],[M.all,'DMG dealt',pc],[T.taken,'Enemy DMG taken',pc],[T.def,'Enemy DEF',pc],[T.defF,'Enemy DEF',n],[T.cres,'Enemy Crit Resist',n],[T.cw,'Crit DMG taken',pc]].filter(q=>Math.round(q[0]||0)).map(([v,l,f])=>l+' '+f(v)).join(', ');
@@ -1636,11 +1636,11 @@ taps('fxt',['',C,D,W,B,R,M],c=>{$('fxc').value=c;keep();$('fxb').scrollTop=0});
 function byMech(){
   if(!MC||!G.length){$('fxn').textContent='';$('fxl').innerHTML='<p class="soft">Loading hero skills…</p>';return}
   const c=+$('fxm').value,[,name,u]=MC.cats[c],q=$('fxq').value.trim().toLowerCase(),sec=x=>x+' sec',pct='+e-'.includes(u[0])&&u;
-  const l=MC.rows.filter(r=>r[0]===c).map(r=>{const g=G.find(g=>g.code===r[1]);return {g,k:g.sk[r[2]-1],r}}).filter(({g,k})=>!q||[g.name,g.cls,k.name].join(' ').toLowerCase().includes(q));
+  const l=MC.rows.filter(r=>r[0]===c).map(r=>{const g=G.find(g=>g.code===r[1]);return {g,k:g.sk[r[2]-1]||{name:'',desc:'',dmg:[]},r}}).filter(({g,k})=>!q||[g.name,g.cls,k.name].join(' ').toLowerCase().includes(q));
   const val=([,,,v,d])=>u==='s'?v?sec(v):'Yes':u==='m'?fmt(v)+' Mana':pct||u==='n+'?(u==='n+'&&v>=1000?'Always':(u==='-'?'−':'+')+v+(pct?'%':''))+(d?`<small class="nt">for ${sec(d)}</small>`:''):'Yes';
   const text=k=>esc(k.desc).replace(/\{(\d+)\}/g,(m,i)=>k.dmg[i]?`(${fmt(k.dmg[i].base)} + ${k.dmg[i].atk}% ATK)`:'?').replace(/\n/g,'<br>');
   $('fxn').textContent=l.length?l.length+(l.length>1?' skills':' skill'):'No skill matches. Try a hero name or another mechanic.';
-  $('fxl').innerHTML=(l.length?`<div class="e eh" aria-hidden="true"><i></i><p>Hero</p><p>${name}</p><p>Skill</p><p>Skill text</p></div>`:'')+l.map(({g,k,r})=>`<article class="box e">${face(g).replace('<i>','<i class="pt">')}<div><h3>${esc(g.name)}</h3><small>${g.cls}</small>${noOwn(g)}</div><p class="y">${val(r)}</p><p>S${r[2]} ${esc(k.name)}<small class="nt">${esc(r[5])}</small></p><details><summary>Show text</summary>${text(k)}</details></article>`).join('')+'<p class="soft">Base values, before upgrades and gear. Not yet checked in a real fight.</p>'}
+  $('fxl').innerHTML=(l.length?`<div class="e eh" aria-hidden="true"><i></i><p>Hero</p><p>${name}</p><p>Skill</p><p>Skill text</p></div>`:'')+l.map(({g,k,r})=>`<article class="box e">${face(g).replace('<i>','<i class="pt">')}<div><h3>${esc(g.name)}</h3><small>${g.cls}</small>${noOwn(g)}</div><p class="y">${val(r)}</p><p>${r[2]?`S${r[2]} ${esc(k.name)}`:''}<small class="nt">${esc(r[5])}</small></p>${r[2]?`<details><summary>Show text</summary>${text(k)}</details>`:'<p></p>'}</article>`).join('')+'<p class="soft">Base values, before upgrades and gear. Not yet checked in a real fight.</p>'}
 function effects(){
   const mech=$('fxc').value===M;tapped('fxt',$('fxc').value);
   $('fxm').parentElement.hidden=!mech;$('fxs').parentElement.hidden=$('fxf').hidden=document.querySelector('.rules').hidden=$('fxh').hidden=mech;$('fxq').placeholder=mech?'Hero, class or skill':'Poison, M.DEF, Heal Rate';
