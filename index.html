@@ -438,7 +438,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=59" id="ver"></script>
+<script src="stats.js?v=60" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><details class="how" id="foeM"><summary>Buffs, debuffs and resistances</summary><div><div id="foeO"></div><div id="fBuff"></div></div></details></div></dialog>
@@ -1636,11 +1636,11 @@ taps('fxt',['',C,D,W,B,R,M],c=>{$('fxc').value=c;keep();$('fxb').scrollTop=0});
 function byMech(){
   if(!MC||!G.length){$('fxn').textContent='';$('fxl').innerHTML='<p class="soft">Loading hero skills…</p>';return}
   const c=+$('fxm').value,[,name,u]=MC.cats[c],q=$('fxq').value.trim().toLowerCase(),sec=x=>x+' sec',pct='+e-'.includes(u[0])&&u;
-  const l=MC.rows.filter(r=>r[0]===c).map(r=>{const g=G.find(g=>g.code===r[1]);return {g,k:g.sk[r[2]-1]||{name:'',desc:'',dmg:[]},r}}).filter(({g,k})=>!q||[g.name,g.cls,k.name].join(' ').toLowerCase().includes(q));
-  const val=([,,,v,d])=>u==='s'?v?sec(v):'Yes':u==='m'?fmt(v)+' Mana':pct||u==='n+'?(u==='n+'&&v>=1000?'Always':(u==='-'?'−':'+')+v+(pct?'%':''))+(d?`<small class="nt">for ${sec(d)}</small>`:''):'Yes';
+  const l=[...MC.rows,...MC.more].filter(r=>r[0]===c).sort((a,b)=>b[3]-a[3]).map(r=>{const g=G.find(g=>g.code===r[1]);return {g,k:g.sk[r[2]-1]||{name:'',desc:'',dmg:[]},r}}).filter(({g,k})=>!q||[g.name,g.cls,k.name].join(' ').toLowerCase().includes(q));
+  const val=([,,,v,d])=>u==='s'?v?sec(v):'Yes':u==='m'?v<1?v*100+'% of max Mana':fmt(v)+' Mana':pct||u==='n+'?(u==='n+'&&v>=1000?'Always':(u==='-'?'−':'+')+v+(pct?'%':''))+(d?`<small class="nt">for ${sec(d)}</small>`:''):'Yes';
   const text=k=>esc(k.desc).replace(/\{(\d+)\}/g,(m,i)=>k.dmg[i]?`(${fmt(k.dmg[i].base)} + ${k.dmg[i].atk}% ATK)`:'?').replace(/\n/g,'<br>');
-  $('fxn').textContent=l.length?l.length+(l.length>1?' skills':' skill'):'No skill matches. Try a hero name or another mechanic.';
-  $('fxl').innerHTML=(l.length?`<div class="e eh" aria-hidden="true"><i></i><p>Hero</p><p>${name}</p><p>Skill</p><p>Skill text</p></div>`:'')+l.map(({g,k,r})=>`<article class="box e">${face(g).replace('<i>','<i class="pt">')}<div><h3>${esc(g.name)}</h3><small>${g.cls}</small>${noOwn(g)}</div><p class="y">${val(r)}</p><p>${r[2]?`S${r[2]} ${esc(k.name)}`:''}<small class="nt">${esc(r[5])}</small></p>${r[2]?`<details><summary>Show text</summary>${text(k)}</details>`:'<p></p>'}</article>`).join('')+'<p class="soft">Base values, before upgrades and gear. Not yet checked in a real fight.</p>'}
+  $('fxn').textContent=l.length?l.length+(l.length>1?' effects':' effect'):'No skill matches. Try a hero name or another mechanic.';
+  $('fxl').innerHTML=(l.length?`<div class="e eh" aria-hidden="true"><i></i><p>Hero</p><p>${name}</p><p>Skill</p><p>Skill text</p></div>`:'')+l.map(({g,k,r})=>`<article class="box e">${face(g).replace('<i>','<i class="pt">')}<div><h3>${esc(g.name)}</h3><small>${g.cls}</small>${noOwn(g)}</div><p class="y">${val(r)}</p><p>${r[2]?`S${r[2]} ${esc(k.name)}`:''}<small class="nt">${esc(r[5])}</small></p>${r[2]?`<details><summary>Show text</summary>${text(k)}</details>`:'<p></p>'}</article>`).join('')+'<p class="soft">Base values at 0 stars. Not yet checked in a real fight.</p>'}
 function effects(){
   const mech=$('fxc').value===M;tapped('fxt',$('fxc').value);
   $('fxm').parentElement.hidden=!mech;$('fxs').parentElement.hidden=$('fxf').hidden=document.querySelector('.rules').hidden=$('fxh').hidden=mech;$('fxq').placeholder=mech?'Hero, class or skill':'Poison, M.DEF, Heal Rate';
