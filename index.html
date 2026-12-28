@@ -438,7 +438,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=60" id="ver"></script>
+<script src="stats.js?v=61" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="foe" aria-labelledby="foeT"><header><h2 id="foeT">Enemy</h2><button id="foeX" aria-label="Close"></button></header><div id="foeB"><div id="fEnemy"></div><details class="how" id="foeM"><summary>Buffs, debuffs and resistances</summary><div><div id="foeO"></div><div id="fBuff"></div></div></details></div></dialog>
@@ -460,7 +460,7 @@ const softResist=x=>x<=750?x:x<=1000?T(x/2)+375:1000-T(1e9/(3*x*x+4000*x+1e6));
 const CLASS=[0,8,16,28,40,52,64,80,96,112,128,144,160,...Array.from({length:18},(_,i)=>180+20*i)],LVS=(n,f)=>Array.from({length:n+1},(_,i)=>[i,i?`Lv. ${i}, +${f(i)/10}%`:'None']);
 // Damage flags from the game: 4 always crits, 8 never crits, 256 ignores defense, 16384 ignores block, 32768 ignores toughness.
 const flags=(h,s)=>s.na?s.f||0:gsk(h,s)?.dmg.find(d=>d.base===s.base&&d.atk===s.atk)?.f||0;
-const raw=(h,s,d)=>T(d.base)+T(T(d.base*300*(s.level-1)/1000)*AWK[h.star-1])+T(T(h.atk*Math.max(0,1000+Math.round(h.atkBuff*10))/1000)*Math.round(d.atk*10)/1000);
+const raw=(h,s,d)=>T(d.base)+T(T(d.base*300*(s.level-1)/1000)*AWK[h.star-1])+T(T(h.atk*Math.max(0,1000+Math.round(h.atkBuff*10))/1000)*Math.round(d.atk*10)/1000)+T(d.fl||0);
 const defCh=e=>e.lock?0:shred(Math.round((e.defBuff+(e.bb||0))*10)-Math.round(e.defDown*10));
 function calc(h,s,e,crit){
   const pc=v=>Math.round(v*10),mul=(x,m)=>T(x*Math.max(0,m)/1000),out=[],f=flags(h,s);
@@ -599,8 +599,8 @@ function fight(h0,e0,sec,DT=10,cut=-1,foes=1){
   const buff=h=>({...h,atkBuff:h.atkBuff+m('atkP')/10,atk:h.atk+m('atk'),critRate:h.critRate+m('crit')/10,critDmg:h.critDmg+m('critd')/10,pen:h.pen+m('pen'),dmgBonus:h.dmgBonus+m('all')/10});
   const gain=()=>(f[65]||0)*(1+(o.mpa||0)/1000)*(1+((pk.mpa||0)+m('mpa'))/1000);
   // Average damage of one operation right now, and its crit chance.
-  const dmg=(q,p,o)=>{if(dM)sync();const s2=p.s2?o?Math.max(0,...[...inst.values()].filter(b=>b.op.s===p.s2).map(b=>b.n*part(b))):cnt(p.s2):0,a=val(p.v[0])+(p.per||0)*s2,b=val(p.v[1]),w=pw(q,p.i)+(isNa(q)?m('na'):0),key=[q,p.i,a,b,w,p.f,p.pn,p.cp,p.cc,o].join();return V[key]??=(()=>{const k=lane(q),h=buff(k?k.h:nh);h.skillBonus+=w/10;h.critDmg+=(p.cp||0)/10;h.critRate+=(p.cc||0)/10;
-    const E1=o?E2:E,s={...newSkill(''),na:1,f:p.f||0,base:b,atk:a/10,level:k&&!p.x?k.s.level:1,pen:p.pn||0};return a||b?[avg(h,s,E1),p.f&8?0:p.f&4?1:chance(h,E1)]:[0,0]})()};
+  const dmg=(q,p,o)=>{if(dM)sync();const s2=p.s2?o?Math.max(0,...[...inst.values()].filter(b=>b.op.s===p.s2).map(b=>b.n*part(b))):cnt(p.s2):0,a=val(p.v[0])+(p.per||0)*s2,b=val(p.v[1]),fl=val(p.fl),w=pw(q,p.i)+(isNa(q)?m('na'):0),key=[q,p.i,a,b,fl,w,p.f,p.pn,p.cp,p.cc,o].join();return V[key]??=(()=>{const k=lane(q),h=buff(k?k.h:nh);h.skillBonus+=w/10;h.critDmg+=(p.cp||0)/10;h.critRate+=(p.cc||0)/10;
+    const E1=o?E2:E,s={...newSkill(''),na:1,f:p.f||0,base:b,atk:a/10,fl,level:k&&!p.x?k.s.level:1,pen:p.pn||0};return a||b?[avg(h,s,E1),p.f&8?0:p.f&4?1:chance(h,E1)]:[0,0]})()};
   // The buffs up right now: totals, the enemy with its debuffs, and what they come from.
   const snap=k=>{const from=new Set(),own=k&&k.id;for(const b of inst.values()){const {t,v}=b.op,pw1=t==='ModSkillPowerR'&&own&&base(String(v[0]))===base(own);if(!pw1&&(PAT.has(t)||!/^(atk|atkP|crit|critd|pen|all|race|boss|cw|(taken|def|defF|cres)[PM]?)$/.test(t)))continue;
       const z=b.sr==='P'?'p'+(have.has(b.q)?b.q:b.q.slice(0,-1)):b.sr==='W'?'g1':b.sr==='T'?'g7':b.sr==='S'?'w1':lane(b.q)?'s'+lane(b.q).i:'';if(z)from.add(z)}return {M:{...M},T:{...T1},E,from:[...from]}};
