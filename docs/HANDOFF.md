@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-27, `v=56`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-27, `v=57`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -57,7 +57,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `foeOf` | DEF, Toughness and own passives of the picked boss for a damage type. `lock` means DEF debuffs do nothing (`defCh`); `rampX` in `fight` handles reduction that changes over time |
 | `rankHero`, `toughness` | Ranking of damage and Toughness |
 | `support`, `TK`, `HEAL`, `MANA` | Support and Defensive rankings |
-| `utility`, `CTL`, `stuns` | Control and utility ranking, stuns in the damage views. A modifier aimed at a whole skill (operation 0) does not change its control effects |
+| `rowNow`, `utility`, `CTL`, `stuns` | `rowNow` works out one `mechanics.json` row (time, amount, chance, condition) for a hero's setup; the Control and utility ranking, the stuns in the damage views and the Control line of the skill window all use it, so they agree. An operation with 7 in its column 30 is switched off until a `ModSkillEnabled` turns it on; column 25 is its own chance. A modifier aimed at a whole skill (operation 0) does not change its control effects |
 | `tune` | Adds perks, enhancements, treasures and weapons to a skill in those two rankings |
 | `idle` (in `fight`) | Counts the steps in which only cooldowns, mana and the current swing move, so `fight` can skip the rest of the work. Anything new that `fight` checks every step must be added here too, or it will be missed |
 | `hire`, `serve` | Ranking's background threads (half the CPU cores, 8 at most). Each runs the page's own script on a stand-in page, so code that runs on load must not need a real page. The page hands them the files it already loaded (`RAW`), so they use no network. If one fails, `ranking` works on the page itself, with the same numbers |
@@ -69,7 +69,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=56` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=57` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
