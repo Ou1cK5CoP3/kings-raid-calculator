@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-28, `v=62`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-29, `v=63`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -57,6 +57,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `foeOf` | DEF, Toughness and own passives of the picked boss for a damage type. `lock` means DEF debuffs do nothing (`defCh`); `rampX` in `fight` handles reduction that changes over time |
 | `rankHero`, `toughness` | Ranking of damage and Toughness |
 | `support`, `TK`, `HEAL`, `MANA` | Support and Defensive rankings |
+| `CUT`, `cuts`, `inUse` | Cooldown cuts and resets during a fight, shown under skills in Ranking. `CUT` is a hand-made table checked against the records; its format is in the line above it. Permanent cuts are not in it, `tune` puts them in the Cooldown. Notes only: uptime ignores them, `fight` works them out itself |
 | `rowNow`, `utility`, `CTL`, `stuns` | `rowNow` works out one `mechanics.json` row (time, amount, chance, condition) for a hero's setup; the Control and utility ranking, the stuns in the damage views and the Control line of the skill window all use it, so they agree. An operation with 7 in its column 30 is switched off until a `ModSkillEnabled` turns it on; column 25 is its own chance. A modifier aimed at a whole skill (operation 0) does not change its control effects. Unique Weapons and Unique Treasures often overwrite a value that the skill record holds, so read a row's number after that change, not from the skill record. `rows` hold effects at their base strength; `more` (same shape, shown only in Status Effects) holds the same effect again when a treasure, perk, Unique Weapon or Soul Weapon phase makes it stronger or longer, because `rowNow` already works that out in Ranking. Mana over time (`GetMot`, `ModMpOnTime`), `ModAttackSpeed` and `ModPhysicalPowerR` count as Mana, ATK Spd and ATK. DMG reduction, DEF up, Penetration, Dodge, Block, CC Resist and flat ATK have no category. Most CC and damage immunity is not an `ImmuneCc` operation: it is a flag (`CanBePhysicalCc`, `CanBePhysicalDamaged`) on the state the operation applies, in the game's `StateTable`, so check both |
 | `tune` | Adds perks, enhancements, treasures and weapons to a skill in those two rankings |
 | `idle` (in `fight`) | Counts the steps in which only cooldowns, mana and the current swing move, so `fight` can skip the rest of the work. Anything new that `fight` checks every step must be added here too, or it will be missed |
@@ -69,7 +70,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=62` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=63` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
