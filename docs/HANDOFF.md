@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-29, `v=69`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-29, `v=69`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers. [DIRECTION.md](DIRECTION.md) says what the project is for and where it is going.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -16,7 +16,7 @@ All requested work is published. The automated tests pass and the live files mat
 
 1. **Save the game tables if you need them.** They sit in a temporary folder on the owner's PC, and a cleanup can delete them. Everything else is in the repo. See "Tools".
 2. **Give the new owner access** to the GitHub repo, or transfer it.
-3. **Know what a new address does.** Saved heroes and gear templates live in each visitor's browser under the site's address. If the address changes, visitors start empty. There is no export.
+3. **Know what a new address does.** Saved heroes and gear templates live in each visitor's browser under the site's address. If the address changes, visitors start empty. Export Heroes and Import Heroes (All Heroes page) move heroes and templates by hand, but not teams.
 
 ## Run it
 
@@ -66,13 +66,13 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `TB`, `tmMake`, `tmGive`, `tmGuard`, `tmFight`, `tmRun`, `tmEdit`, `tmOwn`, `team`, `tmShow` | Team page. `TB` holds each World Boss's time, ATK rise and attacks with Tips (format in the line above it); add a boss there. `tmGive` turns a logged `fight` into buffs for allies, `tmGuard` lists healing and damage cuts, `tmEdit` moves Hero Info's level, stars and tab panel into the Team window (`tmHome` puts them back) and makes that hero the current one; a Ranking hero is a copy until `touch` calls `tmOwn`. `sw` in a slot or in `S.tm` is a Soul Weapon choice from older saves and is still read, `tmFight` runs the boss's attacks. `fight` takes allies' buffs in `h.ext` and fills `log` with average effects |
 | `rkRows`, `peek` | Ranking rows and the pop-up behind their icons |
 | `norm` | Repairs older saved heroes when they load |
-| `route` | Pages: `#battle`, `#heroes-list`, `#effects`, `#misconceptions`, `#ranking` |
+| `route` | Pages: `#battle`, `#heroes-list`, `#effects`, `#misconceptions`, `#ranking`, `#team` |
 
 ## Make and publish a change
 
 1. Edit the files.
 2. Raise the number in `stats.js?v=69` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
-3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
+3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 21 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
 6. Commit with the GitHub noreply address and push to `main`. Cloudflare Pages and GitHub Pages both publish it within a few minutes.

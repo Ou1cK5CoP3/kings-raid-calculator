@@ -6,7 +6,7 @@ Live site: https://kings-raid-builder.pages.dev/
 
 The hero screen holds level, gear, skills and transcend perks. It follows the layouts in the game files, so it only holds what the game shows: click a skill for its Skill Info window, where the text shows the damage against the current enemy in green, a perk to learn it, the rune ring for the Runehenge. Hold the mouse on a perk for one second to read it. The +5, +10 and +15 buttons under the perks are the extra Transcend Points from tokens, 5 each and 15 at most. **Compare** puts two heroes side by side and can put the current setup on any hero, whose gear then becomes that class's own version. The cross on a hero card removes that hero. **Battle** runs a fight of up to 5 minutes and shows its damage and Dps; its Battle Stats window holds the battle time, the share of each skill, the hit table, the enemy and the buffs.
 
-Taking over the project? Start with [docs/HANDOFF.md](docs/HANDOFF.md).
+Taking over the project? Start with [docs/DIRECTION.md](docs/DIRECTION.md) for the goals, then [docs/HANDOFF.md](docs/HANDOFF.md).
 
 Plain static files, no build step. Raise the number in `stats.js?v=` in `index.html` with every change to a script or JSON file, so browsers never mix old and new ones. Serve the folder with any web server to run it locally.
 
