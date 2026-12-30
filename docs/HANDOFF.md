@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-29, `v=67`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-29, `v=68`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -71,7 +71,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=67` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=68` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
@@ -113,7 +113,7 @@ There is no single script that rebuilds the other JSON files. They came from man
 ## Known gaps
 
 - Rankings treat each hero alone, without allies' buffs. The owner chose this. The Team page counts them.
-- Team page: World Bosses only. Raids and other modes, and a suggestion for the best swap, are not built. Teams are saved in the browser (`teams/all`) but Export Heroes does not include them. Results are not checked against a real fight. README lists what is not counted.
+- Team page: World Bosses only. Raids and other modes, and a suggestion for the best swap, are not built. Teams are shared by all bosses and saved in the browser (`teams/all`: `b` is the list, a team’s `v` its total per boss; `tmOld` merges older saves that kept a list per boss) but Export Heroes does not include them. Results are not checked against a real fight. README lists what is not counted.
 - Battle has no enemy attacks, so effects that need a block, dodge, kill or hit taken do nothing there.
 - The boss list leaves out closed content, event bosses, towers and ordinary Story stages. A boss's Dodge and partial Block Chance are not counted. See README.
 - Not counted: pets, enemy dodge, timed artifact and class weapon effects, and damage from the enemy's Max HP.

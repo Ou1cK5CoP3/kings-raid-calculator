@@ -455,7 +455,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=67" id="ver"></script>
+<script src="stats.js?v=68" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="tmp" aria-labelledby="tmH"><header><h2 id="tmH">Select Hero</h2><button id="tmZ" aria-label="Close"></button></header><input type="search" class="lq" id="tmQ" placeholder="Search hero or class" aria-label="Search hero or class"><div id="tmP"></div><div class="pkF"><button class="g" id="tmY">Remove</button></div></dialog>
@@ -1727,7 +1727,11 @@ const TB={
  {n:'Abyssal Nightmare',t:'M',every:3,hit:4.1,len:14.9,x:750,ticks:25,nc:1,min:1,on:'all',fx:'25 hits over 10 sec. Heals the boss, and each heal makes it tougher',tip:'Comes after every 3 Skills. Its Abyssal Eye opens and it takes 50% more DMG for 15 sec, so save strong Skills, Shields and healing for it. Lower its Heal Rate.',ans:[31,15]},
  {n:'Abyssal Soul Stone',at:30,cd:30,hit:0,len:0,fx:'Raises the boss’s ATK for 10 sec',tip:'Remove the buff from the boss.',need:22}]}};
 const TANS={P:'P.DMG',M:'M.DMG',heal:'Healing',10:'CC immunity',15:'Shield',16:'Removes debuffs',22:'Removes buffs',31:'Lowers Heal Rate'},TATK=250200;
-const TM=()=>{const t=S.tm??={bs:Object.keys(TB)[0],sw:2,by:{}},b=t.by[t.bs]??={cur:0,l:[{s:[]}]};return {t,b,k:b.l[b.cur]??=b.l[b.cur=0]??={s:[]}}};
+// Older saves kept a team list per boss in `by`; they become one list, the open boss's teams first.
+const tmOld=d=>{if(!d.by)return d;const at=d.by[d.bs],on=at?.l?.[at.cur],l=[];for(const b of [at,...Object.values(d.by)])for(const k of b?.l||[])if(k.s?.some(Boolean)&&!l.some(q=>JSON.stringify(q.s)===JSON.stringify(k.s)))l.push({s:k.s});
+  delete d.by;d.b={cur:Math.max(0,l.findIndex(k=>JSON.stringify(k.s)===JSON.stringify(on?.s))),l:l.length?l:[{s:[]}]};return d};
+// Teams are shared by all bosses; `v` holds a team's total per boss.
+const TM=()=>{const t=S.tm??={bs:Object.keys(TB)[0],sw:2,b:{cur:0,l:[{s:[]}]}},b=t.b;return {t,b,k:b.l[b.cur]??=b.l[b.cur=0]??={s:[]}}};
 const tmFoe=(bs,type)=>foeOf({...newHero('').enemy,bs},type);
 const tmKeep=()=>{S.tm.ver=VER;if(db)db.doc('teams/all').set(JSON.parse(JSON.stringify(S.tm))).catch(()=>{})};
 // The hero in a slot, or null when a saved hero was deleted. Heroes without a save use the setup from the Ranking page.
@@ -1811,11 +1815,11 @@ const tmT=(k,v)=>{const [l,p]=tmS[k]||[];if(!l||Math.abs(v)<(p?1:.5))return '';r
 function team(){
   if($('team').hidden)return;if(!RN||!GD||!G.length||!MC){$('tmR').innerHTML=need('Loading heroes…');return}
   const {t,b,k}=TM(),l=k.s;$('tmB').innerHTML=Object.keys(TB).map(q=>`<option value="${q}"${q===t.bs?' selected':''}>${q.split('|')[1]}</option>`).join('');
-  const top=Math.max(0,...b.l.map(q=>q.v||0));$('tmL').innerHTML=b.l.map((q,i)=>`<button class="b" data-t="${i}" aria-pressed="${i===b.cur}">Team ${i+1}<small${q.v&&q.v===top&&b.l.length>1?' class="up1"':''}>${q.v?sh(q.v):'–'}</small></button>`).join('')+(b.l.length<6?'<button class="b" data-t="+" aria-label="Copy this team to a new one">Copy Team</button>':'')+(b.l.length>1?'<button class="b" data-t="-">Delete Team</button>':'');
+  const top=Math.max(0,...b.l.map(q=>q.v?.[t.bs]||0));$('tmL').innerHTML=b.l.map((q,i)=>`<button class="b" data-t="${i}" aria-pressed="${i===b.cur}">Team ${i+1}<small${q.v?.[t.bs]&&q.v[t.bs]===top&&b.l.length>1?' class="up1"':''}>${q.v?.[t.bs]?sh(q.v[t.bs]):'–'}</small></button>`).join('')+(b.l.length<6?'<button class="b" data-t="+" aria-label="Copy this team to a new one">Copy Team</button>':'')+(b.l.length>1?'<button class="b" data-t="-">Delete Team</button>':'');
   for(const [id,o] of [['tmM',0],['tmU',4]])$(id).replaceChildren(...[0,1,2,3].map(i=>{const h=tmHero(l[o+i]);let c;if(h)c=card(h,h.name,true);else{c=document.createElement('button');c.className='card';c.innerHTML='<i class="none"></i><span>Empty</span>'}c.removeAttribute('aria-pressed');c.dataset.s=o+i;if(!h)c.setAttribute('aria-label','Add a hero');return c}));
-  const job=++tmN,on=l.filter(tmHero);if(!on.length){k.v=0;tmX=null;$('tmR').innerHTML=need('Add heroes to see the team’s damage, buffs and how well it handles the boss.');return}
+  const job=++tmN,bs=t.bs,on=l.filter(tmHero);if(!on.length){k.v={};tmX=null;$('tmR').innerHTML=need('Add heroes to see the team’s damage, buffs and how well it handles the boss.');return}
   const z=rkH(),a=O(),key=JSON.stringify([t.bs,on.some(s=>s.code)?[z.gear,z.level,z.star,z.tr,z.runes,z.soul.r,a.classLv,a.guildLv,a.atkBuff,a.dmgBonus,a.skillBonus]:0,l.map(s=>s?.code?[s.code,s.sw??t.sw]:tmHero(s)||0)]),was=tmR.get(key);
-  const done=x=>{tmX=x;if(tmR.size>30)tmR.clear();tmR.set(key,x);if(k.v!==x.v){k.v=x.v;tmKeep();team();return}tmShow()};if(was)return done(was);
+  const done=x=>{tmX=x;if(tmR.size>30)tmR.clear();tmR.set(key,x);if(k.v?.[bs]!==x.v){(k.v??={})[bs]=x.v;tmKeep();team();return}tmShow()};if(was)return done(was);
   $('tmR').innerHTML=need('Working out the fight…');const it=tmRun(l,t.bs,t.sw),step=()=>{if(job!==tmN||$('team').hidden)return;const end=performance.now()+30;let q;do q=it.next();while(!q.done&&performance.now()<end);q.done?done(q.value):setTimeout(step)};setTimeout(step)}
 function tmShow(){
   const {M,R,bs,sec,full,v}=tmX,B=TB[bs],nm=z=>esc(M[R.H.indexOf(z)].h.name),L=M.map((m,i)=>[m,i]).sort((a,b)=>b[0].v+b[0].adds-a[0].v-a[0].adds),falls=M.filter(m=>m.fall).sort((a,b)=>a.fall-b.fall),out=falls.length===M.length,mx=Math.max(...M.map(m=>m.v))||1;
@@ -1839,7 +1843,7 @@ function tmPick(i){tmAt=i;const {k,t}=TM(),used=new Set(k.s.filter((s,j)=>j!==i)
   $('tmQ').value='';$('tmY').hidden=!tmHero(me);$('tmp').showModal()}
 // Edits the hero in a slot with Hero Info's own controls, moved here while the window is open. A hero from the Ranking setup is a copy that joins the saved heroes at the first change.
 let tmOn=null,tmHome;
-function tmOwn(h){if(!tmOn?.copy||tmOn.h!==h)return;tmOn.copy=0;TM().k.s[tmOn.i]={id:h.id};tmKeep()}
+function tmOwn(h){if(!tmOn?.copy||tmOn.h!==h)return;tmOn.copy=0;const {k}=TM();k.s[tmOn.i]={id:h.id};k.v={};tmKeep()}
 function tmEdit(i){if(!GD||!RN)return;tmAt=i;const {k,t}=TM(),s=k.s[i],was=H().id;let h=tmHero(s);
   if(s.code){const it=tmMake(s,t.bs,TB[t.bs].sec,t.sw);let q;do q=it.next();while(!q.done);h={...structuredClone(q.value.h),id:uid()};S.heroes.push(h)}
   tmHome??=[document.querySelector('#stage .lv'),$('stars'),$('trs'),document.querySelector('.side')].map(e=>{const c=document.createComment('');e.after(c);return [e,c]});
@@ -1851,7 +1855,7 @@ function tmList(){const h=tmOn.h,g=game(h),a=h.soul?.on?h.soul.a||0:-1,at=docume
   if(at)for(const q in at)$('tmG').querySelector(`[data-${q}="${at[q]}"]`)?.focus()}
 $('tmG').onclick=ev=>{const d=ev.target.closest('button')?.dataset;if(!d)return;if('ch' in d){const i=tmOn.i;tmShut();tmPick(i)}else if('sw' in d)openPW('soul',1);else openPW(d.rune?'rune':'item',+(d.rune||d.slot))};
 $('tmX').onclick=tmShut;
-function tmSet(s){const {k}=TM();k.s[tmAt]=s;for(let j=0;j<8;j++)k.s[j]??=null;$('tmp').close();tmKeep();team();document.querySelector(`#team [data-s="${tmAt}"]`)?.focus()}
+function tmSet(s){const {k}=TM();k.s[tmAt]=s;k.v={};for(let j=0;j<8;j++)k.s[j]??=null;$('tmp').close();tmKeep();team();document.querySelector(`#team [data-s="${tmAt}"]`)?.focus()}
 $('tmP').onclick=ev=>{const d=ev.target.closest('.card')?.dataset;if(d)tmSet(d.id?{id:d.id}:{code:d.code})};
 $('tmY').onclick=()=>tmSet(null);$('tmZ').onclick=()=>$('tmp').close();
 $('tmQ').oninput=()=>seek('tmQ','tmP');$('tmQ').onkeydown=e=>{if(e.key==='Enter')[...$('tmP').querySelectorAll('.card')].find(x=>!x.hidden)?.click()};
@@ -1915,7 +1919,7 @@ async function load(){
   if(!db)return say('Saving is not available here. Changes last until you close the page.');
   let done=false,stop;const late=setTimeout(()=>{if(!done)say('Saved heroes are taking a while to load.')},10000);
   let stopT;stopT=db.collection('templates').onSnapshot(q=>{const l=q.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).filter(t=>t?.id&&t.name&&t.g);S.tpl=[...l,...(S.tpl||[]).filter(t=>!l.some(x=>x.id===t.id))].sort((a,b)=>a.name.localeCompare(b.name));setTimeout(()=>stopT?.());if(GD)gear()},()=>{});
-  let stopM;stopM=db.collection('teams').onSnapshot(q=>{const d=q.docs[0]?.data();if(!S.tm&&d&&TB[d.bs]&&d.by){S.tm=JSON.parse(JSON.stringify(d));if(d.ver!==VER)for(const b of Object.values(S.tm.by))for(const k of b.l||[])k.v=0;team()}setTimeout(()=>stopM?.())},()=>{});
+  let stopM;stopM=db.collection('teams').onSnapshot(q=>{const d=q.docs[0]?.data();if(!S.tm&&d&&TB[d.bs]&&(d.b||d.by)){S.tm=tmOld(JSON.parse(JSON.stringify(d)));if(d.ver!==VER)for(const k of S.tm.b.l)k.v={};team()}setTimeout(()=>stopM?.())},()=>{});
   stop=db.collection('heroes').onSnapshot(q=>{
     if(done||q.metadata?.fromCache)return;done=true;clearTimeout(late);setTimeout(()=>stop&&stop());
     const mine=new Set(S.heroes.map(h=>h.id)),base=newHero('');
