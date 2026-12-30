@@ -147,8 +147,8 @@ input[type=checkbox]:checked{background:url(art/u_check.webp) center/80% no-repe
 .tmg,#tmP{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(10*var(--u));margin:calc(8*var(--u)) 0}#tmO .row{margin:calc(12*var(--u)) 0}#tmL .b{flex:1 0 30%;line-height:1.1}#tmL .b[aria-pressed=true]{border-image-source:url(art/u_btnon.webp)}#tmL small{display:block;font-size:calc(20*var(--u));color:var(--soft)}#tmL small.up1{color:#8fe07a}#tmO .f{grid-template-columns:minmax(0,1fr) minmax(0,calc(330*var(--u)))}#tmO select{width:100%}.tmg .card i.none{background:#20242e url(art/u_plus.webp) center/32% no-repeat}#tmO .f label small{display:block;color:var(--soft);font-size:calc(19*var(--u))}
 #tmP{height:calc(100dvh - 420*var(--u));align-content:start;overflow:auto;margin:calc(14*var(--u)) 0;padding:0 calc(16*var(--u))}#tmP p{grid-column:1/-1;color:var(--gold)}#tmP [hidden]{display:none}#tmp .lq{margin-top:calc(14*var(--u))}#tmP[data-none]:not([data-none=''])::after{content:attr(data-none);grid-column:1/-1;color:var(--soft)}
 #tmg .side{position:static;width:auto;min-height:0;padding:0}#tmg #gear .slots{display:none}#tmS{display:grid;gap:calc(10*var(--u));justify-items:center}#tmS .lv{position:relative;inset:auto;justify-self:start}#tmG h3{color:var(--gold);margin:calc(14*var(--u)) 0 calc(6*var(--u))}#tmG .tmq{display:grid;gap:calc(8*var(--u))}#tmG .tmq button{display:grid;grid-template-columns:calc(64*var(--u)) minmax(0,1fr);gap:calc(14*var(--u));align-items:center;width:100%;padding:0;text-align:left;background:none;color:inherit;font:inherit}#tmG .tmq button:hover{background:#ffffff14}#tmG .tmq button:hover .tile{outline:2px solid var(--gold)}#tmG .tmq .tile.tile{width:100%;height:auto;aspect-ratio:1}#tmG .tmq small{display:block;line-height:1.25}#tmG .mini button{padding:0;background:none}#tmG>.b{width:100%;margin-top:calc(14*var(--u))}
-.rkk.tmt{margin-bottom:calc(10*var(--u))}
-.tmh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(20*var(--u))}.tmh b{font-weight:400;font-size:calc(40*var(--u));color:var(--orange);font-variant-numeric:tabular-nums}.tmh .soft{line-height:1.3}b.tv{font-weight:400}b.tv.ok{color:#8fe07a}b.tv.mid{color:#ffd98a}b.tv.bad{color:#ff6464}.tma{margin-top:calc(10*var(--u))}.tma p+p{margin-top:calc(6*var(--u))}.tma>p:first-child{display:flex;flex-wrap:wrap;gap:0 calc(16*var(--u));align-items:baseline}.tma>p:first-child b:first-child{font-weight:400;color:var(--gold)}.tma .tv{margin-left:auto}.gold{color:var(--gold)}.no1{color:#ff8080}.rkr.tmr{grid-template-columns:calc(56*var(--u)) calc(96*var(--u)) minmax(0,1fr) calc(330*var(--u))}
+.tmw{flex-wrap:nowrap}.tmw>span{min-width:0;color:var(--soft)}.tmw span span{margin-left:0}.tmw b{font-weight:400;color:var(--gold)}.tmh2{margin-top:calc(10*var(--u))}#tmV[hidden],#tmI:empty{display:none}.rkk.tmt{margin-bottom:calc(10*var(--u))}
+.tmh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(20*var(--u))}.tmh b{font-weight:400;font-size:calc(40*var(--u));color:var(--orange);font-variant-numeric:tabular-nums}.tmh .soft{line-height:1.3}b.tv{font-weight:400;position:static}b.tv.ok{color:#8fe07a}b.tv.mid{color:#ffd98a}b.tv.bad{color:#ff6464}.tma{margin-top:calc(10*var(--u))}.tma p+p{margin-top:calc(6*var(--u))}.tma>p:first-child{display:flex;flex-wrap:wrap;gap:0 calc(16*var(--u));align-items:baseline}.tma>p:first-child b:first-child{font-weight:400;color:var(--gold)}.tma .tv{margin-left:auto}.gold{color:var(--gold)}.no1{color:#ff8080}.rkr.tmr{grid-template-columns:calc(56*var(--u)) calc(96*var(--u)) minmax(0,1fr) calc(330*var(--u))}
 .slots small{color:var(--ink);font-size:calc(19*var(--u))}
 .line{display:grid;grid-template-columns:minmax(0,1fr) calc(150*var(--u)) calc(130*var(--u));gap:calc(10*var(--u));align-items:center;margin-top:calc(8*var(--u))}
 .line select:only-child{grid-column:1/-1}.line.r{grid-template-columns:minmax(0,1fr)}.line small{color:var(--soft);font-size:calc(20*var(--u))}
@@ -415,10 +415,10 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 <section id="team" class="page" aria-labelledby="where" hidden>
 <div class="rkw"><div class="scroll" id="tmO">
-<div class="f"><label for="tmB">World Boss</label><select id="tmB" aria-label="World Boss"></select></div>
+<div class="f"><label for="tmF">Format</label><select id="tmF"></select><label for="tmB">Enemy</label><select id="tmB"></select><label for="tmV">Stage</label><select id="tmV"></select></div><p class="soft" id="tmI"></p>
 <div class="row" id="tmL" role="group" aria-label="Teams"></div>
-<h3 class="rkh">Main team</h3><div class="tmg" id="tmM"></div>
-<h3 class="rkh">Sub team</h3><div class="tmg" id="tmU"></div>
+<h3 class="rkh" id="tmMh">Main team</h3><div class="tmg" id="tmM"></div>
+<h3 class="rkh" id="tmUh">Sub team</h3><div class="tmg" id="tmU"></div>
 </div><div class="scroll" id="tmR" aria-live="polite"></div></div>
 </section>
 <section id="mis" class="page" aria-labelledby="where" hidden>
@@ -455,7 +455,7 @@ header.bt h1{visibility:visible}.meter{left:8px;top:62px;width:180px;grid-templa
 </section>
 </main>
 <div id="toast" hidden><span id="toastText"></span><button class="b" id="undo">Undo</button></div>
-<script src="stats.js?v=69" id="ver"></script>
+<script src="stats.js?v=70" id="ver"></script>
 <div id="ptip" role="tooltip" hidden></div>
 <dialog id="bgw" aria-labelledby="bgT"><header><h2 id="bgT">Best Gear</h2><button id="bgX" aria-label="Close"></button></header><div id="bgO"></div><div class="pkF"><button class="g" id="bgC">Cancel</button><button class="g" id="bgY">Find</button></div></dialog>
 <dialog id="tmp" aria-labelledby="tmH"><header><h2 id="tmH">Select Hero</h2><button id="tmZ" aria-label="Close"></button></header><input type="search" class="lq" id="tmQ" placeholder="Search hero or class" aria-label="Search hero or class"><div id="tmP"></div><div class="pkF"><button class="g" id="tmY">Remove</button></div></dialog>
@@ -1702,6 +1702,19 @@ function dress(a,g){
   c.perks=[...new Set(a.perks.map(p=>{const P=GD.base[G0.code][6],i=P.findIndex(l=>l?.includes(p)),l=GD.base[g.code][6][i];return l?.includes(p)?p:l?.[P[i].indexOf(p)]}).filter(Boolean))];
   norm(c);for(const n in c.gear)if(!c.gear[n].k)delete c.gear[n];return c}
 let VS=null;
+// Team formats from the dungeon records: heroes in the [Main, Sub] team, seconds, most teams (6 if not set).
+const TF={
+'World Boss':{n:[4,4],sec:180},
+Eclipse:{n:[4,0],sec:60,max:10,note:'Teams fight one after another through endless waves, 60 sec per wave. Heal Rate drops as the waves go on, and each boss leaves a curse until the battle ends. Neither is counted.'},
+'Dragon Raid':{n:[4,2],sec:300,by:{'Fire Dragon, T6 Stage 1':180,'Poison Dragon, T6 Stage 1':600}},
+'Challenge Raid (Party)':{n:[8,0],sec:300,note:'3 players share the 8 places, up to 3 heroes each.'},
+'Challenge Raid (Single)':{n:[4,4],sec:300},
+'Trial of the God King':{n:[4,0],sec:180},
+'Gate of Ordeals':{n:[4,0],sec:60},
+'Guild Raid':{n:[4,0],sec:300,note:'The whole guild shares the boss’s HP, so only the damage counts here.'},
+'Guild Conquest':{n:[3,3],sec:330,note:'The whole guild shares the boss’s HP, so only the damage counts here.'},
+Story:{n:[4,0],sec:90}};
+const tmRule=bs=>{const [m,n]=bs.split('|'),f=TF[m];return {...f,sec:f.by?.[n]||f.sec,...TB[bs]}};
 // Team Builder. World Boss fights: seconds, enrage step every 30 sec (per mille of ATK, growth of the step) and attacks from the skill records.
 // Attack: at/cd = first use and Cooldown, len = cast, hit = wind-up, x = % of ATK, hp = % of current HP, on = front, all or how many random heroes, dodge = area to leave, need/ans = answers (P, M or a mechanics.json category).
 const TB={
@@ -1726,12 +1739,16 @@ const TB={
  {n:'Wings of Blade',t:'P',at:21,cd:26,hit:4.8,len:7,x:80,nc:1,min:1,on:'all',fx:'Knockdown 3 sec',tip:'Nobody can step out of it. Use CC immunity and heal up during the wind-up.',ans:[10,15]},
  {n:'Abyssal Nightmare',t:'M',every:3,hit:4.1,len:14.9,x:750,ticks:25,nc:1,min:1,on:'all',fx:'25 hits over 10 sec. Heals the boss, and each heal makes it tougher',tip:'Comes after every 3 Skills. Its Abyssal Eye opens and it takes 50% more DMG for 15 sec, so save strong Skills, Shields and healing for it. Lower its Heal Rate.',ans:[31,15]},
  {n:'Abyssal Soul Stone',at:30,cd:30,hit:0,len:0,fx:'Raises the boss’s ATK for 10 sec',tip:'Remove the buff from the boss.',need:22}]}};
-const TANS={P:'P.DMG',M:'M.DMG',heal:'Healing',10:'CC immunity',15:'Shield',16:'Removes debuffs',22:'Removes buffs',31:'Lowers Heal Rate'},TATK=250200;
+const TANS={P:'P.DMG',M:'M.DMG',heal:'Healing',10:'CC immunity',15:'Shield',16:'Removes debuffs',22:'Removes buffs',31:'Lowers Heal Rate'},TATK=625500;
 // Older saves kept a team list per boss in `by`; they become one list, the open boss's teams first.
 const tmOld=d=>{if(!d.by)return d;const at=d.by[d.bs],on=at?.l?.[at.cur],l=[];for(const b of [at,...Object.values(d.by)])for(const k of b?.l||[])if(k.s?.some(Boolean)&&!l.some(q=>JSON.stringify(q.s)===JSON.stringify(k.s)))l.push({s:k.s});
   delete d.by;d.b={cur:Math.max(0,l.findIndex(k=>JSON.stringify(k.s)===JSON.stringify(on?.s))),l:l.length?l:[{s:[]}]};return d};
-// Teams are shared by all bosses; `v` holds a team's total per boss.
-const TM=()=>{const t=S.tm??={bs:Object.keys(TB)[0],sw:2,b:{cur:0,l:[{s:[]}]}},b=t.b;return {t,b,k:b.l[b.cur]??=b.l[b.cur=0]??={s:[]}}};
+// Each format has its own teams, shared by its enemies: World Boss in `b`, the rest in `f`. `at` is the last enemy per format, `v` a team's total per enemy.
+const TM=()=>{const t=S.tm??={bs:Object.keys(TB)[0],sw:2,b:{cur:0,l:[{s:[]}]}},m=t.bs.split('|')[0],b=m==='World Boss'?t.b:(t.f??={})[m]??={cur:0,l:[{s:[]}]};return {t,b,m,k:b.l[b.cur]??=b.l[b.cur=0]??={s:[]}}};
+// The same heroes in the places of another format.
+const tmFit=(s,[a,b],[c,d])=>{const pad=(l,n)=>Array.from({length:n},(_,i)=>l[i]||null),l=s.filter(Boolean);return b&&d?[...pad(s.slice(0,a),c),...pad(s.slice(a),d)]:[...pad(l,c),...pad(l.slice(c),d)]};
+// Enemies of a format as [enemy, stage, full name]; the stage is empty when an enemy has only one.
+const tmFoes=m=>{const l=GD.bat.foe.find(f=>f[0]===m)[1].map(r=>r[0]),c={};for(const n of l){const a=n.split(', ')[0];c[a]=(c[a]||0)+1}return l.map(n=>{const [a,...r]=n.split(', ');return c[a]>1?[a,r.join(', '),n]:[n,'',n]})};
 const tmFoe=(bs,type)=>foeOf({...newHero('').enemy,bs},type);
 const tmKeep=()=>{S.tm.ver=VER;if(db)db.doc('teams/all').set(JSON.parse(JSON.stringify(S.tm))).catch(()=>{})};
 // The hero in a slot, or null when a saved hero was deleted. Heroes without a save use the setup from the Ranking page.
@@ -1751,11 +1768,11 @@ function tmGive(x,F,log,sec){
   const {h,g}=x,B=GD.bat,out=[],used=new Set(),own=X.sheet(GD,h,g).out,L=Object.entries(log).map(([k,v])=>{const [q,i,t,sd,sr,st]=k.split(',');return {k,q,i:+i,t:t==='race'||t==='boss'?'all':t,sd,sr,st,v,a:B.r[q]?.ops.find(o=>o.i===+i)?.v||[]}});
   const srcOf=l=>{const n=h.skills.findIndex(s=>String(s.sid).slice(0,-1)===l.q.slice(0,-1)),p=h.perks.find(p=>String(p)===l.q||String(p)===l.q.slice(0,-1));return p?'p'+p:l.sr==='W'?'g1':l.sr==='T'?'g7':l.sr==='S'||/^93\d{6}$/.test(l.q)?'w1':n>=0?'s'+n:''};
   for(const l of L)if(l.sd==='1'&&(/^taken|^cw$/.test(l.t)?l.v>0:/^(def|cres|atkP?$)/.test(l.t)&&l.v<0))out.push({foe:1,k:l.t,v:l.v,src:srcOf(l),once:/^600000\d\d/.test(l.q)&&/not stack/.test(GD.perks[l.q]?.[1]||'')?l.q:0});
-  const best=t=>/highest DMG dealt/i.test(t)?'dmg':/highest/i.test(t)?'atk':'',num=l=>l.t==='all'&&l.a.length>1?Math.abs(+l.a[1]):Math.abs(+(String(l.a[0]).match(/\((-?[\d.]+)/)?.[1]??l.a[0]));
-  for(const [t,c,n,who0,,fx] of B.q||[])if(c===g.code&&(t==='a'||t==='s'))for(const [rec,op] of [...new Set(Object.values(fx).map(q=>q[1]+','+q[2]))].map(q=>q.split(',')))for(const l of L)if(l.q===rec&&l.i===+op&&l.sd!=='1'&&l.v>0&&!used.has(l.k)){used.add(l.k);out.push({k:l.t,v:l.v,who:tune(x,n).who(who0,rec),best:best(g.sk[n-1].desc),src:'s'+(n-1)})}
+  const best=t=>({best:/highest (total )?DMG dealt|dealt the most damage/i.test(t)?'dmg':/highest/i.test(t)?'atk':'',oth:/other all(y|ies) (with|who)|excluding self/i.test(t)}),num=l=>l.t==='all'&&l.a.length>1?Math.abs(+l.a[1]):Math.abs(+(String(l.a[0]).match(/\((-?[\d.]+)/)?.[1]??l.a[0]));
+  for(const [t,c,n,who0,,fx] of B.q||[])if(c===g.code&&(t==='a'||t==='s'))for(const [rec,op] of [...new Set(Object.values(fx).map(q=>q[1]+','+q[2]))].map(q=>q.split(',')))for(const l of L)if(l.q===rec&&l.i===+op&&l.sd!=='1'&&l.v>0&&!used.has(l.k)){used.add(l.k);out.push({k:l.t,v:l.v,who:tune(x,n).who(who0,rec),...best(g.sk[n-1].desc),src:'s'+(n-1)})}
   const per=n=>g.sk[n-1]?.passive?1/(tune(x,n).cy||1e9):F.L[n-1]?.n/sec||0;
   for(const [c,key,who,tm,st,note] of B.a?.s||[]){if(c&&c!==g.code)continue;const s=source(x,key);if(!s||!inUse(h,s.k))continue;const w=s.k==='w1',T=s.n?tune(x,s.n):null;
-    for(const u in st){if(/^(taken|def|cres|wk)/.test(u))continue;const a=s.val(st[u]),add=(k,v)=>v>0&&out.push({k,v,who,best:best(s.text||(s.n?g.sk[s.n-1].desc:'')),src:s.k});
+    for(const u in st){if(/^(taken|def|cres|wk)/.test(u))continue;const a=s.val(st[u]),add=(k,v)=>v>0&&out.push({k,v,who,...best(w?s.text+GD.soul.h[g.code].d[0]:s.text||(s.n?g.sk[s.n-1].desc:'')),src:s.k});
       if(u==='mana'){const e=+(note||'').match(/every ([\d.]+) sec/i)?.[1];add('mptF',tm[0]!=='i'?0:tm[1]>0?a/tm[1]:w?/per |every/i.test(note||'')?0:a*F.U/sec:tm[1]?0:a*per(s.n));continue}
       const up=share(g,s.n,tm,T).up;if(u==='manaP'){add('mpt',a*up);continue}
       const k={non:'all',boss:'all',own:'atk',ownM:'atk',ownhp:'atk',owndef:'atk',ownd:'critd'}[u]||u,cand=L.filter(l=>l.t===k&&l.sd!=='1'&&!used.has(l.k)&&l.v>0&&(l.sr===(w?'S':s.k[0]==='p'?'P':s.k==='g1'?'W':s.k==='g7'?'T':'')||!l.sr&&(w?/^93\d{6}$/.test(l.q):!/^93\d{6}$/.test(l.q)))),
@@ -1777,11 +1794,12 @@ function tmGuard(x,e){
   return out}
 // How the boss's attacks land over the fight: when heroes fall and how hard every attack hits.
 function tmFight(M,bs){
-  const B=TB[bs],n=M.length,down=Math.min(.9,M.flatMap(m=>m.give).filter(r=>r.foe&&r.k==='atkP').reduce((v,r)=>v-r.v/1000,0)),rage=t=>{const k=Math.floor(t/30);return B.up[0]/1000*(k+B.up[1]*k*(k-1)/2)},atk=t=>TATK*Math.max(.1,1+rage(t)-down);
+  const B=tmRule(bs),n=M.length,down=Math.min(.9,M.flatMap(m=>m.give).filter(r=>r.foe&&r.k==='atkP').reduce((v,r)=>v-r.v/1000,0)),rage=t=>{const k=Math.floor(t/30);return B.up[0]/1000*(k+B.up[1]*k*(k-1)/2)},atk=t=>TATK*Math.max(.1,1+rage(t)-down);
   const G1=M.flatMap(m=>m.guard),reach=r=>!r.who||r.who>=n?1:r.who/n,soak=(m,t)=>{const z=t==='p'?m.t.P:m.t.M,avgM=t==='p'?m.t.hp/m.t.p:m.t.hp/m.t.m,L=G1.filter(r=>!r.sd||r.sd===t).filter(r=>m.guard.indexOf(r)<0),sum=(k,f=r=>r.v)=>L.filter(r=>r.k===k).reduce((v,r)=>v+f(r)*reach(r),0);
     const cut=(d,p,lv)=>1-Math.min(900*d*(1-p)/LV[lv],900)/1000,def=z.def*(1+sum('def',r=>r.pc))+sum('def'),b1=Math.min(1,z.block+sum('block',r=>r.v*r.up));
     return Math.min(1,avgM/cut(z.def,0,m.h.level-1)*cut(def,soft(500)/1000,79)*(1-b1*z.bp)/(1-z.block*z.bp||1))*L.filter(r=>r.k==='cut'||r.k==='no').reduce((v,r)=>v*(1-Math.min(1,r.v)*reach(r)),1)};
   const H=M.map(m=>({hp:m.t.hp,max:m.t.hp,p:soak(m,'p'),m:soak(m,'m'),fall:0})),live=()=>H.filter(z=>!z.fall),heals=G1.filter(r=>r.k==='heal').map(r=>({...r,by:M.findIndex(m=>m.guard.includes(r))}));
+  if(!B.at)return {H,A:[],down,heal:heals.reduce((v,r)=>v+r.v*Math.min(n,r.who||n),0),got:0};
   const front=()=>{const l=live(),k=l.filter(z=>M[H.indexOf(z)].g.cls==='Knight');return (k.length?k:l).sort((a,b)=>b.max/(b.p+b.m)-a.max/(a.p+a.m))[0]};
   const hurt=(z,a,t)=>{const q=a.t==='P'?z.p:z.m;return (atk(t)*a.x/100*(a.nc?1:1.15)+(a.hp||0)/100*z.hp)*q};
   const A=B.at.map(a=>({a,next:a.at??Infinity,first:0,uses:0,lo:0,hi:0})),Q=[],norm=A[0],dt=.1;let busy=0,used=0,heal=0,got=0;
@@ -1797,33 +1815,43 @@ function tmFight(M,bs){
   return {H,A,down,heal:heals.reduce((v,r)=>v+r.v*Math.min(n,r.who||n),0),got}}
 // One team from start to end. Pauses after every fight.
 function* tmRun(slots,bs,sw){
-  const B=TB[bs],sec=B.sec,M=[];for(const s of slots)if(tmHero(s))M.push(yield* tmMake(s,bs,sec,sw));const n=M.length;if(!n)return null;
+  const sec=tmRule(bs).sec,M=[];for(const s of slots)if(tmHero(s))M.push(yield* tmMake(s,bs,sec,sw));const n=M.length;if(!n)return null;
   for(const m of M){m.e0=m.h.enemy;m.atk=X.sheet(GD,m.h,m.g).out.atk;m.give=[];const log={};m.F0=fight(m.h,m.e0,sec,10,-1,1,log);m.give=tmGive(m,m.F0,log,sec);yield}
-  const top=(k,who,r)=>[...M].sort((a,b)=>k==='dmg'?b.F0.v-a.F0.v:b.atk-a.atk).slice(0,who).includes(r),part=(r,m)=>!r.who||r.who>=n?1:r.best?+top(r.best,r.who,m):r.who/n;
+  const top=(r,o)=>M.filter(m=>!r.oth||m!==o).sort((a,b)=>r.best==='dmg'?b.F0.v-a.F0.v:b.atk-a.atk).slice(0,r.who),part=(r,m,o)=>!r.who||r.who>=n?1:r.best?+top(r,o).includes(m):r.who/n;
   // Everything the others give this hero, without the one left out.
-  const get=(m,skip)=>{const sf=m.g.atk==='m'?'M':'P',x={},f={},seen=new Set();for(const o of M)for(const r of o.give){if(r.once){if(seen.has(r.once)||o===skip)continue;seen.add(r.once)}if(o===m||o===skip)continue;if(!r.foe){const v=r.v*part(r,m);if(v)x[r.k]=(x[r.k]||0)+v}else if(!/[PM]$/.test(r.k)||r.k.endsWith(sf)&&r.k!=='atkP'){const k=r.k.replace(/[PM]$/,'');f[k]=(f[k]||0)+r.v}}return {x,f}};
+  const get=(m,skip)=>{const sf=m.g.atk==='m'?'M':'P',x={},f={},seen=new Set();for(const o of M)for(const r of o.give){if(r.once){if(seen.has(r.once)||o===skip)continue;seen.add(r.once)}if(o===m||o===skip)continue;if(!r.foe){const v=r.v*part(r,m,o);if(v)x[r.k]=(x[r.k]||0)+v}else if(!/[PM]$/.test(r.k)||r.k.endsWith(sf)&&r.k!=='atkP'){const k=r.k.replace(/[PM]$/,'');f[k]=(f[k]||0)+r.v}}return {x,f}};
   const set=(m,{x,f})=>[{...m.h,ext:x},{...m.e0,taken:m.e0.taken+(f.taken||0)/10,defDown:m.e0.defDown-(f.def||0)/10,def:Math.max(0,m.e0.def+(m.e0.lock?0:f.defF||0)),critRes:(m.e0.critRes||0)+(f.cres||0),critTaken:m.e0.critTaken+(f.cw||0)/10}];
   for(let k=0;k<2;k++){const next=[];for(const m of M){const log={},[h,e]=set(m,m.in=get(m));m.F=fight(h,e,sec,10,-1,1,log);next.push(k?m.give:tmGive(m,m.F,log,sec));yield}M.forEach((m,i)=>m.give=next[i])}
   for(const m of M){m.t=toughness(m.h,m.g,m.e0);m.guard=tmGuard(m,m.e0);m.adds=0;yield}
   // What a hero adds to the others: their fight again without it.
   for(const m of M){const all=get(m),z=JSON.stringify(all),b=fight(...set(m,all),60,30).v;yield;for(const o of M)if(o!==m&&b){const w=get(m,o);if(JSON.stringify(w)!==z){o.adds+=m.F.v*(1-fight(...set(m,w),60,30).v/b);yield}}}
   const R=tmFight(M,bs);M.forEach((m,i)=>{m.fall=R.H[i].fall;m.by=R.H[i].by;m.v=m.F.v*(m.fall?m.fall/sec:1)});
-  return {M,R,bs,sec,full:M.reduce((v,m)=>v+m.F.v,0),v:M.reduce((v,m)=>v+m.v,0)}}
+  return {M,R,bs,sec,to:(r,o)=>top(r,o).map(m=>m.h.name),full:M.reduce((v,m)=>v+m.F.v,0),v:M.reduce((v,m)=>v+m.v,0)}}
 let tmN=0,tmX=null;const tmR=new Map();
 const tmS={atk:['ATK',0],atkP:['ATK',1],crit:['Crit Chance',0],critd:['Crit DMG',1],pen:['Penetration',0],all:['DMG dealt',1],aspd:['ATK Speed',1],mpt:['Mana recovery',1],mptF:['Mana per sec',0],taken:['DMG taken',1],takenP:['P.DMG taken',1],takenM:['M.DMG taken',1],cw:['Crit DMG taken',1],def:['All DEF',1],defP:['P.DEF',1],defM:['M.DEF',1],defF:['All DEF',0],defFP:['P.DEF',0],defFM:['M.DEF',0],cres:['Crit Resist',0],cresP:['P.Crit Resist',0],cresM:['M.Crit Resist',0]};
 const tmT=(k,v)=>{const [l,p]=tmS[k]||[];if(!l||Math.abs(v)<(p?1:.5))return '';return `${l} ${v<0?'−':'+'}${p?+(Math.abs(v)/10).toFixed(1)+'%':fmt(Math.abs(v))}`};
 function team(){
   if($('team').hidden)return;if(!RN||!GD||!G.length||!MC){$('tmR').innerHTML=need('Loading heroes…');return}
-  const {t,b,k}=TM(),l=k.s;$('tmB').innerHTML=Object.keys(TB).map(q=>`<option value="${q}"${q===t.bs?' selected':''}>${q.split('|')[1]}</option>`).join('');
-  const top=Math.max(0,...b.l.map(q=>q.v?.[t.bs]||0));$('tmL').innerHTML=b.l.map((q,i)=>`<button class="b" data-t="${i}" aria-pressed="${i===b.cur}">Team ${i+1}<small${q.v?.[t.bs]&&q.v[t.bs]===top&&b.l.length>1?' class="up1"':''}>${q.v?.[t.bs]?sh(q.v[t.bs]):'–'}</small></button>`).join('')+(b.l.length<6?'<button class="b" data-t="+" aria-label="Copy this team to a new one">Copy Team</button>':'')+(b.l.length>1?'<button class="b" data-t="-">Delete Team</button>':'');
-  for(const [id,o] of [['tmM',0],['tmU',4]])$(id).replaceChildren(...[0,1,2,3].map(i=>{const h=tmHero(l[o+i]);let c;if(h)c=card(h,h.name,true);else{c=document.createElement('button');c.className='card';c.innerHTML='<i class="none"></i><span>Empty</span>'}c.removeAttribute('aria-pressed');c.dataset.s=o+i;if(!h)c.setAttribute('aria-label','Add a hero');return c}));
+  if(S.tm&&!FOE[S.tm.bs]){const m=S.tm.bs.split('|')[0];S.tm.bs=(TF[m]?m:'World Boss')+'|'+tmFoes(TF[m]?m:'World Boss')[0][2]}
+  const {t,b,k,m}=TM(),l=k.s,B=tmRule(t.bs),[n0,n1]=B.n,E=tmFoes(m),[e,st]=E.find(q=>m+'|'+q[2]===t.bs),op=(l,on)=>l.map(q=>`<option${q===on?' selected':''}>${esc(q)}</option>`).join(''),of=E.filter(q=>q[0]===e).map(q=>q[1]);
+  $('tmF').innerHTML=op(Object.keys(TF),m);$('tmB').innerHTML=op([...new Set(E.map(q=>q[0]))],e);$('tmV').innerHTML=op(of,st);$('tmV').hidden=document.querySelector('[for=tmV]').hidden=!st;
+  $('tmI').textContent=`${n1?`${n0} + ${n1}`:n0} heroes, ${B.sec} sec${B.max?' per wave':''}.`;$('tmMh').textContent=n1?'Main team':'Team';$('tmU').hidden=$('tmUh').hidden=!n1;
+  const top=Math.max(0,...b.l.map(q=>q.v?.[t.bs]||0));$('tmL').innerHTML=b.l.map((q,i)=>`<button class="b" data-t="${i}" aria-pressed="${i===b.cur}">Team ${i+1}<small${q.v?.[t.bs]&&q.v[t.bs]===top&&b.l.length>1?' class="up1"':''}>${q.v?.[t.bs]?sh(q.v[t.bs]):'–'}</small></button>`).join('')+(b.l.length<(B.max||6)?'<button class="b" data-t="+" aria-label="Copy this team to a new one">Copy Team</button>':'')+(b.l.length>1?'<button class="b" data-t="-">Delete Team</button>':'');
+  for(const [id,o,n] of [['tmM',0,n0],['tmU',n0,n1]])$(id).replaceChildren(...Array.from({length:n},(_,i)=>{const h=tmHero(l[o+i]);let c;if(h)c=card(h,h.name,true);else{c=document.createElement('button');c.className='card';c.innerHTML='<i class="none"></i><span>Empty</span>'}c.removeAttribute('aria-pressed');c.dataset.s=o+i;if(!h)c.setAttribute('aria-label','Add a hero');return c}));
   const job=++tmN,bs=t.bs,on=l.filter(tmHero);if(!on.length){k.v={};tmX=null;$('tmR').innerHTML=need('Add heroes to see the team’s damage, buffs and how well it handles the boss.');return}
   const z=rkH(),a=O(),key=JSON.stringify([t.bs,on.some(s=>s.code)?[z.gear,z.level,z.star,z.tr,z.runes,z.soul.r,a.classLv,a.guildLv,a.atkBuff,a.dmgBonus,a.skillBonus]:0,l.map(s=>s?.code?[s.code,s.sw??t.sw]:tmHero(s)||0)]),was=tmR.get(key);
   const done=x=>{tmX=x;if(tmR.size>30)tmR.clear();tmR.set(key,x);if(k.v?.[bs]!==x.v){(k.v??={})[bs]=x.v;tmKeep();team();return}tmShow()};if(was)return done(was);
   $('tmR').innerHTML=need('Working out the fight…');const it=tmRun(l,t.bs,t.sw),step=()=>{if(job!==tmN||$('team').hidden)return;const end=performance.now()+30;let q;do q=it.next();while(!q.done&&performance.now()<end);q.done?done(q.value):setTimeout(step)};setTimeout(step)}
 function tmShow(){
-  const {M,R,bs,sec,full,v}=tmX,B=TB[bs],nm=z=>esc(M[R.H.indexOf(z)].h.name),L=M.map((m,i)=>[m,i]).sort((a,b)=>b[0].v+b[0].adds-a[0].v-a[0].adds),falls=M.filter(m=>m.fall).sort((a,b)=>a.fall-b.fall),out=falls.length===M.length,mx=Math.max(...M.map(m=>m.v))||1;
-  const ic=(m,i,k)=>{const h=m.h,l=k[0]==='p'?GD.perks[k.slice(1)][0]:k[0]==='s'?slot(h.skills[k[1]],+k[1]):k==='g1'?'Unique Weapon':k==='w1'?'Soul Weapon':'Unique Treasure';return k[0]==='p'?`<button class="pkI" data-m="${i}" data-k="${k}" title="${esc(l)}" aria-label="${esc(l)}">${pic(k.slice(1))}</button>`:`<button class="sl" data-m="${i}" data-k="${k}" title="${esc(l)}" aria-label="${esc(l)}">${k[0]==='s'?icon(h,h.skills[k[1]]):tile(k==='w1'?1:+k.slice(1),h.gear[k==='w1'?1:k.slice(1)],k==='w1'?h.soul:undefined)}</button>`};
+  const {M,R,bs,sec,full,v,to}=tmX,B=tmRule(bs),hp=FOE[bs][7],nm=z=>esc(M[R.H.indexOf(z)].h.name),L=M.map((m,i)=>[m,i]).sort((a,b)=>b[0].v+b[0].adds-a[0].v-a[0].adds),falls=M.filter(m=>m.fall).sort((a,b)=>a.fall-b.fall),out=falls.length===M.length,mx=Math.max(...M.map(m=>m.v))||1;
+  const nmK=(h,k)=>k[0]==='p'?GD.perks[k.slice(1)][0]:k[0]==='s'?slot(h.skills[k[1]],+k[1]):k==='g1'?'Unique Weapon':k==='w1'?'Soul Weapon':'Unique Treasure',ic=(m,i,k)=>{const h=m.h,l=nmK(h,k);return k[0]==='p'?`<button class="pkI" data-m="${i}" data-k="${k}" title="${esc(l)}" aria-label="${esc(l)}">${pic(k.slice(1))}</button>`:`<button class="sl" data-m="${i}" data-k="${k}" title="${esc(l)}" aria-label="${esc(l)}">${k[0]==='s'?icon(h,h.skills[k[1]]):tile(k==='w1'?1:+k.slice(1),h.gear[k==='w1'?1:k.slice(1)],k==='w1'?h.soul:undefined)}</button>`};
+  // What a hero gives, one line per source and target.
+  const gives=(m,i)=>{const L={},add=(r,t)=>{if(t)(L[[r.src,r.foe||0,r.who||0,r.best||'']]??={r,t:[]}).t.push(t)},per=v=>+(v*100).toFixed(1)+'%',ty=r=>r.sd?r.sd.toUpperCase()+'.':'',on=r=>r.up<.995?` for ${per(r.up)} of the fight`:'',S={};
+    for(const r of m.give)if(r.src&&!(r.foe&&/^def/.test(r.k)&&m.e0.lock)){const q=S[[r.src,r.foe||0,r.who||0,r.best||'',r.k]]??={...r,v:0};q.v+=r.v}
+    for(const r of Object.values(S))add(r,tmT(r.k,r.v));
+    for(const r of m.guard)add(r,r.k==='heal'?`Heals ${sh(r.v)} HP per sec`:r.k==='cut'?`${ty(r)}DMG taken −${per(r.v)}`:r.k==='def'?`${ty(r)||'All '}DEF +${r.v>=1?fmt(r.v):per(r.pc)}`:r.k==='block'?`${ty(r)||'All '}Block Chance +${per(r.v)}${on(r)}`:`No ${ty(r)}DMG taken${on(r)}`);
+    const who=r=>r.foe?'on the boss':!r.who||r.who>=M.length?'for all allies':r.best?`for the ${r.who>1?r.who+(r.oth?' other':'')+' allies':(r.oth?'other ':'')+'ally'} with the highest ${r.best==='dmg'?'DMG dealt':'ATK'} (${to(r,m).map(esc).join(', ')})`:`for ${r.who} ${r.who>1?'allies':'ally'}`;
+    return Object.values(L).map(({r,t})=>`<p class="rkk tmw">${ic(m,i,r.src)}<span><span class="soft">${esc(nmK(m.h,r.src))}:</span> <b>${t.join(', ')}</b> ${who(r)}</span></p>`).join('')};
   const verdict=(c,t)=>`<b class="tv ${c}">${t}</b>`,V=out?verdict('bad','Unlikely'):falls.length?verdict('mid','Risky'):verdict('ok','Safe');
   const life=out?`The team falls after ${Math.round(falls.at(-1).fall)} of ${sec} sec.`:falls.length?`${falls.map(m=>`${esc(m.h.name)} falls at ${Math.round(m.fall)} sec (${m.by})`).join(', ')}.`:`Everyone lasts the full ${sec} sec.`;
   const who=(a)=>a==='P'||a==='M'?M.map((m,i)=>m.g.atk===a.toLowerCase()?[m,i,'']:0).filter(Boolean):a==='heal'?M.map((m,i)=>{const r=m.guard.find(r=>r.k==='heal');return r&&[m,i,r.src]}).filter(Boolean):M.map((m,i)=>{const r=utility(m,a,1).find(r=>r.who!=='Self'||a===31||a===22);return r&&[m,i,r.src?.k||'s'+(r.s-1)]}).filter(Boolean);
@@ -1831,12 +1859,12 @@ function tmShow(){
     const f=a.x&&s.who?`Takes ${a.min?'at least ':''}${p(lo)} of ${nm(s.whoLo||s.who)}’s HP at first${hi>lo*1.05?`, ${p(hi)} of ${nm(s.who)}’s at its worst`:''}.`:a.x?'The team falls before it comes.':'';
     return `<div class="box tma"><p><b>${a.n}</b> <span class="soft">${[a.t&&a.t+'.DMG',a.at&&a.cd?`first at ${a.at} sec, every ${a.cd} sec`:a.every?`after every ${a.every} Skills`:a.with?`${a.hit} sec after ${a.with}`:'',a.hit&&!a.with?`${a.hit} sec wind-up`:''].filter(Boolean).join(', ')}</span>${verdict(c,t)}</p><p>${[a.on==='front'?'Front hero':a.dodge?'Area you can leave':a.on==='all'?'All heroes':a.on?`${a.on} random ${a.on===1?'hero':'heroes'}`:'',a.fx].filter(Boolean).join('. ')}.</p>${f||miss?`<p class="soft">${f}${miss?` Nobody in this team can answer it.`:''}</p>`:''}<p><span class="gold">Tip:</span> ${a.tip}</p>${l.map(([q,w])=>`<p class="rkk"><span class="soft">${TANS[q]}:</span>${w.length?w.map(([m,i,k])=>`<span class="rki">${k?ic(m,i,k):''}<span>${esc(m.h.name)}</span></span>`).join(' '):'<span class="no1">nobody</span>'}</p>`).join('')}</div>`};
   const foe={};const once=new Set();for(const m of M)for(const r of m.give)if(r.foe&&!(r.once&&once.has(r.once))){if(r.once)once.add(r.once);if(!(/^def/.test(r.k)&&m.e0.lock))foe[r.k]=(foe[r.k]||0)+r.v}
-  $('tmR').innerHTML=`<div class="box tmh"><div><p class="soft">Team damage</p><b title="${fmt(v)}">${sh(v)}</b><p class="soft">${falls.length?`${sh(full)} if nobody falls`:`Dps ${sh(v/sec)}`}</p></div><div><p class="soft">Survival</p>${V}<p class="soft">${life}</p></div><div><p class="soft">Healing and Shields</p><b>${sh(R.heal)}</b><p class="soft">per sec for the team</p></div></div>
-<h3 class="rkh">Heroes</h3><p class="soft">Sorted by own damage plus what each adds to the others.</p>${L.map(([m,i],n)=>{const got=[...Object.entries(m.in.x)].map(([k,v])=>tmT(k,v)).filter(Boolean).join(', '),src=[...new Set(m.give.filter(r=>r.src&&(r.foe?!/^atk/.test(r.k)&&!(/^def/.test(r.k)&&m.e0.lock):r.v)).map(r=>r.src))];
-    return `<div class="rkr tmr"><b class="rkp">${n+1}</b><span class="rkf">${face(m.h)}</span><div><p>${esc(m.h.name)} <img class="rkc" src="art/_${m.g.cls.toLowerCase()}.webp" alt="${m.g.cls}" title="${m.g.cls}"><img class="rkc" src="art/u_${m.g.atk==='p'?'phys':'mag'}.webp" alt="${m.g.atk==='p'?'Physical':'Magic'}" title="${m.g.atk==='p'?'Physical':'Magic'}"></p><p class="soft">${got?'From the team: '+got:'Gets no buffs from the team'}</p></div><div class="rkd"><b>${sh(m.v)}</b><small class="soft">${v?(m.v/v*100).toFixed(1):0}% of the team${m.F0.v&&m.F.v>m.F0.v*1.005?`, ${pct(m.F.v/m.F0.v-1)} from allies`:''}</small>${m.adds>v*.0005?`<small class="up1">+${sh(m.adds)} for the others</small>`:''}<i style="width:${m.v/mx*100}%"></i></div><div class="rkz"><p class="rkk tmt"><span class="soft">Gear:</span>${X.SLOTS.filter(([n])=>m.h.gear[n]).map(([n])=>rkBtn(`<i class="sl">${tile(n,m.h.gear[n],n===1?swOf(m.h,m.h.gear[1]):undefined)}</i>`,'g'+n,IT[m.h.gear[n].k]?.n||'').replace('data-k=',`data-m="${i}" data-k=`)).join('')||'<span class="soft">none</span>'}</p><div class="rkb">${parts2(m.h,m.F).filter(([,k])=>k.sum).map(([l,k,c])=>{const q=k.i!=null?'s'+k.i:l==='Unique Weapon'?'g1':l==='Unique Treasure'?'g7':l==='Soul Weapon'?'w1':'';return `<span title="${esc(l)}: ${fmt(k.sum)}">${rkBtn(c,q,l).replace('data-k=',`data-m="${i}" data-k=`)}<b>${sh(k.sum)}</b><small>${(k.sum/m.F.v*100).toFixed(1)}%</small></span>`}).join('')}</div>${src.length?`<p class="rkk"><span class="soft">Helps the team with:</span>${src.map(k=>ic(m,i,k)).join('')}</p>`:''}</div></div>`}).join('')}
+  $('tmR').innerHTML=`<div class="box tmh"><div><p class="soft">Team damage</p><b title="${fmt(v)}">${sh(v)}</b><p class="soft">${falls.length?`${sh(full)} if nobody falls`:`Dps ${sh(v/sec)}`}</p></div>${B.at?`<div><p class="soft">Survival</p>${V}<p class="soft">${life}</p></div>`:hp?`<div><p class="soft">Boss HP</p><b title="${fmt(hp)}">${sh(hp)}</b><p class="soft">${v>=hp?verdict('ok','Enough damage')+` Gone after about ${Math.max(1,Math.round(hp/v*sec))} of ${sec} sec.`:verdict('bad','Too little damage')+` ${(v/hp*100).toFixed(v/hp<.1?1:0)}% of it in ${sec} sec.`}</p></div>`:`<div><p class="soft">Time</p><b>${sec} sec</b></div>`}<div><p class="soft">Healing and Shields</p><b>${sh(R.heal)}</b><p class="soft">per sec for the team</p></div></div>
+<h3 class="rkh">Heroes</h3><p class="soft">Sorted by own damage plus what each adds to the others.</p>${L.map(([m,i],n)=>{const got=[...Object.entries(m.in.x)].map(([k,v])=>tmT(k,v)).filter(Boolean).join(', '),gv=gives(m,i);
+    return `<div class="rkr tmr"><b class="rkp">${n+1}</b><span class="rkf">${face(m.h)}</span><div><p>${esc(m.h.name)} <img class="rkc" src="art/_${m.g.cls.toLowerCase()}.webp" alt="${m.g.cls}" title="${m.g.cls}"><img class="rkc" src="art/u_${m.g.atk==='p'?'phys':'mag'}.webp" alt="${m.g.atk==='p'?'Physical':'Magic'}" title="${m.g.atk==='p'?'Physical':'Magic'}"></p><p class="soft">${got?'From the team: '+got:'Gets no buffs from the team'}</p></div><div class="rkd"><b>${sh(m.v)}</b><small class="soft">${v?(m.v/v*100).toFixed(1):0}% of the team${m.F0.v&&m.F.v>m.F0.v*1.005?`, ${pct(m.F.v/m.F0.v-1)} from allies`:''}</small>${m.adds>v*.0005?`<small class="up1">+${sh(m.adds)} for the others</small>`:''}<i style="width:${m.v/mx*100}%"></i></div><div class="rkz"><p class="rkk tmt"><span class="soft">Gear:</span>${X.SLOTS.filter(([n])=>m.h.gear[n]).map(([n])=>rkBtn(`<i class="sl">${tile(n,m.h.gear[n],n===1?swOf(m.h,m.h.gear[1]):undefined)}</i>`,'g'+n,IT[m.h.gear[n].k]?.n||'').replace('data-k=',`data-m="${i}" data-k=`)).join('')||'<span class="soft">none</span>'}</p><div class="rkb">${parts2(m.h,m.F).filter(([,k])=>k.sum).map(([l,k,c])=>{const q=k.i!=null?'s'+k.i:l==='Unique Weapon'?'g1':l==='Unique Treasure'?'g7':l==='Soul Weapon'?'w1':'';return `<span title="${esc(l)}: ${fmt(k.sum)}">${rkBtn(c,q,l).replace('data-k=',`data-m="${i}" data-k=`)}<b>${sh(k.sum)}</b><small>${(k.sum/m.F.v*100).toFixed(1)}%</small></span>`}).join('')}</div>${gv?`<p class="soft tmh2">Helps the team with (average over the fight)</p>${gv}`:''}</div></div>`}).join('')}
 <h3 class="rkh">Debuffs on the boss</h3><p class="soft">${Object.entries(foe).map(([k,v])=>k==='atkP'?`ATK −${+(-v/10).toFixed(1)}%`:tmT(k,v)).filter(Boolean).join(', ')||'None.'}</p>
-<h3 class="rkh">Boss attacks and Tips</h3><p class="soft">${B.note}</p>${R.A.map(atk).join('')}
-<p class="soft">Buffs and debuffs are averages over the fight. Survival assumes that players leave areas they can leave, a Knight stands in front, and nobody lands Control on the boss. It is worked out from the game files, not measured in a real fight.</p>`}
+<h3 class="rkh">${B.at?'Boss attacks and Tips':'About this fight'}</h3><p class="soft">${B.note||''}${B.at?'':' This enemy’s attacks are not worked out yet, so whether the heroes survive is unknown.'}</p>${R.A.map(atk).join('')}
+<p class="soft">Buffs and debuffs are averages over the fight.${B.at?'':' It is worked out from the game files, not measured in a real fight.</p>'}${!B.at?'':` Survival assumes that players leave areas they can leave, a Knight stands in front, and nobody lands Control on the boss. It is worked out from the game files, not measured in a real fight.</p>`}`}
 let tmAt=0;
 function tmPick(i){tmAt=i;const {k,t}=TM(),used=new Set(k.s.filter((s,j)=>j!==i).map(s=>tmHero(s)?.code).filter(Boolean)),me=k.s[i],own=S.heroes.filter(h=>game(h)&&!h.manual&&!h.sample&&!used.has(h.code)),lv=rkH().level;
   $('tmP').replaceChildren(...own.length?[lab('Your heroes'),...own.map(h=>pick1(h,me?.id===h.id,['id',h.id]))]:[],lab('Ranking setup'),...[...G].filter(g=>!used.has(g.code)).sort((a,b)=>a.name.localeCompare(b.name)).map(g=>pick1({code:g.code,name:g.name,level:lv},me?.code===g.code,['code',g.code])));
@@ -1845,7 +1873,7 @@ function tmPick(i){tmAt=i;const {k,t}=TM(),used=new Set(k.s.filter((s,j)=>j!==i)
 let tmOn=null,tmHome;
 function tmOwn(h){if(!tmOn?.copy||tmOn.h!==h)return;tmOn.copy=0;const {k}=TM();k.s[tmOn.i]={id:h.id};k.v={};tmKeep()}
 function tmEdit(i){if(!GD||!RN)return;tmAt=i;const {k,t}=TM(),s=k.s[i],was=H().id;let h=tmHero(s);
-  if(s.code){const it=tmMake(s,t.bs,TB[t.bs].sec,t.sw);let q;do q=it.next();while(!q.done);h={...structuredClone(q.value.h),id:uid()};S.heroes.push(h)}
+  if(s.code){const it=tmMake(s,t.bs,tmRule(t.bs).sec,t.sw);let q;do q=it.next();while(!q.done);h={...structuredClone(q.value.h),id:uid()};S.heroes.push(h)}
   tmHome??=[document.querySelector('#stage .lv'),$('stars'),$('trs'),document.querySelector('.side')].map(e=>{const c=document.createComment('');e.after(c);return [e,c]});
   for(const [e] of tmHome)$(e.className==='side'?'tmT':'tmS').append(e);
   tmOn={i,h,was,copy:!!s.code};S.cur=S.heroes.indexOf(h);S.sk=0;S.tab='fGear';S.open=false;$('tmg').hidden=false;$('tmg').scrollTop=0;draw();$('tmX').focus()}
@@ -1859,7 +1887,10 @@ function tmSet(s){const {k}=TM();k.s[tmAt]=s;k.v={};for(let j=0;j<8;j++)k.s[j]??
 $('tmP').onclick=ev=>{const d=ev.target.closest('.card')?.dataset;if(d)tmSet(d.id?{id:d.id}:{code:d.code})};
 $('tmY').onclick=()=>tmSet(null);$('tmZ').onclick=()=>$('tmp').close();
 $('tmQ').oninput=()=>seek('tmQ','tmP');$('tmQ').onkeydown=e=>{if(e.key==='Enter')[...$('tmP').querySelectorAll('.card')].find(x=>!x.hidden)?.click()};
-$('tmB').onchange=()=>{TM().t.bs=$('tmB').value;tmKeep();team()};
+const tmGo=(m,e,st)=>{const {t}=TM(),l=tmFoes(m),r=l.filter(q=>!e||q[0]===e);t.bs=m+'|'+(r.find(q=>q[1]===st)||r[0])[2]};
+$('tmB').onchange=$('tmV').onchange=ev=>{const {m}=TM();tmGo(m,$('tmB').value,$('tmV').value);tmKeep();team()};
+// A format opened for the first time starts with the team that was open.
+$('tmF').onchange=()=>{const {t,k,m:was}=TM(),m=$('tmF').value;(t.at??={})[was]=t.bs;if(FOE[t.at[m]])t.bs=t.at[m];else tmGo(m);const n=TM();if(!n.b.l.some(q=>q.s.some(Boolean)))n.k.s=tmFit(k.s,TF[was].n,TF[m].n);tmKeep();team()};
 $('tmL').onclick=ev=>{const d=ev.target.closest('button')?.dataset.t,{b,k}=TM();if(!d)return;if(d==='+'){b.l.push(structuredClone(k));b.cur=b.l.length-1}else if(d==='-'){const i=b.cur,[x]=b.l.splice(i,1);b.cur=Math.max(0,i-1);toast('Team deleted',()=>{b.l.splice(i,0,x);b.cur=i;tmKeep();team()})}else b.cur=+d;tmKeep();team()};
 for(const i of ['tmM','tmU'])$(i).onclick=ev=>{const c=ev.target.closest('[data-s]');if(c)tmHero(TM().k.s[c.dataset.s])?tmEdit(+c.dataset.s):tmPick(+c.dataset.s)};
 $('tmR').onclick=ev=>{const b=ev.target.closest('[data-k]');if(b&&tmX)peek(tmX.M[b.dataset.m].h,b.dataset.k)};
@@ -1919,7 +1950,7 @@ async function load(){
   if(!db)return say('Saving is not available here. Changes last until you close the page.');
   let done=false,stop;const late=setTimeout(()=>{if(!done)say('Saved heroes are taking a while to load.')},10000);
   let stopT;stopT=db.collection('templates').onSnapshot(q=>{const l=q.docs.map(d=>JSON.parse(JSON.stringify(d.data()))).filter(t=>t?.id&&t.name&&t.g);S.tpl=[...l,...(S.tpl||[]).filter(t=>!l.some(x=>x.id===t.id))].sort((a,b)=>a.name.localeCompare(b.name));setTimeout(()=>stopT?.());if(GD)gear()},()=>{});
-  let stopM;stopM=db.collection('teams').onSnapshot(q=>{const d=q.docs[0]?.data();if(!S.tm&&d&&TB[d.bs]&&(d.b||d.by)){S.tm=tmOld(JSON.parse(JSON.stringify(d)));if(d.ver!==VER)for(const k of S.tm.b.l)k.v={};team()}setTimeout(()=>stopM?.())},()=>{});
+  let stopM;stopM=db.collection('teams').onSnapshot(q=>{const d=q.docs[0]?.data();if(!S.tm&&d&&TF[d.bs?.split('|')[0]]&&(d.b||d.by)){S.tm=tmOld(JSON.parse(JSON.stringify(d)));if(d.ver!==VER)for(const b of [S.tm.b,...Object.values(S.tm.f||{})])for(const k of b.l)k.v={};team()}setTimeout(()=>stopM?.())},()=>{});
   stop=db.collection('heroes').onSnapshot(q=>{
     if(done||q.metadata?.fromCache)return;done=true;clearTimeout(late);setTimeout(()=>stop&&stop());
     const mine=new Set(S.heroes.map(h=>h.id)),base=newHero('');

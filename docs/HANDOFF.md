@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-29, `v=69`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers. [DIRECTION.md](DIRECTION.md) says what the project is for and where it is going.
+As of 2026-12-30, `v=70`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers. [DIRECTION.md](DIRECTION.md) says what the project is for and where it is going.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -63,6 +63,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `idle` (in `fight`) | Counts the steps in which only cooldowns, mana and the current swing move, so `fight` can skip the rest of the work. Anything new that `fight` checks every step must be added here too, or it will be missed |
 | `hire`, `serve` | Ranking's background threads (half the CPU cores, 8 at most). Each runs the page's own script on a stand-in page, so code that runs on load must not need a real page. The page hands them the files it already loaded (`RAW`), so they use no network. If one fails, `ranking` works on the page itself, with the same numbers |
 | `tables` | Puts the loaded JSON in place, for the page and the threads |
+| `TF`, `tmRule`, `tmFoes`, `tmFit` | Team page formats. `TF` holds each format's team size, seconds and note; `tmRule` merges it with `TB`. An enemy without attacks in `TB` shows damage against its HP and no survival. `tmFit` carries a team into another format's places. |
 | `TB`, `tmMake`, `tmGive`, `tmGuard`, `tmFight`, `tmRun`, `tmEdit`, `tmOwn`, `team`, `tmShow` | Team page. `TB` holds each World Boss's time, ATK rise and attacks with Tips (format in the line above it); add a boss there. `tmGive` turns a logged `fight` into buffs for allies, `tmGuard` lists healing and damage cuts, `tmEdit` moves Hero Info's level, stars and tab panel into the Team window (`tmHome` puts them back) and makes that hero the current one; a Ranking hero is a copy until `touch` calls `tmOwn`. `sw` in a slot or in `S.tm` is a Soul Weapon choice from older saves and is still read, `tmFight` runs the boss's attacks. `fight` takes allies' buffs in `h.ext` and fills `log` with average effects |
 | `rkRows`, `peek` | Ranking rows and the pop-up behind their icons |
 | `norm` | Repairs older saved heroes when they load |
@@ -71,7 +72,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=69` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=70` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 21 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
@@ -113,7 +114,7 @@ There is no single script that rebuilds the other JSON files. They came from man
 ## Known gaps
 
 - Rankings treat each hero alone, without allies' buffs. The owner chose this. The Team page counts them.
-- Team page: World Bosses only. Raids and other modes, and a suggestion for the best swap, are not built. Teams are shared by all bosses and saved in the browser (`teams/all`: `b` is the list, a team’s `v` its total per boss; `tmOld` merges older saves that kept a list per boss) but Export Heroes does not include them. Results are not checked against a real fight. README lists what is not counted.
+- Team page: only World Boss has the enemies' attacks, so other formats show no survival. A suggestion for the best swap is not built. World Boss's base ATK was 250,200 until `v=70`, which used the DEF tier by mistake; the records give 625,500. Teams are saved per format in the browser (`teams/all`: `b` is World Boss's list, `f` the other formats', `at` the last enemy per format, a team’s `v` its total per boss; `tmOld` merges older saves that kept a list per boss) but Export Heroes does not include them. Results are not checked against a real fight. README lists what is not counted.
 - Battle has no enemy attacks, so effects that need a block, dodge, kill or hit taken do nothing there.
 - The boss list leaves out closed content, event bosses, towers and ordinary Story stages. A boss's Dodge and partial Block Chance are not counted. See README.
 - Not counted: pets, enemy dodge, timed artifact and class weapon effects, and damage from the enemy's Max HP.

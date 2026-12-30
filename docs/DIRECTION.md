@@ -19,7 +19,7 @@ It began as a damage calculator for one hero. It now answers three questions, ea
 | Hero Info, gear, runes, perks, Soul Weapons | Complete for the content players can reach |
 | Battle and Ranking | Complete, each hero on its own |
 | Status Effects, Misconceptions | Complete as far as the game records go |
-| Team | Works for the 3 World Bosses: Mountain Fortress, Protianus, Xanadus |
+| Team | Damage and buffs work for 10 formats. Boss attacks and survival only for the 3 World Bosses |
 
 The largest unknown: the damage dealt in a fight has never been compared with the running game. Hero stats matched one in-game screen, and one skill's text matched to the digit.
 
@@ -32,7 +32,7 @@ The largest unknown: the damage dealt in a fight has never been compared with th
 - Count everything a team brings, including Soul Weapons and buffs from allies.
 - Where a boss's attacks are known, give a Tip for each one.
 
-Raids and other formats have not been started. The owner says when to begin and which comes first.
+Every format has damage and buffs. Boss attacks outside World Boss are not read yet. The owner says when, and which comes first.
 
 **Suggested, not decided**
 
@@ -71,7 +71,7 @@ Raids and other formats have not been started. The owner says when to begin and 
 
 1. List the format's rules: team size, time limit, bosses, and what ends the fight.
 2. Read each boss's attacks from the game records: first use, Cooldown, cast time, power, and what stops it.
-3. Add the bosses to `TB`, and extend `tmFight` only for rules World Bosses do not have.
+3. Add the format to `TF` and the bosses to `TB`, and extend `tmFight` only for rules World Bosses do not have.
 4. Write a Tip for each attack. If the record does not prove something, say it is unknown.
 5. Check that one hero alone gives the same damage as in Battle, then try several full teams.
 6. List what is not counted in the README.
