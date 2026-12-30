@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-29, `v=66`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
+As of 2026-12-29, `v=67`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -71,7 +71,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=66` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=67` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 18 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
@@ -103,7 +103,7 @@ There is no single script that rebuilds the other JSON files. They came from man
 
 - The interface matches the game. No invented features or duplicate buttons, and little text. Reuse the build's own windows and icons.
 - Where the game's text and its records disagree, count the record and say so.
-- Gear stops at Tier 6. Stage 6-21 is the highest. Techno slots stay out.
+- Gear stops at Tier 6. Stage 6-21 is the highest. Techno slots stay out. Enchants stay out (not usable in game).
 - Work out stats from level, gear and points instead of asking for them.
 - Old saves must still load.
 - The game and emulator are read-only: no changes to game files or memory, and no login tokens.
