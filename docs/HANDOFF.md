@@ -1,6 +1,6 @@
 # Handoff: King's Raid calculator
 
-As of 2026-12-30, `v=70`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers. [DIRECTION.md](DIRECTION.md) says what the project is for and where it is going.
+As of 2026-12-31, `v=71`. This covers how to run the project, change it safely, and what is still open. [README.md](../README.md) holds the game rules and data format notes; read it before changing any numbers. [DIRECTION.md](DIRECTION.md) says what the project is for and where it is going.
 
 - Repo: https://github.com/Ou1cK5CoP3/kings-raid-calculator
 - Live: https://kings-raid-builder.pages.dev/ (Cloudflare Pages project `kings-raid-builder`, no build command, output folder `/`)
@@ -58,12 +58,14 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 | `rankHero`, `toughness` | Ranking of damage and Toughness |
 | `support`, `TK`, `HEAL`, `MANA` | Support and Defensive rankings |
 | `CUT`, `cuts`, `inUse` | Cooldown cuts and resets during a fight, shown under skills in Ranking. `CUT` is a hand-made table checked against the records; its format is in the line above it. Permanent cuts are not in it, `tune` puts them in the Cooldown. Notes only: uptime ignores them, `fight` works them out itself |
+| `tabs`, `supRows` (inside `rkRows`) | Section buttons of Defensive skills, Support skills and Control and utility; `RK().part` is the chosen section. `supRows` also draws Enemy ATK down in Control and utility. |
 | `rowNow`, `utility`, `CTL`, `stuns` | `rowNow` works out one `mechanics.json` row (time, amount, chance, condition) for a hero's setup; the Control and utility ranking, the stuns in the damage views and the Control line of the skill window all use it, so they agree. An operation with 7 in its column 30 is switched off until a `ModSkillEnabled` turns it on; column 25 is its own chance. A modifier aimed at a whole skill (operation 0) does not change its control effects. Unique Weapons and Unique Treasures often overwrite a value that the skill record holds, so read a row's number after that change, not from the skill record. `rows` hold effects at their base strength; `more` (same shape, shown only in Status Effects) holds the same effect again when a treasure, perk, Unique Weapon or Soul Weapon phase makes it stronger or longer, because `rowNow` already works that out in Ranking. Mana over time (`GetMot`, `ModMpOnTime`), `ModAttackSpeed` and `ModPhysicalPowerR` count as Mana, ATK Spd and ATK. DMG reduction, DEF up, Penetration, Dodge, Block, CC Resist and flat ATK have no category. Most CC and damage immunity is not an `ImmuneCc` operation: it is a flag (`CanBePhysicalCc`, `CanBePhysicalDamaged`) on the state the operation applies, in the game's `StateTable`, so check both |
 | `tune` | Adds perks, enhancements, treasures and weapons to a skill in those two rankings |
 | `idle` (in `fight`) | Counts the steps in which only cooldowns, mana and the current swing move, so `fight` can skip the rest of the work. Anything new that `fight` checks every step must be added here too, or it will be missed |
 | `hire`, `serve` | Ranking's background threads (half the CPU cores, 8 at most). Each runs the page's own script on a stand-in page, so code that runs on load must not need a real page. The page hands them the files it already loaded (`RAW`), so they use no network. If one fails, `ranking` works on the page itself, with the same numbers |
 | `tables` | Puts the loaded JSON in place, for the page and the threads |
 | `TF`, `tmRule`, `tmFoes`, `tmFit` | Team page formats. `TF` holds each format's team size, seconds and note; `tmRule` merges it with `TB`. An enemy without attacks in `TB` shows damage against its HP and no survival. `tmFit` carries a team into another format's places. |
+| `tmDb` | Lists a World Boss's debuffs on heroes from `db` in `TB`. Its ATK and DMG cuts are not taken off Team damage yet. |
 | `TB`, `tmMake`, `tmGive`, `tmGuard`, `tmFight`, `tmRun`, `tmEdit`, `tmOwn`, `team`, `tmShow` | Team page. `TB` holds each World Boss's time, ATK rise and attacks with Tips (format in the line above it); add a boss there. `tmGive` turns a logged `fight` into buffs for allies, `tmGuard` lists healing and damage cuts, `tmEdit` moves Hero Info's level, stars and tab panel into the Team window (`tmHome` puts them back) and makes that hero the current one; a Ranking hero is a copy until `touch` calls `tmOwn`. `sw` in a slot or in `S.tm` is a Soul Weapon choice from older saves and is still read, `tmFight` runs the boss's attacks. `fight` takes allies' buffs in `h.ext` and fills `log` with average effects |
 | `rkRows`, `peek` | Ranking rows and the pop-up behind their icons |
 | `norm` | Repairs older saved heroes when they load |
@@ -72,7 +74,7 @@ Heroes saved on `127.0.0.1` and on `localhost` are separate. Use an address that
 ## Make and publish a change
 
 1. Edit the files.
-2. Raise the number in `stats.js?v=70` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
+2. Raise the number in `stats.js?v=71` in `index.html`. Every script and JSON file uses it, so skipping this leaves visitors with a mix of old and new files.
 3. Run `node tools/test.cjs`. Expect `PASS sample 401261` first, 21 `PASS` lines in all and no `FAIL`. The other lines are information only.
 4. Open every page the change touches, on desktop and at phone width, and check the browser console.
 5. Check that an old saved hero still loads.
